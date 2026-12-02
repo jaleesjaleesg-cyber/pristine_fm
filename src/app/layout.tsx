@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a111d",
+  themeColor: "#06080c",
   colorScheme: "dark",
 };
 
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: consentBootstrap }} />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
       </head>
-      <body className="grain min-h-dvh">
+      <body className="min-h-dvh">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <Providers>
           <Header />

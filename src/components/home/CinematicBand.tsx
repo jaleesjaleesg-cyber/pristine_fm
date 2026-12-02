@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, DESKTOP_MOTION, connectScrollTrigger } from "@/lib/gsap";
 import { photos } from "@/content/media";
-import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Section";
+import { ButtonLink } from "@/components/home/classic/Button";
+import { Eyebrow } from "@/components/home/classic/Section";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/Icon";
 
@@ -61,8 +61,8 @@ export function CinematicBand() {
         <div className="absolute inset-0 bg-gradient-to-t from-night via-ink/40 to-ink/30" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-transparent" />
         <div data-caption className="wrap absolute inset-x-0 bottom-[12%]">
-          <p className="font-label text-steel-light">One K9 service</p>
-          <p className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,1.2rem+4.4vw,5.4rem)] leading-[0.95] tracking-[-0.035em] text-white">
+          <p className="font-label-classic text-steel-light">One K9 service</p>
+          <p className="mt-4 max-w-3xl font-display-classic text-[clamp(2.2rem,1.2rem+4.4vw,5.4rem)] leading-[0.95] tracking-[-0.035em] text-white">
             Cover built around your site.
           </p>
         </div>
@@ -73,7 +73,7 @@ export function CinematicBand() {
           <Reveal y={12}>
             <Eyebrow index="02">Dog handling</Eyebrow>
           </Reveal>
-          <h2 id="band-title" className="mt-5 font-display text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)] text-balance text-white">
+          <h2 id="band-title" className="mt-5 font-display-classic text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)] text-balance text-white">
             <SplitWords text="Professional dog handling. Practical site protection." />
           </h2>
         </div>

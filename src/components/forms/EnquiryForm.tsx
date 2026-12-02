@@ -30,7 +30,7 @@ type Status =
 type Values = Record<string, string>;
 
 const inputBase =
-  "block w-full rounded-md border bg-ink/60 px-4 text-[0.97rem] text-white placeholder:text-faint/80 transition-[border-color,box-shadow,background-color] duration-200 focus:border-steel-light focus:bg-ink focus:outline-none focus:ring-2 focus:ring-steel-light/30";
+  "block w-full rounded-sm border bg-night-2 px-4 text-[0.97rem] text-white placeholder:text-faint transition-[border-color,box-shadow,background-color] duration-200 hover:border-white/30 focus:border-steel-light focus:bg-night focus:outline-none focus:ring-2 focus:ring-steel-light/25";
 
 function Field({
   label,
@@ -237,7 +237,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
               <label
                 key={u}
                 className={cn(
-                  "relative flex cursor-pointer items-center gap-3 rounded-md border px-3.5 py-3 text-sm transition-colors",
+                  "relative flex cursor-pointer items-center gap-3 rounded-sm border px-3.5 py-3 text-sm transition-colors",
                   values.urgency === u
                     ? u === "urgent"
                       ? "border-signal bg-signal-soft text-white"
@@ -399,7 +399,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
         )}
 
         {isQuick && showShutdownDates && (
-          <fieldset className="rounded-md border border-dashed border-line-strong p-3.5">
+          <fieldset className="border border-dashed border-line-strong p-3.5">
             <legend className="px-1 text-sm font-medium text-muted">
               Christmas shutdown? <span className="text-faint">(optional)</span>
             </legend>
@@ -503,7 +503,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-5 rounded-lg border border-signal/50 bg-signal-soft p-4 text-sm"
+            className="mt-5 border border-signal/50 bg-signal-soft p-4 text-sm"
           >
             <p className="flex items-center gap-2 font-semibold text-white">
               <Icon name="alert" size={16} className="text-signal" /> {status.title}
@@ -537,7 +537,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
       <button
         type="submit"
         disabled={submitting}
-        className="group/btn relative mt-6 flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-md bg-signal font-semibold text-white shadow-[0_14px_40px_-14px_rgb(214_50_42/0.9)] transition-colors hover:bg-signal-hover disabled:cursor-wait disabled:opacity-80"
+        className="group/btn relative mt-6 flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-sm bg-signal font-semibold tracking-[0.01em] text-white transition-colors hover:bg-signal-hover disabled:cursor-wait disabled:opacity-80"
       >
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 ease-out-expo group-hover/btn:translate-x-full" />
         {submitting ? (
@@ -552,7 +552,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
           </>
         )}
       </button>
-      <p className="mt-3 text-center text-xs leading-relaxed text-faint" aria-live="polite">
+      <p className="mt-4 text-center text-xs leading-relaxed text-faint" aria-live="polite">
         {variant === "contact" ? (
           <>We use your details only to respond to your enquiry. </>
         ) : (

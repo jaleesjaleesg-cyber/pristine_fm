@@ -20,8 +20,7 @@ import { posts, featuredGuides, formatDate } from "@/content/posts";
 import { Section, SectionHeading, Eyebrow } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { TiltCard } from "@/components/motion/TiltCard";
+import { ClipReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/media/ParallaxImage";
 import { FaqAccordion } from "./FaqAccordion";
 import { ProcessSteps } from "./ProcessSteps";
@@ -30,59 +29,65 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 
-/* ───────────────────────────── Trust badges ───────────────────────────── */
+/* ───────────────────────────── Trust strip ───────────────────────────── */
 
 export function TrustBadges({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   const dark = tone === "dark";
-  const item = cn(
-    "group flex items-center gap-3 rounded-lg border px-4 py-3 transition-colors",
-    dark ? "border-line bg-white/[0.02] hover:border-line-strong hover:bg-white/[0.04]" : "border-graphite/10 bg-white hover:border-graphite/25",
+  const cell = cn(
+    "group flex h-full items-center gap-4 px-5 py-4 transition-colors",
+    dark ? "bg-night hover:bg-night-2" : "bg-paper hover:bg-white",
   );
-  const title = cn("block text-sm font-semibold", dark ? "text-white" : "text-graphite");
-  const sub = cn("block text-xs", dark ? "text-faint" : "text-graphite-muted");
+  const title = cn("block text-[0.92rem] font-semibold leading-snug", dark ? "text-white" : "text-graphite");
+  const sub = cn("mt-0.5 block font-label text-[0.62rem]", dark ? "text-faint" : "text-graphite-muted");
   return (
-    <ul className={cn("grid gap-3 sm:grid-cols-2 xl:grid-cols-4", className)}>
+    <ul
+      className={cn(
+        "grid gap-px border sm:grid-cols-2 xl:grid-cols-4",
+        dark ? "border-line bg-line" : "border-graphite/12 bg-graphite/12",
+        className,
+      )}
+    >
       <li>
-        <a href={accreditations.sia.registerUrl} target="_blank" rel="noopener noreferrer" className={item}>
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white p-1">
+        <a href={accreditations.sia.registerUrl} target="_blank" rel="noopener noreferrer" className={cell}>
+          <span className="flex h-11 w-10 shrink-0 items-center justify-center bg-white p-1">
             <Image src={accreditations.sia.logo} alt="" width={101} height={122} className="h-9 w-auto" />
           </span>
           <span>
             <span className={title}>SIA Approved Contractor</span>
-            <span className={sub}>Verify on live Home Office register ↗</span>
+            <span className={sub}>Verify on the Home Office register ↗</span>
           </span>
         </a>
       </li>
       <li>
-        <a href={accreditations.nasdu.certificateUrl} target="_blank" rel="noopener noreferrer" className={item}>
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
-            <Image src={accreditations.nasdu.logo} alt="" width={535} height={210} className="h-auto w-[140%] max-w-none -translate-x-[14%]" />
+        <a href={accreditations.nasdu.certificateUrl} target="_blank" rel="noopener noreferrer" className={cell}>
+          <span className="flex h-11 w-14 shrink-0 items-center justify-center bg-white px-1">
+            <Image src={accreditations.nasdu.logo} alt="" width={535} height={210} className="h-auto w-full" />
           </span>
           <span>
-            <span className={title}>NASDU Member {accreditations.nasdu.membership}</span>
-            <span className={sub}>Handlers hold NASDU Level 2 Award · View certificate ↗</span>
+            <span className={title}>NASDU member {accreditations.nasdu.membership}</span>
+            <span className={sub}>Level 2 Award handlers · certificate ↗</span>
           </span>
         </a>
       </li>
       <li>
-        <Link href="/get-a-quote/" className={item}>
-          <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-md", dark ? "bg-signal-soft text-signal" : "bg-signal/10 text-signal")}>
-            <Icon name="doc" size={22} />
+        <Link href="/get-a-quote/" className={cell}>
+          <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center border", dark ? "border-line-strong text-signal" : "border-graphite/15 text-signal")}>
+            <Icon name="doc" size={20} />
           </span>
           <span>
-            <span className={title}>Free Site Risk Assessment Check</span>
+            <span className={title}>Free site risk assessment check</span>
             <span className={sub}>We visit, then quote within 48 hours</span>
           </span>
         </Link>
       </li>
       <li>
-        <div className={item}>
-          <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-md", dark ? "bg-steel/20 text-steel-light" : "bg-steel/10 text-steel")}>
-            <Icon name="shield" size={22} />
+        <div className={cell}>
+          <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center border", dark ? "border-line-strong text-steel-light" : "border-graphite/15 text-steel")}>
+            <Icon name="shield" size={20} />
           </span>
           <span>
-            <span className={title}>BS 7858 Security Vetted</span>
-            <span className={sub}>SIA licensed &amp; 24/7 UK control room backed</span>
+            <span className={title}>BS 7858 vetted, SIA licensed</span>
+            <span className={sub}>Backed by a 24/7 UK control room</span>
           </span>
         </div>
       </li>
@@ -95,61 +100,61 @@ export function TrustBadges({ className, tone = "dark" }: { className?: string; 
 function PriceCard({ which, featured }: { which: "guard" | "dog"; featured?: boolean }) {
   const p = pricing[which];
   return (
-    <TiltCard max={4} className="group h-full rounded-xl">
-      <div
-        className={cn(
-          "relative flex h-full flex-col overflow-hidden rounded-xl border p-7 md:p-8",
-          featured ? "border-graphite bg-graphite text-white" : "border-graphite/12 bg-white text-graphite",
-        )}
-      >
-        {featured && <span className="hazard absolute inset-x-0 top-0 h-1.5 opacity-90" aria-hidden="true" />}
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-bold">{p.title}</h3>
-            <p className={cn("mt-1 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.subtitle}</p>
-          </div>
-          <span className={cn("flex h-11 w-11 items-center justify-center rounded-full", featured ? "bg-signal text-white" : "bg-bone text-graphite")}>
-            <Icon name={which === "dog" ? "paw" : "users"} size={22} />
-          </span>
+    <div
+      className={cn(
+        "group relative flex h-full flex-col p-7 md:p-9",
+        featured ? "bg-graphite text-white" : "bg-paper text-graphite",
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-signal transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
+      />
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className={cn("font-label", featured ? "text-faint" : "text-graphite-muted")}>{p.subtitle}</p>
+          <h3 className="mt-2 text-xl font-bold">{p.title}</h3>
         </div>
-        <p className="mt-8 font-label text-[0.7rem] opacity-70">From</p>
-        <p className="font-display text-6xl tabular tracking-[-0.04em]">
-          {p.from}
-          <span className={cn("ml-1 align-top font-sans text-base font-semibold tracking-normal", featured ? "text-muted" : "text-graphite-muted")}>/hr</span>
-        </p>
-        <p className={cn("mt-2 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.range}</p>
-        <ul className="mt-7 space-y-3 border-t pt-6 text-[0.95rem] [border-color:inherit]">
-          {p.features.map((f) => (
-            <li key={f} className="flex gap-3">
-              <Icon name="check" size={18} className="mt-0.5 shrink-0 text-signal" />
-              {f}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto pt-8">
-          <Link
-            href={p.href}
-            className={cn("inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline", featured ? "text-white" : "text-graphite")}
-          >
-            {p.linkLabel} <Icon name="arrowRight" size={18} />
-          </Link>
-        </div>
+        <Icon name={which === "dog" ? "paw" : "users"} size={24} className={featured ? "text-signal" : "text-steel"} />
       </div>
-    </TiltCard>
+      <p className={cn("mt-10 font-label", featured ? "text-faint" : "text-graphite-muted")}>From</p>
+      <p className="mt-1 flex items-start font-display text-[clamp(4rem,3rem+3vw,5.6rem)] leading-[0.85] tabular">
+        {p.from}
+        <span className={cn("ml-2 mt-2 font-sans text-base font-semibold tracking-normal", featured ? "text-muted" : "text-graphite-muted")}>
+          /hr
+        </span>
+      </p>
+      <p className={cn("mt-3 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.range}</p>
+      <ul className={cn("mt-8 space-y-3 border-t pt-6 text-[0.95rem]", featured ? "border-line" : "border-graphite/12")}>
+        {p.features.map((f) => (
+          <li key={f} className="flex gap-3">
+            <Icon name="check" size={18} className="mt-0.5 shrink-0 text-signal" />
+            {f}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto pt-9">
+        <Link
+          href={p.href}
+          className={cn("inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline", featured ? "text-white" : "text-graphite")}
+        >
+          {p.linkLabel} <Icon name="arrowRight" size={18} />
+        </Link>
+      </div>
+    </div>
   );
 }
 
 export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl bg-signal p-7 text-white md:p-8">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" />
-      <span className="inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 font-label text-[0.68rem]">Free</span>
-      <h3 className="mt-5 font-display text-3xl leading-tight">{freeCheck.title}</h3>
-      <p className="mt-3 text-white/85">{freeCheck.body}</p>
-      <ol className="mt-6 space-y-4">
+    <div className="relative flex h-full flex-col bg-signal p-7 text-white md:p-9">
+      <p className="font-label text-white/75">Free · no obligation</p>
+      <h3 className="mt-3 font-display text-[2.4rem] leading-[0.95]">{freeCheck.title}</h3>
+      <p className="mt-4 text-white/85">{freeCheck.body}</p>
+      <ol className="mt-7 space-y-4 border-t border-white/20 pt-6">
         {freeCheck.steps.map((s, i) => (
-          <li key={s.title} className="flex gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold tabular">{i + 1}</span>
+          <li key={s.title} className="grid grid-cols-[28px_1fr] gap-3">
+            <span className="font-label tabular text-white/70">{String(i + 1).padStart(2, "0")}</span>
             <span>
               <span className="block font-semibold">{s.title}</span>
               <span className="block text-sm text-white/80">{s.body}</span>
@@ -157,11 +162,11 @@ export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
           </li>
         ))}
       </ol>
-      <div className="mt-auto flex flex-wrap gap-2 pt-8">
+      <div className="mt-auto flex flex-wrap gap-2 pt-9">
         <ButtonLink href={cta} variant="light" arrow>
           Book my free check
         </ButtonLink>
-        <ButtonLink href={contact.phone.href} variant="outline" icon="phone" className="border-white/40 text-white hover:bg-white/10">
+        <ButtonLink href={contact.phone.href} variant="outline" icon="phone" className="border-white/45 text-white hover:bg-white/10">
           {contact.phone.display}
         </ButtonLink>
       </div>
@@ -182,15 +187,15 @@ export function PricingSection({
 }) {
   const order: ("guard" | "dog")[] = which === "both" ? (title.includes("Patrol") ? ["dog", "guard"] : ["guard", "dog"]) : [which];
   return (
-    <Section tone="bone" grid aria-labelledby="pricing-title">
+    <Section tone="bone" aria-labelledby="pricing-title">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeading id="pricing-title" tone="light" eyebrow="Clear pricing · No hidden fees" index={index} title={title} className="lg:col-span-7" />
+          <SectionHeading id="pricing-title" tone="light" eyebrow="Transparent rates · no hidden fees" index={index} title={title} className="lg:col-span-7" />
           <Reveal className="lg:col-span-5">
             <p className="text-lg leading-relaxed text-graphite-muted">{pricing.note}</p>
           </Reveal>
         </div>
-        <Stagger className={cn("mt-14 grid gap-5", order.length === 2 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+        <Stagger className={cn("mt-16 grid gap-px border border-graphite/12 bg-graphite/12", order.length === 2 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
           {order.map((w, i) => (
             <StaggerItem key={w}>
               <PriceCard which={w} featured={i === 0} />
@@ -210,16 +215,16 @@ export function PricingSection({
 export function ChristmasBanner({ quoteHref = "#quote" }: { quoteHref?: string }) {
   if (new Date() > new Date(christmas.showUntil)) return null;
   return (
-    <section aria-labelledby="xmas-title" className="relative overflow-hidden border-y border-line bg-surface">
-      <div aria-hidden="true" className="hazard absolute inset-y-0 left-0 w-2 opacity-80" />
-      <div className="wrap grid gap-10 py-14 lg:grid-cols-12 lg:items-center lg:py-16">
+    <section aria-labelledby="xmas-title" className="relative overflow-hidden border-y border-line bg-night-2">
+      <div aria-hidden="true" className="hazard absolute inset-x-0 top-0 h-1 opacity-70" />
+      <div className="wrap grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-20">
         <Reveal className="lg:col-span-5">
           <Eyebrow>{christmas.eyebrow}</Eyebrow>
-          <h2 id="xmas-title" className="mt-4 font-display text-[clamp(1.9rem,1.3rem+2vw,2.8rem)] text-white">
+          <h2 id="xmas-title" className="mt-5 font-display text-[clamp(2.2rem,1.5rem+2.6vw,3.6rem)] text-white">
             {christmas.title}
           </h2>
-          <p className="mt-4 text-muted">{christmas.body}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <p className="mt-5 text-muted">{christmas.body}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={quoteHref} arrow>
               Book your shutdown dates
             </ButtonLink>
@@ -227,25 +232,23 @@ export function ChristmasBanner({ quoteHref = "#quote" }: { quoteHref?: string }
               {contact.phone.display}
             </ButtonLink>
           </div>
-          <Link href="/christmas-security-dog-cover/" className="mt-5 inline-flex items-center gap-2 text-sm text-steel-light hover:text-white">
+          <Link href="/christmas-security-dog-cover/" className="mt-6 inline-flex items-center gap-2 text-sm text-steel-light hover:text-white">
             Christmas cover guide: booking, rotas and handovers <Icon name="arrowRight" size={16} />
           </Link>
         </Reveal>
-        <div className="lg:col-span-7">
-          <Stagger as="ul" className="grid gap-3">
+        <div className="lg:col-span-6 lg:col-start-7">
+          <Stagger as="ul" className="border-t border-line">
             {christmas.dates.map((d) => (
-              <StaggerItem as="li" key={d.title}>
-                <div className="flex items-start gap-4 rounded-lg border border-line bg-night/60 p-5">
-                  <Icon name="clock" size={22} className="mt-0.5 shrink-0 text-signal" />
-                  <span>
-                    <span className="block font-semibold text-white">{d.title}</span>
-                    <span className="block text-sm text-muted">{d.body}</span>
-                  </span>
-                </div>
+              <StaggerItem as="li" key={d.title} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[28px_1fr]">
+                <Icon name="clock" size={18} className="mt-1 text-signal" />
+                <span>
+                  <span className="block font-semibold text-white">{d.title}</span>
+                  <span className="block text-sm text-muted">{d.body}</span>
+                </span>
               </StaggerItem>
             ))}
           </Stagger>
-          <p className="mt-4 text-sm text-faint">{christmas.footnote}</p>
+          <p className="mt-4 font-label text-faint">{christmas.footnote}</p>
         </div>
       </div>
     </section>
@@ -269,7 +272,7 @@ export function NumberedGrid({
   return (
     <Stagger
       className={cn(
-        "grid gap-px overflow-hidden rounded-xl border",
+        "grid gap-px border",
         dark ? "border-line bg-line" : "border-graphite/12 bg-graphite/12",
         columns === 2 && "md:grid-cols-2",
         columns === 3 && "md:grid-cols-2 lg:grid-cols-3",
@@ -277,7 +280,7 @@ export function NumberedGrid({
       )}
     >
       {items.map((it, i) => (
-        <StaggerItem key={it.title} className={cn("group relative p-7 md:p-8", dark ? "bg-night" : "bg-bone")}>
+        <StaggerItem key={it.title} className={cn("group relative p-7 md:p-9", dark ? "bg-night" : "bg-bone")}>
           <span
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-signal transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
@@ -286,7 +289,7 @@ export function NumberedGrid({
             <span className={cn("font-label tabular", dark ? "text-faint" : "text-graphite-muted")}>{String(i + 1).padStart(2, "0")}</span>
             {icons?.[i] && <Icon name={icons[i]} size={22} className={dark ? "text-steel-light" : "text-steel"} />}
           </div>
-          <h3 className={cn("mt-8 text-xl font-bold leading-snug", dark ? "text-white" : "text-graphite")}>{it.title}</h3>
+          <h3 className={cn("mt-10 text-[1.3rem] font-bold leading-snug", dark ? "text-white" : "text-graphite")}>{it.title}</h3>
           <p className={cn("mt-3 leading-relaxed", dark ? "text-muted" : "text-graphite-muted")}>{it.body}</p>
         </StaggerItem>
       ))}
@@ -301,7 +304,7 @@ export function ChipList({ items, tone = "dark" }: { items: readonly string[]; t
         <li
           key={w}
           className={cn(
-            "rounded-full border px-4 py-2 text-sm",
+            "border px-3.5 py-2 text-sm",
             tone === "dark" ? "border-line-strong text-muted" : "border-graphite/15 text-graphite",
           )}
         >
@@ -325,23 +328,24 @@ export function WhenClientsCall({
   image?: PhotoKey;
   quoteHref?: string;
 }) {
+  const ph = photos[image];
   return (
     <Section tone="ink" aria-labelledby="when-title">
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <SectionHeading id="when-title" eyebrow="Common requests" title="When clients call us" lede={intro} />
-            <Reveal delay={0.2} className="mt-8 hidden lg:block">
-              <ParallaxImage photo={photos[image]} className="aspect-[4/5] rounded-xl" sizes="40vw" />
-            </Reveal>
+            <ClipReveal className="relative mt-10 hidden aspect-[4/5] overflow-hidden lg:block">
+              <Image src={ph.src} alt={ph.alt} fill sizes="40vw" className="photo-grade object-cover" style={{ objectPosition: ph.focus }} />
+            </ClipReveal>
           </div>
         </div>
         <div className="lg:col-span-7">
-          <Stagger as="ul" className="divide-y divide-line border-y border-line">
+          <Stagger as="ul" className="border-t border-line">
             {items.map((it) => (
-              <StaggerItem as="li" key={it.title} className="group grid gap-2 py-7 md:grid-cols-[1fr_1.1fr] md:gap-8">
+              <StaggerItem as="li" key={it.title} className="group grid gap-3 border-b border-line py-8 md:grid-cols-[1fr_1.1fr] md:gap-10">
                 <h3 className="flex items-start gap-3 text-lg font-bold leading-snug text-white">
-                  <Icon name="alert" size={20} className="mt-0.5 shrink-0 text-signal" />
+                  <Icon name="alert" size={18} className="mt-1 shrink-0 text-signal" />
                   {it.title}
                 </h3>
                 <p className="leading-relaxed text-muted">{it.body}</p>
@@ -363,43 +367,50 @@ export function WhenClientsCall({
 
 export function CompareTable() {
   return (
-    <Section tone="night" grid aria-labelledby="compare-title">
+    <Section tone="night" rule aria-labelledby="compare-title">
       <div className="wrap">
-        <SectionHeading
-          id="compare-title"
-          eyebrow="Procurement due diligence"
-          title="Compare before you procure: Pristine FM standard vs low-cost agency"
-          lede="Many security brokers win contracts on a headline rate and then cut corners on vetting, supervision and kit. Compare how our standards protect your site and audit trail."
-          size="md"
-        />
-        <div className="mt-12 overflow-hidden rounded-xl border border-line">
-          <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] border-b border-line bg-night-2 text-sm md:grid">
-            <div className="p-5 font-label text-faint">Procurement criteria</div>
-            <div className="flex items-center gap-2 border-l border-line p-5 font-label text-white">
-              <Image src="/brand/shield.png" alt="" width={240} height={280} className="h-5 w-auto" /> Pristine FM standard
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <SectionHeading
+            id="compare-title"
+            eyebrow="Procurement due diligence"
+            title="Compare before you procure"
+            className="lg:col-span-7"
+          />
+          <Reveal className="lg:col-span-5">
+            <p className="text-lg leading-relaxed text-muted">
+              Many security brokers win contracts on a headline rate and then cut corners on vetting, supervision and kit.
+              Compare how our standards protect your site and your audit trail.
+            </p>
+          </Reveal>
+        </div>
+        <div className="mt-16 border-t border-line-strong">
+          <div className="hidden grid-cols-[1fr_1.4fr_1.4fr] border-b border-line font-label md:grid">
+            <div className="py-4 text-faint">Criteria</div>
+            <div className="flex items-center gap-2 py-4 pl-8 text-white">
+              <Image src="/brand/shield.png" alt="" width={240} height={280} className="h-4 w-auto" /> Pristine FM standard
             </div>
-            <div className="border-l border-line p-5 font-label text-faint">Low-cost agency / broker</div>
+            <div className="py-4 pl-8 text-faint">Low-cost agency or broker</div>
           </div>
           <Stagger>
             {compareRows.map((r) => (
-              <StaggerItem key={r.criterion} className="grid border-b border-line last:border-b-0 md:grid-cols-[1fr_1.3fr_1.3fr]">
-                <div className="bg-night-2/60 p-5 font-semibold text-white md:bg-transparent">{r.criterion}</div>
-                <div className="flex gap-3 p-5 md:border-l md:border-line">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-signal text-white">
+              <StaggerItem key={r.criterion} className="grid border-b border-line md:grid-cols-[1fr_1.4fr_1.4fr]">
+                <div className="pb-2 pt-7 font-display text-2xl text-white md:py-8 md:pr-6">{r.criterion}</div>
+                <div className="flex gap-4 py-4 md:py-8 md:pl-8">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-signal text-white">
                     <Icon name="check" size={14} strokeWidth={2.5} />
                   </span>
                   <span>
                     <span className="block font-semibold text-white">{r.ours.title}</span>
-                    <span className="mt-1 block text-sm text-muted">{r.ours.body}</span>
+                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{r.ours.body}</span>
                   </span>
                 </div>
-                <div className="flex gap-3 p-5 opacity-70 md:border-l md:border-line">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line-strong text-faint">
+                <div className="flex gap-4 pb-7 pt-2 md:py-8 md:pl-8">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-line-strong text-faint">
                     <Icon name="close" size={12} strokeWidth={2.5} />
                   </span>
                   <span>
                     <span className="block font-semibold text-muted">{r.theirs.title}</span>
-                    <span className="mt-1 block text-sm text-faint">{r.theirs.body}</span>
+                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-faint">{r.theirs.body}</span>
                   </span>
                 </div>
               </StaggerItem>
@@ -422,32 +433,39 @@ export function WelfareSection({
 }) {
   return (
     <Section tone="bone" aria-labelledby="welfare-title">
-      <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
+      <div className="wrap grid gap-16 lg:grid-cols-12 lg:items-center">
         <div className="relative lg:col-span-5">
-          <Reveal>
-            <ParallaxImage photo={photos.kennels} className="aspect-[4/5] rounded-xl" sizes="(min-width:1024px) 40vw, 100vw" />
-          </Reveal>
-          <Reveal delay={0.2} className="absolute -bottom-8 -right-4 w-[46%] md:-right-8">
-            <div className="overflow-hidden rounded-xl border-4 border-bone shadow-2xl">
+          <ClipReveal className="relative aspect-[4/5] overflow-hidden">
+            <Image
+              src={photos.kennels.src}
+              alt={photos.kennels.alt}
+              fill
+              sizes="(min-width:1024px) 40vw, 100vw"
+              className="photo-grade object-cover"
+              style={{ objectPosition: photos.kennels.focus }}
+            />
+          </ClipReveal>
+          <Reveal delay={0.35} className="absolute -bottom-10 -right-3 w-[44%] md:-right-10">
+            <div className="border-[6px] border-bone shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]">
               <Image
                 src={photos.handlerNightBond.src}
                 alt={photos.handlerNightBond.alt}
                 width={photos.handlerNightBond.width}
                 height={photos.handlerNightBond.height}
                 sizes="20vw"
-                className="aspect-[3/4] object-cover"
+                className="photo-grade aspect-[3/4] object-cover"
               />
             </div>
           </Reveal>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionHeading id="welfare-title" tone="light" eyebrow="Responsible K9 operations" title={title} lede={intro} />
-          <Stagger className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+          <Stagger className="mt-12 grid gap-px border border-graphite/12 bg-graphite/12 sm:grid-cols-2">
             {welfarePoints.map((w) => (
-              <StaggerItem key={w.title}>
-                <span className="block h-px w-10 bg-signal" />
-                <h3 className="mt-4 text-lg font-bold text-graphite">{w.title}</h3>
-                <p className="mt-2 leading-relaxed text-graphite-muted">{w.body}</p>
+              <StaggerItem key={w.title} className="bg-bone p-6">
+                <span className="block h-px w-8 bg-signal" />
+                <h3 className="mt-5 text-lg font-bold text-graphite">{w.title}</h3>
+                <p className="mt-2 text-[0.96rem] leading-relaxed text-graphite-muted">{w.body}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -460,14 +478,14 @@ export function WelfareSection({
 /* ───────────────────────────── Dog upsell ───────────────────────────── */
 
 export function DogUpsell() {
+  const ph = photos.handlerStreet;
   return (
     <section aria-labelledby="upsell-title" className="relative overflow-hidden bg-ink">
-      <div className="wrap grid gap-0 lg:grid-cols-2">
-        <Reveal className="relative min-h-[360px] lg:min-h-[520px]">
-          <ParallaxImage photo={photos.handlerStreet} className="absolute inset-0" sizes="(min-width:1024px) 50vw, 100vw" />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/90 max-lg:bg-gradient-to-t" />
-        </Reveal>
-        <div className="flex flex-col justify-center py-16 lg:py-24 lg:pl-16">
+      <div className="grid lg:grid-cols-2">
+        <ClipReveal className="relative min-h-[420px] overflow-hidden lg:min-h-[640px]" from="left">
+          <Image src={ph.src} alt={ph.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="photo-grade object-cover" style={{ objectPosition: ph.focus }} />
+        </ClipReveal>
+        <div className="flex flex-col justify-center px-[var(--gutter)] py-16 lg:py-24 lg:pl-20">
           <SectionHeading
             id="upsell-title"
             eyebrow="K9 support"
@@ -482,9 +500,12 @@ export function DogUpsell() {
               </>
             }
           />
-          <Reveal className="mt-8">
+          <Reveal className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/k9-security/" variant="outline" arrow>
               K9 security
+            </ButtonLink>
+            <ButtonLink href="/patrol-dogs/" variant="ghost" arrow>
+              Patrol dogs from {pricing.dog.from}/hr
             </ButtonLink>
           </Reveal>
         </div>
@@ -498,10 +519,7 @@ export function DogUpsell() {
 export function ControlRoomBlock() {
   return (
     <Section tone="ink" aria-labelledby="control-title">
-      <div className="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
-        <Reveal>
-          <ParallaxImage photo={photos.kennelsSite} className="aspect-[16/11] rounded-xl" />
-        </Reveal>
+      <div className="wrap grid gap-14 lg:grid-cols-2 lg:items-center">
         <div>
           <SectionHeading
             id="control-title"
@@ -514,12 +532,36 @@ export function ControlRoomBlock() {
               </>
             }
           />
-          <Reveal className="mt-8">
+          <Reveal className="mt-9">
             <ButtonLink href={contact.phone.href} icon="phone">
               Call {contact.phone.display}
             </ButtonLink>
           </Reveal>
         </div>
+        <Reveal>
+          <div className="border border-line bg-night p-6 font-mono text-[0.82rem] leading-relaxed md:p-8" aria-label="How shift activity is recorded">
+            <p className="flex items-center justify-between border-b border-line pb-4 font-label text-faint">
+              <span>Shift record</span>
+              <span className="flex items-center gap-2 text-white">
+                <span className="h-1.5 w-1.5 animate-[blink_1.6s_steps(2)_infinite] rounded-full bg-signal" /> 24/7
+              </span>
+            </p>
+            <ul className="divide-y divide-line">
+              {[
+                ["Patrol", "Every area patrolled on an agreed route and timetable"],
+                ["Check", "Escape routes, fire doors, extinguishers and call points"],
+                ["Log", "Time-stamped records for your fire risk assessment and insurer"],
+                ["Alarm", "Raise the alarm, call the fire service and help people out"],
+                ["Support", "Control room on hand around the clock, every shift"],
+              ].map(([k, v]) => (
+                <li key={k} className="grid grid-cols-[96px_1fr] gap-4 py-3.5">
+                  <span className="uppercase tracking-[0.08em] text-signal">{k}</span>
+                  <span className="text-muted">{v}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </Section>
   );
@@ -548,11 +590,11 @@ export function ProcessSection({
           <div className="lg:sticky lg:top-32">
             <SectionHeading id="process-title" tone={light ? "light" : "dark"} eyebrow={eyebrow} title={title} />
             <Reveal delay={0.15} className="mt-10 hidden lg:block">
-              <ParallaxImage photo={photos[image]} className="aspect-[5/4] rounded-xl" sizes="40vw" />
+              <ParallaxImage photo={photos[image]} className="aspect-[5/4]" sizes="40vw" />
             </Reveal>
           </div>
         </div>
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-6">
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
           <ProcessSteps steps={steps} tone={light ? "light" : "dark"} />
         </div>
       </div>
@@ -577,15 +619,18 @@ export function FaqSection({
       <JsonLd data={faqJsonLd(faqs)} />
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading id="faq-title" tone={light ? "light" : "dark"} eyebrow="FAQs" title={title} size="md" />
-          <Reveal delay={0.1}>
-            <p className={cn("mt-6", light ? "text-graphite-muted" : "text-muted")}>
-              Anything else? Call the control room on{" "}
-              <a href={contact.phone.href} className={cn("font-semibold underline underline-offset-4", light ? "text-graphite" : "text-white")}>
-                {contact.phone.display}
-              </a>
-            </p>
-          </Reveal>
+          <div className="lg:sticky lg:top-32">
+            <SectionHeading id="faq-title" tone={light ? "light" : "dark"} eyebrow="Questions" title={title} size="md" />
+            <Reveal delay={0.1}>
+              <p className={cn("mt-6 leading-relaxed", light ? "text-graphite-muted" : "text-muted")}>
+                Anything else? Call the control room on{" "}
+                <a href={contact.phone.href} className={cn("font-semibold underline underline-offset-4", light ? "text-graphite" : "text-white")}>
+                  {contact.phone.display}
+                </a>
+                , day or night.
+              </p>
+            </Reveal>
+          </div>
         </div>
         <Reveal className="lg:col-span-8">
           <FaqAccordion faqs={faqs} tone={light ? "light" : "dark"} />
@@ -600,10 +645,15 @@ export function FaqSection({
 export function RelatedServices({ slugs, title = "Related services" }: { slugs: string[]; title?: string }) {
   const cards = relatedCards(slugs);
   return (
-    <Section tone="night" aria-labelledby="related-title" className="!py-20">
+    <Section tone="night" rule aria-labelledby="related-title" className="!py-20 md:!py-24">
       <div className="wrap">
-        <SectionHeading id="related-title" eyebrow="Explore" title={title} size="md" />
-        <Stagger className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading id="related-title" eyebrow="Explore" title={title} size="md" />
+          <ButtonLink href="/services/" variant="outline" size="sm" arrow>
+            All services
+          </ButtonLink>
+        </div>
+        <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
           {cards.map((c) => (
             <StaggerItem key={c.href}>
               <ServiceCard {...c} />
@@ -632,43 +682,40 @@ export function ServiceCard({
 }) {
   const ph = photos[image];
   return (
-    <TiltCard className={cn("group h-full rounded-xl", className)} max={5}>
-      <Link
-        href={href}
-        className="relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-xl border border-line bg-night-2"
-      >
+    <Link href={href} className={cn("group flex h-full flex-col border border-line bg-night-2 transition-colors hover:border-line-strong", className)}>
+      <span className="relative block aspect-[4/3] overflow-hidden">
         <Image
           src={ph.src}
           alt=""
           fill
           sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-          className="object-cover opacity-70 transition-[transform,opacity] duration-1000 ease-out-expo group-hover:scale-[1.06] group-hover:opacity-90"
+          className="photo-grade photo-grade-hover object-cover group-hover:scale-[1.05]"
           style={{ objectPosition: ph.focus }}
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/5" />
         {index !== undefined && (
-          <span className="absolute left-6 top-6 font-label tabular text-white/70">{String(index + 1).padStart(2, "0")}</span>
+          <span className="absolute left-4 top-4 bg-ink/80 px-2 py-1 font-label tabular text-white">{String(index + 1).padStart(2, "0")}</span>
         )}
-        <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-ink/40 text-white backdrop-blur-md transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal">
-          <Icon name="arrowUpRight" size={18} />
+      </span>
+      <span className="relative flex flex-1 flex-col p-6 md:p-7">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-signal transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
+        />
+        <span className="block font-display text-[2rem] text-white">{title}</span>
+        <span className="mt-3 block text-[0.95rem] leading-relaxed text-muted">{summary}</span>
+        <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-white">
+          Find out more
+          <Icon name="arrowRight" size={16} className="text-signal transition-transform duration-500 group-hover:translate-x-1" />
         </span>
-        <span className="relative p-6 [transform:translateZ(30px)]">
-          <span className="block font-display text-2xl text-white">{title}</span>
-          <span className="mt-3 block text-[0.95rem] leading-relaxed text-muted">{summary}</span>
-          <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
-            Find out more
-            <Icon name="arrowRight" size={16} className="transition-transform duration-500 group-hover:translate-x-1" />
-          </span>
-        </span>
-      </Link>
-    </TiltCard>
+      </span>
+    </Link>
   );
 }
 
 export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?: string[]; tone?: "ink" | "night" }) {
   const list = slugs.map((s) => posts.find((p) => p.slug === s)).filter((p): p is (typeof posts)[number] => !!p);
   return (
-    <Section tone={tone} aria-labelledby="guides-title" className="!py-20">
+    <Section tone={tone} aria-labelledby="guides-title" className="!py-20 md:!py-24">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading id="guides-title" eyebrow="Practical buyer guides" title="Related security guides" size="md" />
@@ -676,7 +723,7 @@ export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?
             All Blog &amp; News
           </ButtonLink>
         </div>
-        <Stagger className="mt-10 grid gap-5 md:grid-cols-3">
+        <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
           {list.map((p) => (
             <StaggerItem key={p.slug}>
               <PostCard post={p} />
@@ -691,31 +738,28 @@ export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?
 export function PostCard({ post, priority }: { post: (typeof posts)[number]; priority?: boolean }) {
   const ph = photos[post.cover];
   return (
-    <Link href={`/${post.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-night-2 transition-colors hover:border-line-strong">
+    <Link href={`/${post.slug}/`} className="group flex h-full flex-col border border-line bg-night-2 transition-colors hover:border-line-strong">
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={ph.src}
           alt=""
           fill
-          priority={priority}
+          preload={priority}
           sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-105"
+          className="photo-grade photo-grade-hover object-cover group-hover:scale-105"
           style={{ objectPosition: ph.focus }}
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-night-2/80 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 font-label text-[0.65rem] text-white backdrop-blur">
-          {post.category}
-        </span>
+        <span className="absolute left-4 top-4 bg-ink/85 px-2.5 py-1 font-label text-[0.62rem] text-white">{post.category}</span>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs text-faint">
+        <p className="font-label text-faint">
           {formatDate(post.published)}
           {post.readMinutes ? ` · ${post.readMinutes} min read` : ""}
         </p>
         <h3 className="mt-3 text-lg font-bold leading-snug text-white transition-colors group-hover:text-steel-light">{post.title}</h3>
         {post.description && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{post.description}</p>}
         <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-white">
-          Read guide <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-1" />
+          Read guide <Icon name="arrowRight" size={16} className="text-signal transition-transform group-hover:translate-x-1" />
         </span>
       </div>
     </Link>
@@ -739,13 +783,12 @@ export function QuoteCta({
 }) {
   const ph = photos[image];
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative isolate overflow-hidden bg-ink py-20 md:py-28">
-      <div className="absolute inset-0 -z-10">
-        <Image src={ph.src} alt="" fill sizes="100vw" className="object-cover opacity-35" style={{ objectPosition: ph.focus }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
+    <section id={id} aria-labelledby={`${id}-title`} className="relative isolate overflow-hidden bg-ink py-20 md:py-28 lg:py-36">
+      <div className="absolute inset-y-0 left-0 -z-10 hidden w-[42%] lg:block">
+        <Image src={ph.src} alt="" fill sizes="42vw" className="photo-grade object-cover opacity-45" style={{ objectPosition: ph.focus }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/40 via-ink/70 to-ink" />
       </div>
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
           <SectionHeading
             id={`${id}-title`}
@@ -754,14 +797,22 @@ export function QuoteCta({
             size="lg"
             lede="Leave your name, number and site postcode. We will call you back, book your free site risk assessment check and send a tailored quote within 48 hours."
           />
-          <Reveal delay={0.2} className="mt-10 space-y-4">
-            <a href={contact.phone.href} className="group flex items-center gap-4">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-signal text-white">
-                <Icon name="phone" size={22} />
-              </span>
-              <span>
-                <span className="block font-label text-faint">Need cover tonight? Call</span>
-                <span className="block font-display text-3xl text-white transition-colors group-hover:text-signal">{contact.phone.display}</span>
+          <Reveal delay={0.15}>
+            <ol className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
+              {processSteps.map((s, i) => (
+                <li key={s.title} className="bg-ink/90 p-5">
+                  <span className="font-label tabular text-signal">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mt-2 block font-semibold text-white">{s.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{s.body}</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+          <Reveal delay={0.2} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href={contact.phone.href} className="group">
+              <span className="block font-label text-faint">Need cover tonight? Call</span>
+              <span className="mt-1 block font-display text-[2.6rem] leading-none tabular text-white transition-colors group-hover:text-signal-hover">
+                {contact.phone.display}
               </span>
             </a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-muted hover:text-white">
@@ -770,10 +821,10 @@ export function QuoteCta({
           </Reveal>
         </div>
         <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-          <div className="rounded-2xl border border-line-strong bg-night-2/85 p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl md:p-8">
-            <p className="font-label text-steel-light">Get a free quote</p>
+          <div className="border border-line-strong border-t-signal bg-night p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] md:p-9 [border-top-width:2px]">
+            <p className="font-display text-[2rem] text-white">Get a free quote</p>
             <p className="mt-2 text-sm text-muted">Name, number and site postcode. We will call you back.</p>
-            <EnquiryForm variant="quick" service={service} showShutdownDates={showShutdownDates} className="mt-6" id={`${id}-form`} />
+            <EnquiryForm variant="quick" service={service} showShutdownDates={showShutdownDates} className="mt-7" id={`${id}-form`} />
           </div>
         </Reveal>
       </div>

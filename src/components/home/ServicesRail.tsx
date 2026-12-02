@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, DESKTOP_MOTION, connectScrollTrigger } from "@/lib/gsap";
 import { photos, type PhotoKey } from "@/content/media";
-import { Eyebrow } from "@/components/ui/Section";
+import { Eyebrow } from "@/components/home/classic/Section";
 import { Icon } from "@/components/ui/Icon";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/home/classic/Button";
 
 export type RailItem = { href: string; title: string; summary: string; image: PhotoKey; tag: string };
 
@@ -74,7 +74,7 @@ export function ServicesRail({ items }: { items: RailItem[] }) {
         <div className="wrap flex flex-wrap items-end justify-between gap-6 lg:pt-[var(--header-h)]">
           <div className="max-w-2xl">
             <Eyebrow index="04">Beyond the dogs</Eyebrow>
-            <h2 id="rail-title" className="mt-5 font-display text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)] text-white">
+            <h2 id="rail-title" className="mt-5 font-display-classic text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)] text-white">
               Every kind of site, covered
             </h2>
           </div>
@@ -113,8 +113,8 @@ export function ServicesRail({ items }: { items: RailItem[] }) {
                 </div>
                 <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
                 <span className="absolute left-6 top-6 flex items-center gap-3">
-                  <span className="font-label tabular text-white/80">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="rounded-full border border-white/20 bg-ink/40 px-2.5 py-1 font-label text-[0.6rem] text-white/80 backdrop-blur">
+                  <span className="font-label-classic tabular text-white/80">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="rounded-full border border-white/20 bg-ink/40 px-2.5 py-1 font-label-classic text-[0.6rem] text-white/80 backdrop-blur">
                     {it.tag}
                   </span>
                 </span>
@@ -122,7 +122,7 @@ export function ServicesRail({ items }: { items: RailItem[] }) {
                   <Icon name="arrowUpRight" size={18} />
                 </span>
                 <span className="relative p-6 md:p-7">
-                  <span className="block font-display text-[1.7rem] leading-tight text-white">{it.title}</span>
+                  <span className="block font-display-classic text-[1.7rem] leading-tight text-white">{it.title}</span>
                   <span className="mt-3 block max-w-sm text-[0.95rem] leading-relaxed text-muted">{it.summary}</span>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
                     Find out more <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-1" />

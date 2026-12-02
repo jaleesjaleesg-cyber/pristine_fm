@@ -138,3 +138,46 @@ export function SplitWords({
     </motion.span>
   );
 }
+
+/**
+ * Wipes an image (or any block) into view from the bottom edge while the
+ * content inside settles from a slight zoom. Uses clip-path and transform
+ * only, so it stays on the compositor.
+ */
+export function ClipReveal({
+  children,
+  className,
+  innerClassName,
+  delay = 0,
+  from = "bottom",
+}: {
+  children: ReactNode;
+  className?: string;
+  innerClassName?: string;
+  delay?: number;
+  from?: "bottom" | "left" | "right";
+}) {
+  const reduce = useReducedMotion();
+  const hidden = { bottom: "inset(100% 0% 0% 0%)", left: "inset(0% 100% 0% 0%)", right: "inset(0% 0% 0% 100%)" }[from];
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div
+      data-reveal
+      className={className}
+      initial={{ clipPath: hidden }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 1.25, ease: [0.76, 0, 0.24, 1], delay }}
+    >
+      <motion.div
+        className={cn("h-full w-full", innerClassName)}
+        initial={{ scale: 1.14 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 1.8, ease: EASE, delay }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}

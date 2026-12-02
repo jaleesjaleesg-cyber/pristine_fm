@@ -10,20 +10,20 @@ export function Logo({ className, tone = "light" }: { className?: string; tone?:
         alt=""
         width={240}
         height={280}
-        priority
-        className="h-10 w-auto drop-shadow-[0_4px_14px_rgb(0_0_0/0.35)] transition-transform duration-500 ease-out-expo group-hover:-rotate-3 group-hover:scale-105"
-        sizes="40px"
+        preload
+        className="h-9 w-auto transition-transform duration-500 ease-out-expo group-hover:scale-105"
+        sizes="36px"
       />
       <span className="flex flex-col whitespace-nowrap leading-none">
         <span
           className={cn(
-            "font-display text-[1.15rem] tracking-[-0.01em]",
+            "font-display text-[1.45rem] uppercase leading-none tracking-[0.01em]",
             tone === "light" ? "text-white" : "text-graphite",
           )}
         >
-          PRISTINE FM
+          Pristine FM
         </span>
-        <span className={cn("mt-1 font-label text-[0.62rem] tracking-[0.2em]", tone === "light" ? "text-muted" : "text-graphite-muted")}>
+        <span className={cn("mt-1 font-label text-[0.58rem] tracking-[0.14em]", tone === "light" ? "text-faint" : "text-graphite-muted")}>
           K9 &amp; Security Services
         </span>
       </span>

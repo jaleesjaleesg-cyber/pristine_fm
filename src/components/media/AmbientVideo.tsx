@@ -87,8 +87,9 @@ export function AmbientVideo({
         type="button"
         onClick={toggle}
         className={cn(
-          "absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-ink/50 text-white backdrop-blur-md transition-colors hover:bg-ink/80",
-          controlClassName,
+          "absolute z-10 flex h-10 w-10 items-center justify-center border border-white/25 bg-ink/60 text-white transition-colors hover:bg-ink/90",
+          // A caller-supplied class replaces the default position rather than competing with it.
+          controlClassName ?? "bottom-4 right-4",
         )}
         aria-label={playing ? "Pause video" : "Play video"}
       >

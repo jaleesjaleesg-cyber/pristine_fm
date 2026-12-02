@@ -29,7 +29,7 @@ export function StatsBand() {
             delay={i * 0.08}
             className={`border-line py-9 md:py-12 ${i % 2 === 1 ? "border-l pl-6 md:pl-10" : "pr-6"} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-10" : ""}`}
           >
-            <p className="font-display text-[clamp(2.4rem,1.6rem+3vw,4.2rem)] leading-none tracking-[-0.04em] text-white">{s.value}</p>
+            <p className="font-display-classic text-[clamp(2.4rem,1.6rem+3vw,4.2rem)] leading-none tracking-[-0.04em] text-white">{s.value}</p>
             <p className="mt-3 text-sm text-muted md:text-base">{s.label}</p>
           </Reveal>
         ))}
@@ -42,7 +42,7 @@ export function StatsBand() {
               href={m.href}
               tabIndex={i >= marquee.length ? -1 : undefined}
               aria-hidden={i >= marquee.length ? true : undefined}
-              className="flex items-center gap-10 whitespace-nowrap font-display text-xl text-white/30 transition-colors hover:text-white md:text-2xl"
+              className="flex items-center gap-10 whitespace-nowrap font-display-classic text-xl text-white/30 transition-colors hover:text-white md:text-2xl"
             >
               {m.label}
               <span className="h-2 w-2 rotate-45 bg-signal" aria-hidden="true" />

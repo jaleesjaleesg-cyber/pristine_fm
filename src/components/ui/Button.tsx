@@ -7,20 +7,19 @@ type Variant = "primary" | "outline" | "outlineDark" | "ghost" | "dark" | "whats
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-signal text-white border-signal hover:bg-signal-hover hover:border-signal-hover shadow-[0_10px_30px_-10px_rgb(214_50_42/0.7)]",
-  outline: "border-line-strong text-text hover:border-white/50 hover:bg-white/[0.04]",
+  primary: "bg-signal text-white border-signal hover:bg-signal-hover hover:border-signal-hover",
+  outline: "border-line-strong text-text hover:border-white/60 hover:bg-white/[0.04]",
   outlineDark: "border-graphite/25 text-graphite hover:border-graphite hover:bg-graphite/[0.04]",
   ghost: "border-transparent text-text hover:bg-white/[0.06]",
   dark: "bg-graphite text-bone border-graphite hover:bg-night",
-  light: "bg-bone text-graphite border-bone hover:bg-white",
-  whatsapp: "bg-whatsapp/10 text-text border-whatsapp/40 hover:bg-whatsapp/20 hover:border-whatsapp/70",
+  light: "bg-paper text-graphite border-paper hover:bg-white",
+  whatsapp: "bg-transparent text-text border-whatsapp/45 hover:bg-whatsapp/10 hover:border-whatsapp/80",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm gap-2",
-  md: "h-12 px-5 text-[0.95rem] gap-2.5",
-  lg: "h-14 px-7 text-base gap-3",
+  sm: "h-10 px-4 text-[0.88rem] gap-2",
+  md: "h-12 px-5 text-[0.94rem] gap-2.5",
+  lg: "h-14 px-6 text-[0.98rem] gap-3",
 };
 
 type CommonProps = {
@@ -57,7 +56,7 @@ function Inner({ icon, arrow, children }: Pick<CommonProps, "icon" | "arrow" | "
 }
 
 const base =
-  "group/btn relative inline-flex select-none items-center justify-center whitespace-nowrap rounded-md border font-semibold tracking-[0.005em] transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+  "group/btn relative inline-flex select-none items-center justify-center whitespace-nowrap rounded-sm border font-semibold tracking-[0.01em] transition-[background-color,border-color,color,transform] duration-300 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
 
 export function ButtonLink({
   href,

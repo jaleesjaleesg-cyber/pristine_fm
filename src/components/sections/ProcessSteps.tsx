@@ -35,15 +35,15 @@ export function ProcessSteps({ steps, tone = "dark" }: { steps: readonly Item[];
         >
           <span
             className={cn(
-              "relative z-10 flex h-12 w-12 items-center justify-center rounded-full border font-label text-sm tabular",
+              "relative z-10 flex h-12 w-12 items-center justify-center border font-label text-[0.8rem] tabular",
               dark ? "border-line-strong bg-night text-white" : "border-graphite/20 bg-bone text-graphite",
             )}
           >
             {String(i + 1).padStart(2, "0")}
           </span>
-          <div className="pt-2.5">
-            <h3 className={cn("text-xl font-bold leading-snug md:text-2xl", dark ? "text-white" : "text-graphite")}>{s.title}</h3>
-            <p className={cn("mt-2 max-w-xl leading-relaxed", dark ? "text-muted" : "text-graphite-muted")}>{s.body}</p>
+          <div className="pt-2">
+            <h3 className={cn("font-display text-[1.9rem] leading-none md:text-[2.3rem]", dark ? "text-white" : "text-graphite")}>{s.title}</h3>
+            <p className={cn("mt-3 max-w-xl leading-relaxed", dark ? "text-muted" : "text-graphite-muted")}>{s.body}</p>
           </div>
         </motion.li>
       ))}

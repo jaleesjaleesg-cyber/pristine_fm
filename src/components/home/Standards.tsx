@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { accreditations, company } from "@/content/site";
-import { Section, SectionHeading } from "@/components/ui/Section";
+import { Section, SectionHeading } from "@/components/home/classic/Section";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion/Reveal";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Counter } from "@/components/motion/Counter";
@@ -29,7 +29,7 @@ export function Standards({ index = "07" }: { index?: string }) {
             <Reveal delay={0.2} className="relative mt-6">
               <LazyShield className="h-[260px] lg:h-[360px]" />
               <div className="mt-2 flex items-end gap-4 lg:absolute lg:bottom-2 lg:left-0 lg:mt-0">
-                <span className="font-display text-[6rem] leading-[0.8] tracking-[-0.05em] text-white">
+                <span className="font-display-classic text-[6rem] leading-[0.8] tracking-[-0.05em] text-white">
                   <Counter to={17} />
                 </span>
                 <span className="pb-1 text-muted">

@@ -1,4 +1,4 @@
-import { Section, SectionHeading } from "@/components/ui/Section";
+import { Section, SectionHeading } from "@/components/home/classic/Section";
 import { Gallery, type GalleryItem } from "@/components/media/Gallery";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { photos, videos } from "@/content/media";

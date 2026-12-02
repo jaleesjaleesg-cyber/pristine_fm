@@ -5,13 +5,14 @@ import { SplitWords, Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
-type Tone = "night" | "ink" | "surface" | "bone";
+type Tone = "night" | "ink" | "surface" | "bone" | "paper";
 
 const tones: Record<Tone, string> = {
   night: "bg-night text-text",
   ink: "bg-ink text-text",
   surface: "bg-night-2 text-text",
   bone: "bg-bone text-graphite",
+  paper: "bg-paper text-graphite",
 };
 
 export function Section({
@@ -19,7 +20,9 @@ export function Section({
   tone = "night",
   className,
   id,
-  grid,
+  /** Kept for API compatibility; the redesign no longer draws background grids. */
+  grid: _grid,
+  rule,
   ...rest
 }: {
   children: ReactNode;
@@ -27,24 +30,33 @@ export function Section({
   className?: string;
   id?: string;
   grid?: boolean;
+  /** Draw a hairline at the top edge of the section. */
+  rule?: boolean;
   "aria-labelledby"?: string;
 }) {
+  void _grid;
+  const light = tone === "bone" || tone === "paper";
   return (
-    <section id={id} data-tone={tone} className={cn("relative py-20 md:py-28 lg:py-32", tones[tone], className)} {...rest}>
-      {grid && (
-        <div
-          aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]",
-            tone === "bone" ? "bg-grid-light" : "bg-grid",
-          )}
-        />
+    <section
+      id={id}
+      data-tone={tone}
+      className={cn(
+        "relative py-20 md:py-28 lg:py-36",
+        tones[tone],
+        rule && (light ? "border-t border-graphite/12" : "border-t border-line"),
+        className,
       )}
-      <div className="relative">{children}</div>
+      {...rest}
+    >
+      {children}
     </section>
   );
 }
 
+/**
+ * Section marker: a short signal-red rule and a monospace label. `index`
+ * is accepted for compatibility and shown as a quiet reference.
+ */
 export function Eyebrow({
   children,
   index,
@@ -57,13 +69,10 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p className={cn("flex items-center gap-3 font-label", tone === "dark" ? "text-steel-light" : "text-steel", className)}>
-      {index ? (
-        <span className={cn("tabular", tone === "dark" ? "text-signal" : "text-signal")}>{index}</span>
-      ) : (
-        <span className="h-px w-8 bg-signal" aria-hidden="true" />
-      )}
+    <p className={cn("flex items-center gap-3 font-label", tone === "dark" ? "text-muted" : "text-graphite-muted", className)}>
+      <span className="h-px w-6 shrink-0 bg-signal" aria-hidden="true" />
       <span>{children}</span>
+      {index && <span className={cn("tabular", tone === "dark" ? "text-faint" : "text-graphite-muted/70")}>/{index}</span>}
     </p>
   );
 }
@@ -92,14 +101,14 @@ export function SectionHeading({
   size?: "md" | "lg" | "xl";
 }) {
   const sizes = {
-    md: "text-[clamp(1.75rem,1.2rem+2vw,2.6rem)]",
-    lg: "text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)]",
-    xl: "text-[clamp(2.6rem,1.4rem+5vw,5.6rem)]",
+    md: "text-[clamp(2rem,1.45rem+2.2vw,3.1rem)]",
+    lg: "text-[clamp(2.5rem,1.6rem+3.6vw,4.75rem)]",
+    xl: "text-[clamp(3rem,1.6rem+5.6vw,7rem)]",
   };
   return (
     <div className={cn(align === "center" && "mx-auto text-center", "max-w-3xl", className)}>
       {eyebrow && (
-        <Reveal y={12}>
+        <Reveal y={10}>
           <Eyebrow index={index} tone={tone} className={cn(align === "center" && "justify-center")}>
             {eyebrow}
           </Eyebrow>
@@ -110,17 +119,17 @@ export function SectionHeading({
         className={cn(
           "font-display text-balance",
           sizes[size],
-          eyebrow && "mt-5",
+          eyebrow && "mt-6",
           tone === "dark" ? "text-white" : "text-graphite",
         )}
       >
         <SplitWords text={title} />
       </As>
       {lede && (
-        <Reveal delay={0.15}>
+        <Reveal delay={0.12}>
           <div
             className={cn(
-              "mt-6 max-w-2xl text-pretty text-lg leading-relaxed",
+              "mt-7 max-w-2xl text-pretty text-lg leading-relaxed",
               align === "center" && "mx-auto",
               tone === "dark" ? "text-muted" : "text-graphite-muted",
             )}
@@ -133,22 +142,23 @@ export function SectionHeading({
   );
 }
 
-export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; path: string }[]; tone?: "dark" | "light" }) {
   const all = [{ name: "Home", path: "/" }, ...items];
+  const dark = tone === "dark";
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(all)} />
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-2 text-sm text-faint">
+        <ol className={cn("flex flex-wrap items-center gap-2 font-label", dark ? "text-faint" : "text-graphite-muted")}>
           {all.map((it, i) => (
             <li key={it.path} className="flex items-center gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
               {i < all.length - 1 ? (
-                <Link href={it.path} className="transition-colors hover:text-white">
+                <Link href={it.path} className={cn("transition-colors", dark ? "hover:text-white" : "hover:text-graphite")}>
                   {it.name}
                 </Link>
               ) : (
-                <span aria-current="page" className="text-muted">
+                <span aria-current="page" className={dark ? "text-muted" : "text-graphite"}>
                   {it.name}
                 </span>
               )}

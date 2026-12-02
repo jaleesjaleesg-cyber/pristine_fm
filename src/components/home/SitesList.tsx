@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, useState, type PointerEvent } from "react";
 import { photos, type PhotoKey } from "@/content/media";
-import { SectionHeading } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/home/classic/Section";
 import { Icon } from "@/components/ui/Icon";
 
 const sites: { title: string; body: string; href: string; image: PhotoKey }[] = [
@@ -60,8 +60,8 @@ export function SitesList() {
                   onFocus={() => setActive(i)}
                   className="group grid items-center gap-3 py-7 md:grid-cols-[80px_1fr_1.2fr_48px] md:gap-8 md:py-9"
                 >
-                  <span className="font-label tabular text-graphite-muted">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-display text-[clamp(1.6rem,1.1rem+1.8vw,2.6rem)] leading-none transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-signal">
+                  <span className="font-label-classic tabular text-graphite-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display-classic text-[clamp(1.6rem,1.1rem+1.8vw,2.6rem)] leading-none transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-signal">
                     {s.title}
                   </span>
                   <span className="text-[0.98rem] leading-relaxed text-graphite-muted">{s.body}</span>

@@ -16,7 +16,7 @@ import {
   ProcessSection,
   QuoteCta,
   WelfareSection,
-} from "@/components/sections/shared";
+} from "@/components/home/classic/shared";
 import { k9Faqs, services, k9Hub } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
@@ -39,7 +39,8 @@ const railItems: RailItem[] = [
 
 export default function HomePage() {
   return (
-    <>
+    // .home-classic restores the homepage's original design tokens (see globals.css).
+    <div className="home-classic grain">
       <HomeHero />
       <StatsBand />
       <DdrIntro />
@@ -60,6 +61,6 @@ export default function HomePage() {
       <CoverageSection index="08" />
       <FaqSection faqs={k9Faqs} title="K9 security, answered" />
       <QuoteCta />
-    </>
+    </div>
   );
 }

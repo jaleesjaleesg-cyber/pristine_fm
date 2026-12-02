@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
 import type { Photo } from "@/content/media";
+import { useScrollMap } from "@/lib/useScrollMap";
 
 /** Image that drifts gently against the scroll direction inside its frame. */
 export function ParallaxImage({
@@ -28,7 +29,7 @@ export function ParallaxImage({
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
+  const y = useScrollMap(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>
@@ -38,8 +39,8 @@ export function ParallaxImage({
           alt={alt ?? photo.alt}
           fill
           sizes={sizes}
-          priority={priority}
-          className="object-cover"
+          preload={priority}
+          className="photo-grade object-cover"
           style={{ objectPosition: photo.focus }}
         />
       </motion.div>

@@ -22,7 +22,7 @@ export default function NotFound() {
           poster={videos.nightPatrol.poster}
           label={videos.nightPatrol.description}
           className="h-full w-full"
-          controlClassName="bottom-24 lg:bottom-6"
+          controlClassName="bottom-24 right-4 lg:bottom-6"
         />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-ink/50" />

@@ -12,8 +12,9 @@ import {
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { videos, photos } from "@/content/media";
 import { accreditations, contact } from "@/content/site";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/home/classic/Button";
 import { Icon } from "@/components/ui/Icon";
+import { useScrollMap } from "@/lib/useScrollMap";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -87,11 +88,11 @@ export function HomeHero() {
 
   // Scroll-linked exit.
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const panelY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const panelRotX = useTransform(scrollYProgress, [0, 1], [0, 18]);
-  const panelScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const contentY = useScrollMap(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const contentOpacity = useScrollMap(scrollYProgress, [0, 0.7], [1, 0]);
+  const panelY = useScrollMap(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const panelRotX = useScrollMap(scrollYProgress, [0, 1], [0, 18]);
+  const panelScale = useScrollMap(scrollYProgress, [0, 1], [1, 0.9]);
 
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "mouse" || reduce) return;
@@ -146,7 +147,7 @@ export function HomeHero() {
       <div className="wrap grid min-h-[100svh] items-center gap-10 pb-28 pt-[calc(var(--header-h)+48px)] lg:grid-cols-12 lg:pb-20 lg:pt-[calc(var(--header-h)+var(--topbar-h)+24px)]">
         <motion.div className="relative z-10 lg:col-span-7" style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}>
           <motion.p
-            className="flex items-center gap-3 font-label text-steel-light"
+            className="flex items-center gap-3 font-label-classic text-steel-light"
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
@@ -158,7 +159,7 @@ export function HomeHero() {
             Professional dog handling · 24/7 control room
           </motion.p>
 
-          <h1 id="hero-title" className="mt-7 font-display text-[clamp(2.9rem,1rem+5.6vw,6.2rem)] leading-[0.92] tracking-[-0.035em] text-white">
+          <h1 id="hero-title" className="mt-7 font-display-classic text-[clamp(2.9rem,1rem+5.6vw,6.2rem)] leading-[0.92] tracking-[-0.035em] text-white">
             {title.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
@@ -276,15 +277,15 @@ export function HomeHero() {
                 <Corner className="right-4 top-4 border-r-2 border-t-2" />
                 <Corner className="bottom-4 left-4 border-b-2 border-l-2" />
                 <Corner className="bottom-4 right-4 border-b-2 border-r-2" />
-                <div className="absolute left-7 top-7 flex items-center gap-2 font-label text-[0.68rem] text-white">
+                <div className="absolute left-7 top-7 flex items-center gap-2 font-label-classic text-[0.68rem] text-white">
                   <span className="h-2 w-2 animate-[blink_1.4s_steps(2)_infinite] rounded-full bg-signal" />
                   Night patrol
                 </div>
-                <div className="absolute right-7 top-7 font-label text-[0.68rem] text-white/80">K9 unit</div>
+                <div className="absolute right-7 top-7 font-label-classic text-[0.68rem] text-white/80">K9 unit</div>
                 <div className="absolute inset-x-7 bottom-7 flex items-end justify-between">
                   <div>
-                    <p className="font-label text-[0.62rem] text-white/60">Handler’s view</p>
-                    <p className="mt-1 font-label text-xs tabular text-white">
+                    <p className="font-label-classic text-[0.62rem] text-white/60">Handler’s view</p>
+                    <p className="mt-1 font-label-classic text-xs tabular text-white">
                       00:00:{String(Math.floor(desk.time)).padStart(2, "0")}
                     </p>
                   </div>
@@ -318,7 +319,7 @@ export function HomeHero() {
                   />
                 </div>
                 <div className="p-3">
-                  <p className="font-label text-[0.6rem] text-steel-light">Licensed handler</p>
+                  <p className="font-label-classic text-[0.6rem] text-steel-light">Licensed handler</p>
                   <p className="mt-1 text-xs font-semibold leading-snug text-white">NASDU Level 2 Award</p>
                 </div>
               </motion.div>
@@ -331,10 +332,10 @@ export function HomeHero() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1.2, ease: EASE, delay: 1.05 }}
               >
-                <p className="flex items-center gap-2 font-label text-[0.6rem] text-faint">
+                <p className="flex items-center gap-2 font-label-classic text-[0.6rem] text-faint">
                   <Icon name="radio" size={14} className="text-signal" /> Control room
                 </p>
-                <p className="mt-1 font-display text-2xl text-white">24/7</p>
+                <p className="mt-1 font-display-classic text-2xl text-white">24/7</p>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -359,7 +360,7 @@ export function HomeHero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
       >
-        <span className="font-label text-[0.62rem] text-faint">Scroll</span>
+        <span className="font-label-classic text-[0.62rem] text-faint">Scroll</span>
         <span className="relative h-12 w-px overflow-hidden bg-line-strong">
           <motion.span
             className="absolute inset-x-0 top-0 h-1/2 bg-signal"

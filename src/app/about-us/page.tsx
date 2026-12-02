@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { CoverageSection, NumberedGrid, ProcessSection, QuoteCta } from "@/components/sections/shared";
-import { Standards } from "@/components/home/Standards";
+import { Credentials } from "@/components/sections/Credentials";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/media/ParallaxImage";
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Standards index="03" />
+      <Credentials index="03" />
       <CoverageSection />
       <ProcessSection image="dogUnitDusk" />
       <QuoteCta title="Need a site covered tonight?" image="handlerStreet" />

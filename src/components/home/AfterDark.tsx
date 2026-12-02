@@ -1,7 +1,7 @@
-import { Section, SectionHeading } from "@/components/ui/Section";
+import { Section, SectionHeading } from "@/components/home/classic/Section";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion/Reveal";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { ParallaxImage } from "@/components/media/ParallaxImage";
+import { ParallaxImage } from "@/components/home/classic/ParallaxImage";
 import { photos } from "@/content/media";
 
 const losses: { title: string; body: string; icon: IconName }[] = [

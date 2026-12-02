@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, DESKTOP_MOTION, connectScrollTrigger } from "@/lib/gsap";
 import { photos, type PhotoKey } from "@/content/media";
 import { Reveal, SplitWords } from "@/components/motion/Reveal";
-import { Eyebrow } from "@/components/ui/Section";
+import { Eyebrow } from "@/components/home/classic/Section";
 import { Icon } from "@/components/ui/Icon";
 
 const steps: { word: string; image: PhotoKey; body: string; points: string[]; icon: "eye" | "shield" | "radio" }[] = [
@@ -38,7 +38,7 @@ function Intro() {
       <Reveal y={12}>
         <Eyebrow index="01">Why K9</Eyebrow>
       </Reveal>
-      <h2 className="mt-5 font-display text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)] text-balance text-white">
+      <h2 className="mt-5 font-display-classic text-[clamp(2.1rem,1.3rem+3.2vw,3.9rem)] text-balance text-white">
         <SplitWords text="Why a dog team changes the night" />
       </h2>
       <Reveal delay={0.15}>
@@ -54,10 +54,10 @@ function Intro() {
 function StepText({ s, i }: { s: (typeof steps)[number]; i: number }) {
   return (
     <>
-      <p className="flex items-center gap-3 font-label text-faint">
+      <p className="flex items-center gap-3 font-label-classic text-faint">
         <span className="tabular text-signal">{String(i + 1).padStart(2, "0")}</span> / 03
       </p>
-      <h3 className="mt-4 font-display text-[clamp(3rem,2rem+4vw,6.5rem)] leading-none tracking-[-0.04em] text-white">
+      <h3 className="mt-4 font-display-classic text-[clamp(3rem,2rem+4vw,6.5rem)] leading-none tracking-[-0.04em] text-white">
         {s.word}
       </h3>
       <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{s.body}</p>
@@ -171,7 +171,7 @@ export function DetectDeterRespond() {
                   >
                     <Image src={ph.src} alt={ph.alt} fill sizes="460px" className="object-cover" style={{ objectPosition: ph.focus }} />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 font-label text-[0.65rem] text-white backdrop-blur">
+                    <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 font-label-classic text-[0.65rem] text-white backdrop-blur">
                       <Icon name={s.icon} size={14} className="text-signal" /> {s.word.replace(".", "")}
                     </div>
                   </div>
