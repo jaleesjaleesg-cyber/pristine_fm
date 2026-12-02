@@ -1,0 +1,140 @@
+"use client";
+
+import { motion, useReducedMotion, type Variants } from "motion/react";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+type RevealProps = {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+  as?: "div" | "li" | "section" | "article" | "span" | "p";
+  /** Fraction of the element that must be visible before it animates. */
+  amount?: number;
+};
+
+/** Fades and lifts content into view once, when it scrolls into the viewport. */
+export function Reveal({ children, className, delay = 0, y = 28, as = "div", amount = 0.2 }: RevealProps) {
+  const reduce = useReducedMotion();
+  const Comp = motion[as];
+  return (
+    <Comp
+      data-reveal
+      className={className}
+      initial={{ opacity: 0, y: reduce ? 0 : y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount }}
+      transition={{ duration: 0.9, ease: EASE, delay }}
+    >
+      {children}
+    </Comp>
+  );
+}
+
+const container: Variants = {
+  hidden: {},
+  show: (stagger: number = 0.08) => ({ transition: { staggerChildren: stagger } }),
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
+
+/** Staggers its direct `StaggerItem` children into view. */
+export function Stagger({
+  children,
+  className,
+  stagger = 0.08,
+  as = "div",
+  amount = 0.15,
+}: {
+  children: ReactNode;
+  className?: string;
+  stagger?: number;
+  as?: "div" | "ul" | "ol" | "dl";
+  amount?: number;
+}) {
+  const Comp = motion[as];
+  return (
+    <Comp
+      className={className}
+      variants={container}
+      custom={stagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount }}
+    >
+      {children}
+    </Comp>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className,
+  as = "div",
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "div" | "li" | "article";
+}) {
+  const Comp = motion[as];
+  return (
+    <Comp data-reveal className={className} variants={item}>
+      {children}
+    </Comp>
+  );
+}
+
+/**
+ * Splits a heading into words that rise out of a mask. Text stays real text
+ * for search engines and screen readers.
+ */
+export function SplitWords({
+  text,
+  className,
+  wordClassName,
+  delay = 0,
+  stagger = 0.045,
+  immediate = false,
+}: {
+  text: string;
+  className?: string;
+  wordClassName?: string;
+  delay?: number;
+  stagger?: number;
+  /** Animate on mount instead of on scroll (for above-the-fold headings). */
+  immediate?: boolean;
+}) {
+  const words = text.split(" ");
+  const anim = immediate
+    ? { initial: "hidden", animate: "show" }
+    : { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.5 } };
+  return (
+    <motion.span
+      className={cn("inline", className)}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
+      {...anim}
+    >
+      {words.map((w, i) => (
+        <span key={i} className="inline-flex overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">
+          <motion.span
+            data-reveal
+            className={cn("inline-block will-change-transform", wordClassName)}
+            variants={{
+              hidden: { y: "108%" },
+              show: { y: "0%", transition: { duration: 1, ease: EASE } },
+            }}
+          >
+            {w}
+            {i < words.length - 1 ? " " : ""}
+          </motion.span>
+        </span>
+      ))}
+    </motion.span>
+  );
+}

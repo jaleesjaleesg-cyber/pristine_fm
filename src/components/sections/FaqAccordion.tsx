@@ -1,0 +1,84 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useId, useState } from "react";
+import { cn } from "@/lib/cn";
+import type { Faq } from "@/content/services";
+
+export function FaqAccordion({ faqs, tone = "light" }: { faqs: readonly Faq[]; tone?: "light" | "dark" }) {
+  const [open, setOpen] = useState<number | null>(0);
+  const base = useId();
+  const dark = tone === "dark";
+
+  return (
+    <div className={cn("border-t", dark ? "border-line" : "border-graphite/15")}>
+      {faqs.map((f, i) => {
+        const isOpen = open === i;
+        const btnId = `${base}-q-${i}`;
+        const panelId = `${base}-a-${i}`;
+        return (
+          <div key={f.q} className={cn("border-b", dark ? "border-line" : "border-graphite/15")}>
+            <h3>
+              <button
+                id={btnId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? null : i)}
+                className={cn(
+                  "group flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold leading-snug transition-colors md:text-xl",
+                  dark ? "text-white hover:text-steel-light" : "text-graphite hover:text-steel",
+                )}
+              >
+                <span className="flex gap-4">
+                  <span className={cn("mt-1 font-label tabular", isOpen ? "text-signal" : dark ? "text-faint" : "text-graphite-muted")}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {f.q}
+                </span>
+                <span
+                  className={cn(
+                    "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300",
+                    isOpen ? "border-signal bg-signal text-white" : dark ? "border-line-strong" : "border-graphite/25",
+                  )}
+                  aria-hidden="true"
+                >
+                  <span className="absolute h-0.5 w-3.5 bg-current" />
+                  <span
+                    className={cn(
+                      "absolute h-3.5 w-0.5 bg-current transition-transform duration-300",
+                      isOpen && "rotate-90 scale-0",
+                    )}
+                  />
+                </span>
+              </button>
+            </h3>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={btnId}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <p
+                    className={cn(
+                      "max-w-3xl pb-7 pl-10 text-[1.02rem] leading-relaxed md:pl-11",
+                      dark ? "text-muted" : "text-graphite-muted",
+                    )}
+                  >
+                    {f.a}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

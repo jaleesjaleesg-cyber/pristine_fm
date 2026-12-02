@@ -1,0 +1,373 @@
+"use client";
+
+import Image from "next/image";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { videos, photos } from "@/content/media";
+import { accreditations, contact } from "@/content/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function useVideoPlayback(ref: React.RefObject<HTMLVideoElement | null>) {
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const onTime = () => setTime(v.currentTime);
+    const onPlay = () => setPlaying(true);
+    const onPause = () => setPlaying(false);
+    v.addEventListener("timeupdate", onTime);
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onPause);
+
+    let io: IntersectionObserver | undefined;
+    if (!reduce && !conn?.saveData && !userPaused) {
+      io = new IntersectionObserver(
+        ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+        { threshold: 0.05 },
+      );
+      io.observe(v);
+    }
+    return () => {
+      io?.disconnect();
+      v.removeEventListener("timeupdate", onTime);
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onPause);
+    };
+  }, [ref, userPaused]);
+
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) {
+      setUserPaused(false);
+      v.play().catch(() => {});
+    } else {
+      setUserPaused(true);
+      v.pause();
+    }
+  };
+  return { playing, time, toggle };
+}
+
+function Corner({ className }: { className: string }) {
+  return <span aria-hidden="true" className={`absolute h-5 w-5 border-white/70 ${className}`} />;
+}
+
+export function HomeHero() {
+  const section = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const desktopVideo = useRef<HTMLVideoElement>(null);
+  const mobileVideo = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+  const desk = useVideoPlayback(desktopVideo);
+  const mob = useVideoPlayback(mobileVideo);
+
+  // Pointer-driven tilt for the video panel.
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rx = useSpring(useTransform(py, [-1, 1], [7, -7]), { stiffness: 120, damping: 20 });
+  const ry = useSpring(useTransform(px, [-1, 1], [-10, 10]), { stiffness: 120, damping: 20 });
+  const depthX = useSpring(useTransform(px, [-1, 1], [-18, 18]), { stiffness: 120, damping: 20 });
+  const depthY = useSpring(useTransform(py, [-1, 1], [-14, 14]), { stiffness: 120, damping: 20 });
+
+  // Scroll-linked exit.
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const panelY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const panelRotX = useTransform(scrollYProgress, [0, 1], [0, 18]);
+  const panelScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || reduce) return;
+    const r = section.current!.getBoundingClientRect();
+    px.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    py.set(((e.clientY - r.top) / r.height) * 2 - 1);
+  };
+
+  const title = ["Security dog", "patrols & site", "security"];
+
+  return (
+    <section
+      ref={section}
+      onPointerMove={onMove}
+      className="relative isolate min-h-[100svh] overflow-hidden bg-ink"
+      aria-labelledby="hero-title"
+    >
+      {/* ── Mobile / tablet: full-bleed portrait video ── */}
+      <div className="absolute inset-0 -z-10 lg:hidden">
+        <video
+          ref={mobileVideo}
+          className="h-full w-full object-cover opacity-90"
+          poster={videos.nightPatrol.poster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={videos.nightPatrol.description}
+        >
+          <source src={videos.nightPatrol.src} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
+      </div>
+
+      {/* ── Desktop ambience ── */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 hidden lg:block">
+        <Image
+          src={photos.dogUnitDusk.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={70}
+          className="scale-110 object-cover opacity-[0.16] blur-[2px]"
+          style={{ objectPosition: "50% 70%" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/60" />
+        <div className="absolute inset-0 bg-grid opacity-50 [mask-image:radial-gradient(ellipse_at_70%_50%,#000_20%,transparent_70%)]" />
+        <div className="absolute right-[8%] top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(214_50_42/0.16),transparent_60%)]" />
+      </div>
+
+      <div className="wrap grid min-h-[100svh] items-center gap-10 pb-28 pt-[calc(var(--header-h)+48px)] lg:grid-cols-12 lg:pb-20 lg:pt-[calc(var(--header-h)+var(--topbar-h)+24px)]">
+        <motion.div className="relative z-10 lg:col-span-7" style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}>
+          <motion.p
+            className="flex items-center gap-3 font-label text-steel-light"
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-[pulse-ring_2s_ease-out_infinite] rounded-full bg-signal" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+            </span>
+            Professional dog handling · 24/7 control room
+          </motion.p>
+
+          <h1 id="hero-title" className="mt-7 font-display text-[clamp(2.9rem,1rem+5.6vw,6.2rem)] leading-[0.92] tracking-[-0.035em] text-white">
+            {title.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className="block"
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 1.1, ease: EASE, delay: 0.2 + i * 0.1 }}
+                >
+                  {i === 2 ? (
+                    <>
+                      security<span className="text-signal">.</span>
+                    </>
+                  ) : (
+                    line
+                  )}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+
+          <motion.p
+            className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted md:text-xl"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
+          >
+            SIA licensed dog handlers holding the NASDU Level 2 Award for Security Dog Handlers. K9 security, guarding
+            and fire safety cover for construction, commercial and vacant sites across the UK.
+          </motion.p>
+
+          <motion.div
+            className="mt-10 flex flex-wrap gap-3"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.72 }}
+          >
+            <ButtonLink href="/get-a-quote/" size="lg" arrow>
+              Get a quote
+            </ButtonLink>
+            <ButtonLink href={contact.phone.href} size="lg" variant="outline" icon="phone">
+              {contact.phone.display}
+            </ButtonLink>
+          </motion.div>
+
+          <motion.ul
+            className="mt-12 flex flex-wrap gap-3"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.95 }}
+          >
+            <li>
+              <a
+                href={accreditations.sia.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-lg border border-line bg-ink/50 py-2 pl-2 pr-4 backdrop-blur transition-colors hover:border-line-strong"
+              >
+                <span className="flex h-10 w-9 items-center justify-center rounded bg-white p-0.5">
+                  <Image src={accreditations.sia.logo} alt="" width={101} height={122} className="h-8 w-auto" />
+                </span>
+                <span className="text-sm leading-tight">
+                  <span className="block font-semibold text-white">SIA Approved Contractor</span>
+                  <span className="block text-xs text-faint">View register entry</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={accreditations.nasdu.certificateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-lg border border-line bg-ink/50 py-2 pl-2 pr-4 backdrop-blur transition-colors hover:border-line-strong"
+              >
+                <span className="flex h-10 w-16 items-center justify-center rounded bg-white px-1">
+                  <Image src={accreditations.nasdu.logo} alt="" width={535} height={210} className="h-auto w-full" />
+                </span>
+                <span className="text-sm leading-tight">
+                  <span className="block font-semibold text-white">NASDU Associate Company Member</span>
+                  <span className="block text-xs text-faint">View membership certificate</span>
+                </span>
+              </a>
+            </li>
+          </motion.ul>
+        </motion.div>
+
+        {/* ── Desktop 3D video panel ── */}
+        <div className="relative hidden h-full items-center justify-center lg:col-span-5 lg:flex" style={{ perspective: 1400 }}>
+          <motion.div
+            ref={panel}
+            className="relative w-[min(100%,calc(min(68svh,660px)*0.5577))] [transform-style:preserve-3d]"
+            style={reduce ? undefined : { rotateX: rx, rotateY: ry, y: panelY, scale: panelScale }}
+            initial={reduce ? false : { opacity: 0, rotateY: -24, scale: 0.9 }}
+            animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+            transition={{ duration: 1.6, ease: EASE, delay: 0.3 }}
+          >
+            <motion.div style={reduce ? undefined : { rotateX: panelRotX }} className="[transform-style:preserve-3d]">
+              {/* Main feed */}
+              <div className="relative aspect-[464/832] overflow-hidden rounded-2xl border border-white/15 bg-night-2 shadow-[0_60px_120px_-30px_rgb(0_0_0/0.95),0_0_0_1px_rgb(255_255_255/0.04)]">
+                <video
+                  ref={desktopVideo}
+                  className="h-full w-full object-cover"
+                  poster={videos.nightPatrol.poster}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={videos.nightPatrol.description}
+                >
+                  <source src={videos.nightPatrol.src} type="video/mp4" />
+                </video>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink/80" />
+                {/* scanlines */}
+                <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background:repeating-linear-gradient(0deg,#fff_0_1px,transparent_1px_3px)]" />
+                <Corner className="left-4 top-4 border-l-2 border-t-2" />
+                <Corner className="right-4 top-4 border-r-2 border-t-2" />
+                <Corner className="bottom-4 left-4 border-b-2 border-l-2" />
+                <Corner className="bottom-4 right-4 border-b-2 border-r-2" />
+                <div className="absolute left-7 top-7 flex items-center gap-2 font-label text-[0.68rem] text-white">
+                  <span className="h-2 w-2 animate-[blink_1.4s_steps(2)_infinite] rounded-full bg-signal" />
+                  Night patrol
+                </div>
+                <div className="absolute right-7 top-7 font-label text-[0.68rem] text-white/80">K9 unit</div>
+                <div className="absolute inset-x-7 bottom-7 flex items-end justify-between">
+                  <div>
+                    <p className="font-label text-[0.62rem] text-white/60">Handler’s view</p>
+                    <p className="mt-1 font-label text-xs tabular text-white">
+                      00:00:{String(Math.floor(desk.time)).padStart(2, "0")}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={desk.toggle}
+                    className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink/50 text-white backdrop-blur transition-colors hover:bg-ink/80"
+                    aria-label={desk.playing ? "Pause video" : "Play video"}
+                  >
+                    <Icon name={desk.playing ? "pause" : "play"} size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Floating depth card: handler */}
+              <motion.div
+                className="absolute -left-24 bottom-28 w-44 overflow-hidden rounded-xl border border-white/15 bg-night-2 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.9)]"
+                style={reduce ? { transform: "translateZ(80px)" } : { x: depthX, y: depthY, z: 80 }}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: EASE, delay: 0.9 }}
+              >
+                <div className="relative aspect-[4/5]">
+                  <Image
+                    src={photos.handlerNight.src}
+                    alt=""
+                    fill
+                    sizes="176px"
+                    className="object-cover"
+                    style={{ objectPosition: "50% 30%" }}
+                  />
+                </div>
+                <div className="p-3">
+                  <p className="font-label text-[0.6rem] text-steel-light">Licensed handler</p>
+                  <p className="mt-1 text-xs font-semibold leading-snug text-white">NASDU Level 2 Award</p>
+                </div>
+              </motion.div>
+
+              {/* Floating depth chip: control room */}
+              <motion.div
+                className="absolute -right-10 top-24 rounded-xl border border-white/15 bg-ink/80 px-4 py-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl"
+                style={reduce ? { transform: "translateZ(120px)" } : { x: depthX, y: depthY, z: 120 }}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: EASE, delay: 1.05 }}
+              >
+                <p className="flex items-center gap-2 font-label text-[0.6rem] text-faint">
+                  <Icon name="radio" size={14} className="text-signal" /> Control room
+                </p>
+                <p className="mt-1 font-display text-2xl text-white">24/7</p>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Mobile video control */}
+      <button
+        type="button"
+        onClick={mob.toggle}
+        className="absolute bottom-24 right-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink/50 text-white backdrop-blur lg:hidden"
+        aria-label={mob.playing ? "Pause background video" : "Play background video"}
+      >
+        <Icon name={mob.playing ? "pause" : "play"} size={16} />
+      </button>
+
+      {/* Scroll cue */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4 }}
+      >
+        <span className="font-label text-[0.62rem] text-faint">Scroll</span>
+        <span className="relative h-12 w-px overflow-hidden bg-line-strong">
+          <motion.span
+            className="absolute inset-x-0 top-0 h-1/2 bg-signal"
+            animate={reduce ? undefined : { y: ["-100%", "200%"] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </span>
+      </motion.div>
+    </section>
+  );
+}
