@@ -59,7 +59,7 @@ function RoundLink({ href, icon, label, external }: { href: string; icon: IconNa
       aria-label={label}
       title={label}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.07] text-white transition-colors hover:bg-signal"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.07] text-white transition-colors hover:bg-cta hover:text-white"
     >
       <Icon name={icon} size={16} />
     </a>
@@ -87,7 +87,7 @@ export function Footer() {
             </p>
             <Link
               href="/get-a-quote/"
-              className="group inline-flex h-12 w-fit items-center gap-2 rounded-full bg-signal px-6 text-[0.92rem] font-semibold text-white transition-colors hover:bg-signal-hover"
+              className="group inline-flex h-12 w-fit items-center gap-2 rounded-full bg-cta px-6 text-[0.92rem] font-semibold text-white transition-colors hover:bg-cta-hover hover:text-white"
             >
               Get a free quote
               <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-0.5" />

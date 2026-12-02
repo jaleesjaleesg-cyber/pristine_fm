@@ -183,7 +183,7 @@ function ServicesPanel({ open, onClose, pathname }: { open: boolean; onClose: ()
                 <Link
                   href="/get-a-quote/"
                   onClick={onClose}
-                  className="flex h-11 items-center justify-center rounded-full bg-signal text-[0.88rem] font-semibold text-white transition-colors hover:bg-signal-hover"
+                  className="flex h-11 items-center justify-center rounded-full bg-cta text-[0.88rem] font-semibold text-white transition-colors hover:bg-cta-hover hover:text-white"
                 >
                   Get a quote
                 </Link>
@@ -424,7 +424,7 @@ export function Header() {
     <>
       <a
         href="#main"
-        className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-signal px-4 py-2.5 font-semibold text-white transition-transform focus:translate-y-0"
+        className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-cta px-4 py-2.5 font-semibold text-white transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -504,14 +504,14 @@ export function Header() {
             <div className="flex items-center justify-end gap-2">
               <Link
                 href="/get-a-quote/"
-                className="flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-[0.88rem] font-semibold text-white transition-colors hover:bg-signal-hover max-sm:hidden"
+                className="flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-[0.88rem] font-semibold text-white transition-colors hover:bg-cta-hover max-sm:hidden hover:text-white"
               >
                 Get a quote
                 <Icon name="arrowRight" size={15} />
               </Link>
               <a
                 href={contact.phone.href}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-signal text-white sm:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-cta text-white sm:hidden"
                 aria-label={`Call the 24/7 control room on ${contact.phone.display}`}
               >
                 <Icon name="phone" size={18} />

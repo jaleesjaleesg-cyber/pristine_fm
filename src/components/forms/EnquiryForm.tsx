@@ -33,7 +33,7 @@ type Values = Record<string, string>;
 const inputBase =
   "peer block w-full rounded-2xl border bg-white/[0.03] pr-11 text-[0.97rem] text-white placeholder:text-faint/80 transition-[border-color,box-shadow,background-color] duration-200 hover:border-white/25 focus:bg-white/[0.05] focus:outline-none focus:ring-4";
 const stateCls = (invalid: boolean) =>
-  invalid ? "border-signal/80 focus:border-signal focus:ring-signal/15" : "border-white/10 focus:border-white/50 focus:ring-white/[0.06]";
+  invalid ? "border-danger/80 focus:border-danger focus:ring-danger/15" : "border-white/10 focus:border-white/50 focus:ring-white/[0.06]";
 
 function Field({
   label,
@@ -79,7 +79,7 @@ function Field({
             size={18}
             className={cn(
               "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 peer-focus:text-white",
-              error ? "text-signal-hover" : "text-faint",
+              error ? "text-danger" : "text-faint",
             )}
           />
         )}
@@ -272,13 +272,13 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                   title={urgencyLabels[u]}
                   className={cn(
                     "relative flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/60",
-                    on ? (u === "urgent" ? "text-white" : "text-ink") : "text-muted hover:text-white",
+                    on ? "text-ink" : "text-muted hover:text-white",
                   )}
                 >
                   {on && (
                     <motion.span
                       layoutId={`${toggleId}-urgency`}
-                      className={cn("absolute inset-0 rounded-2xl", u === "urgent" ? "bg-signal" : "bg-white")}
+                      className={cn("absolute inset-0 rounded-2xl", "bg-white")}
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -293,15 +293,15 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                   <span
                     className={cn(
                       "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
-                      on ? (u === "urgent" ? "bg-white/20" : "bg-ink/[0.07]") : "bg-white/[0.06]",
-                      !on && u === "urgent" && "text-signal-hover",
+                      on ? "bg-ink/[0.07]" : "bg-white/[0.06]",
+                      
                     )}
                   >
                     <Icon name={copy.icon} size={16} />
                   </span>
                   <span className="relative min-w-0 leading-tight">
                     <span className="block text-[0.9rem] font-semibold">{copy.title}</span>
-                    <span className={cn("block truncate text-[0.72rem]", on ? (u === "urgent" ? "text-white/75" : "text-ink/60") : "text-faint")}>
+                    <span className={cn("block truncate text-[0.72rem]", on ? "text-ink/60" : "text-faint")}>
                       {copy.sub}
                     </span>
                   </span>
@@ -547,15 +547,15 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-5 rounded-2xl border border-signal/50 bg-signal-soft p-4 text-sm"
+            className="mt-5 rounded-2xl border border-danger/50 bg-danger/10 p-4 text-sm"
           >
             <p className="flex items-center gap-2 font-semibold text-white">
-              <Icon name="alert" size={16} className="text-signal" /> {status.title}
+              <Icon name="alert" size={16} className="text-danger" /> {status.title}
             </p>
             <p className="mt-1.5 text-muted">{status.message}</p>
             {status.offerAlternatives && (
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={contact.phone.href} className="inline-flex h-10 items-center gap-2 rounded-full bg-signal px-3.5 font-semibold text-white">
+                <a href={contact.phone.href} className="inline-flex h-10 items-center gap-2 rounded-full bg-cta px-3.5 font-semibold text-white">
                   <Icon name="phone" size={16} /> {contact.phone.display}
                 </a>
                 <a
@@ -581,7 +581,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
       <button
         type="submit"
         disabled={submitting}
-        className="group/btn relative mt-7 flex h-14 w-full items-center justify-center overflow-hidden rounded-full bg-signal px-16 text-[0.98rem] font-semibold text-white transition-colors hover:bg-signal-hover disabled:cursor-wait disabled:opacity-80"
+        className="group/btn relative mt-7 flex h-14 w-full items-center justify-center overflow-hidden rounded-full bg-cta px-16 text-[0.98rem] font-semibold text-white transition-colors hover:bg-cta-hover disabled:cursor-wait disabled:opacity-80 hover:text-white"
       >
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 ease-out-expo group-hover/btn:translate-x-full" />
         {submitting ? (
@@ -592,7 +592,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
         ) : (
           <>
             {submitLabel ?? (variant === "contact" ? "Send message" : "Get my quote")}
-            <span className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-signal transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5">
+            <span className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-cta transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5">
               <Icon name="arrowRight" size={17} />
             </span>
           </>

@@ -149,7 +149,7 @@ function PriceCard({ which, featured }: { which: "guard" | "dog"; featured?: boo
 
 export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
   return (
-    <div className="relative flex h-full flex-col bg-signal p-7 text-white md:p-9">
+    <div className="relative flex h-full flex-col bg-cta p-7 text-white md:p-9">
       <p className="font-label text-white/75">Free · no obligation</p>
       <h3 className="mt-3 font-display text-[2.4rem] leading-[0.95]">{freeCheck.title}</h3>
       <p className="mt-4 text-white/85">{freeCheck.body}</p>
@@ -360,7 +360,7 @@ export function CompareTable() {
               <StaggerItem key={r.criterion} className="grid border-b border-line md:grid-cols-[1fr_1.4fr_1.4fr]">
                 <div className="pb-2 pt-7 font-display text-2xl text-white md:py-8 md:pr-6">{r.criterion}</div>
                 <div className="flex gap-4 py-4 md:py-8 md:pl-8">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-signal text-white">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-cta text-white">
                     <Icon name="check" size={14} strokeWidth={2.5} />
                   </span>
                   <span>

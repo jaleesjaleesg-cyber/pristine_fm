@@ -173,7 +173,7 @@ export function ContactDock() {
           <li>
             <Link
               href={onQuotePage ? "#quote-form" : "/get-a-quote/"}
-              className="flex h-12 items-center justify-center gap-2 rounded-full bg-signal text-[0.82rem] font-semibold text-white active:bg-signal-hover"
+              className="flex h-12 items-center justify-center gap-2 rounded-full bg-cta text-[0.82rem] font-semibold text-white active:bg-cta-hover"
             >
               Get a quote
               <Icon name="arrowRight" size={16} />

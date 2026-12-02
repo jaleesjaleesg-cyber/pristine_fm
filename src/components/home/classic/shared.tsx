@@ -44,7 +44,7 @@ function PriceCard({ which, featured }: { which: "guard" | "dog"; featured?: boo
             <h3 className="text-xl font-bold">{p.title}</h3>
             <p className={cn("mt-1 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.subtitle}</p>
           </div>
-          <span className={cn("flex h-11 w-11 items-center justify-center rounded-full", featured ? "bg-signal text-white" : "bg-bone text-graphite")}>
+          <span className={cn("flex h-11 w-11 items-center justify-center rounded-full", featured ? "bg-cta text-white" : "bg-bone text-graphite")}>
             <Icon name={which === "dog" ? "paw" : "users"} size={22} />
           </span>
         </div>
@@ -77,7 +77,7 @@ function PriceCard({ which, featured }: { which: "guard" | "dog"; featured?: boo
 
 export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl bg-signal p-7 text-white md:p-8">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl bg-cta p-7 text-white md:p-8">
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" />
       <span className="inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 font-label-classic text-[0.68rem]">Free</span>
       <h3 className="mt-5 font-display-classic text-3xl leading-tight">{freeCheck.title}</h3>
@@ -298,7 +298,7 @@ export function QuoteCta({
           />
           <Reveal delay={0.2} className="mt-10 space-y-4">
             <a href={contact.phone.href} className="group flex items-center gap-4">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-signal text-white">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cta text-white">
                 <Icon name="phone" size={22} />
               </span>
               <span>

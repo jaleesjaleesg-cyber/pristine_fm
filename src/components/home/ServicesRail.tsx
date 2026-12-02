@@ -139,7 +139,7 @@ export function ServicesRail({ items }: { items: RailItem[] }) {
                       <span
                         className={cn(
                           "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo",
-                          on ? "border-signal bg-signal text-white lg:rotate-45" : "border-white/15 text-white/70",
+                          on ? "border-cta bg-cta text-white lg:rotate-45" : "border-white/15 text-white/70",
                         )}
                       >
                         <Icon name="arrowUpRight" size={17} />
@@ -202,7 +202,7 @@ export function ServicesRail({ items }: { items: RailItem[] }) {
                       <span className="mt-3 block max-w-md text-[0.98rem] leading-relaxed text-white/75">{active.summary}</span>
                       <span className="mt-6 inline-flex h-12 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 text-[0.9rem] font-semibold text-ink">
                         Find out more
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-signal text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cta text-white transition-transform duration-300 group-hover:translate-x-0.5">
                           <Icon name="arrowRight" size={16} />
                         </span>
                       </span>

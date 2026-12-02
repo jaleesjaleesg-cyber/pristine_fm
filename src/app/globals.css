@@ -3,11 +3,9 @@
 /* ──────────────────────────────────────────────────────────────────────────
    Pristine FM design system: "Night Watch"
 
-   The business happens when sites are empty, so the palette is built for
-   night: near-black ink with a cold blue cast, a warm paper neutral for the
-   daylight sections where people read prices, standards and answers, and the
-   shield's signal red used sparingly as the one accent. Steel blue (the
-   shield's other colour) carries links and secondary detail.
+   Black and white: neutral near-black surfaces, white text and a white accent
+   for buttons and highlights, and white "daylight" sections where people read
+   prices, standards and answers. Red is kept only for form errors.
 
    Typography is one variable family, Satoshi (self-hosted, not Google
    Fonts): heavy and tightly tracked for display (authority, like site
@@ -19,26 +17,33 @@
    ────────────────────────────────────────────────────────────────────────── */
 
 @theme {
-  --color-ink: #06080c;
-  --color-night: #0a0d13;
-  --color-night-2: #10141c;
-  --color-surface: #151a24;
-  --color-surface-2: #1c2230;
-  --color-line: rgb(255 255 255 / 0.085);
-  --color-line-strong: rgb(255 255 255 / 0.17);
-  --color-text: #eceef2;
-  --color-muted: #a7aebb;
-  --color-faint: #808898;
-  --color-signal: #d6322a;
-  --color-signal-hover: #e4402f;
-  --color-signal-soft: rgb(214 50 42 / 0.13);
-  --color-steel: #2a6a98;
-  --color-steel-light: #74a9d3;
-  --color-bone: #f1efea;
-  --color-bone-2: #e6e3db;
-  --color-paper: #faf9f6;
-  --color-graphite: #10141b;
-  --color-graphite-muted: #4b5361;
+  /* Black and white only. Neutral blacks for surfaces, white for text and as
+     the single accent ("signal" keeps its name but is now white), neutral
+     greys in between. "danger" is the red kept for form errors only. */
+  --color-ink: #0d0d0d;
+  --color-night: #131313;
+  --color-night-2: #1a1a1a;
+  --color-surface: #202020;
+  --color-surface-2: #282828;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-text: #ffffff;
+  --color-muted: #a8a8a8;
+  --color-faint: #7d7d7d;
+  --color-signal: #ffffff;
+  --color-signal-hover: #e6e6e6;
+  --color-signal-soft: rgb(255 255 255 / 0.08);
+  --color-steel: #a8a8a8;
+  --color-steel-light: #d9d9d9;
+  --color-danger: #e5484d;
+  /* Buttons are the only red on the site. */
+  --color-cta: #d6322a;
+  --color-cta-hover: #e4402f;
+  --color-bone: #ffffff;
+  --color-bone-2: #f2f2f2;
+  --color-paper: #ffffff;
+  --color-graphite: #131313;
+  --color-graphite-muted: #5c5c5c;
   --color-whatsapp: #25d366;
 
   --font-sans: var(--font-satoshi), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -85,9 +90,35 @@ body {
   overflow-x: clip;
 }
 
+/* White ("daylight") areas: white-on-white accents would vanish, so the accent
+   turns black and text on accent fills turns white. Dark cards inside them
+   switch back to the white accent. */
+[data-tone="bone"],
+[data-tone="paper"],
+.bg-bone,
+.bg-paper,
+.article {
+  --color-signal: #131313;
+  --color-signal-hover: #2b2b2b;
+  --color-signal-soft: rgb(19 19 19 / 0.06);
+  --color-steel: #131313;
+  --color-steel-light: #131313;
+  --color-ink: #ffffff;
+}
+.bg-graphite,
+.bg-night,
+.bg-ink {
+  --color-signal: #ffffff;
+  --color-signal-hover: #e6e6e6;
+  --color-signal-soft: rgb(255 255 255 / 0.08);
+  --color-steel: #a8a8a8;
+  --color-steel-light: #d9d9d9;
+  --color-ink: #0d0d0d;
+}
+
 ::selection {
   background: var(--color-signal);
-  color: #fff;
+  color: var(--color-ink);
 }
 
 :focus-visible {
@@ -497,23 +528,23 @@ html:not(.js) [data-reveal] {
    ────────────────────────────────────────────────────────────────────────── */
 
 .home-classic {
-  --color-ink: #060a12;
-  --color-night: #0a111d;
-  --color-night-2: #0e1726;
-  --color-surface: #131f33;
-  --color-surface-2: #182740;
-  --color-line: rgb(255 255 255 / 0.09);
+  --color-ink: #0d0d0d;
+  --color-night: #131313;
+  --color-night-2: #1a1a1a;
+  --color-surface: #202020;
+  --color-surface-2: #282828;
+  --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-text: #e9eef5;
-  --color-muted: #a3b0c2;
-  --color-faint: #7d8ba0;
-  --color-signal-hover: #e8392e;
-  --color-signal-soft: rgb(214 50 42 / 0.14);
-  --color-steel-light: #5b9bcb;
-  --color-bone: #efede7;
-  --color-bone-2: #e4e1d8;
-  --color-graphite: #141b26;
-  --color-graphite-muted: #4a5466;
+  --color-text: #ffffff;
+  --color-muted: #a8a8a8;
+  --color-faint: #7d7d7d;
+  --color-signal-hover: #e6e6e6;
+  --color-signal-soft: rgb(255 255 255 / 0.08);
+  --color-steel-light: #d9d9d9;
+  --color-bone: #ffffff;
+  --color-bone-2: #f2f2f2;
+  --color-graphite: #131313;
+  --color-graphite-muted: #5c5c5c;
 
   --radius-xs: 0.125rem;
   --radius-sm: 4px;

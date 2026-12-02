@@ -42,7 +42,7 @@ function Points({ points }: { points: string[] }) {
           key={p}
           className="flex items-center gap-2 rounded-full border border-white/15 bg-ink/50 py-1.5 pl-2 pr-3.5 text-[0.82rem] text-white backdrop-blur"
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-signal/90">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-signal/90 text-ink">
             <Icon name="check" size={12} strokeWidth={2.5} />
           </span>
           {p}
@@ -136,7 +136,7 @@ export function DetectDeterRespond() {
                   <span
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-500",
-                      on ? "bg-signal text-white" : "bg-white/10 text-white/80",
+                      on ? "bg-cta text-white" : "bg-white/10 text-white/80",
                     )}
                   >
                     <Icon name={s.icon} size={18} />

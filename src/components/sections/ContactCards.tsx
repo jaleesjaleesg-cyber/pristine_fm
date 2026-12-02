@@ -19,8 +19,8 @@ export function ContactCards() {
               href={c.href}
               {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={`group flex h-full flex-col rounded-xl border p-5 transition-colors ${
-                c.accent ? "border-signal bg-signal text-white hover:bg-signal-hover" : "border-line bg-night-2 hover:border-line-strong"
-              }`}
+                c.accent ? "border-cta bg-cta text-white hover:bg-cta-hover" : "border-line bg-night-2 hover:border-line-strong"
+              } hover:text-white`}
             >
               <span className="flex items-center justify-between">
                 <span className={`font-label ${c.accent ? "text-white/80" : "text-faint"}`}>{c.label}</span>

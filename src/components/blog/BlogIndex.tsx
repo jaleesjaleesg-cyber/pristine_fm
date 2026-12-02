@@ -30,7 +30,7 @@ export function BlogIndex({ posts }: { posts: Lite[] }) {
             onClick={() => setCat(c)}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-              cat === c ? "border-signal bg-signal text-white" : "border-line-strong text-muted hover:border-white/40 hover:text-white",
+              cat === c ? "border-cta bg-cta text-white" : "border-line-strong text-muted hover:border-white/40 hover:text-white",
             )}
           >
             {c}
@@ -58,7 +58,7 @@ export function BlogIndex({ posts }: { posts: Lite[] }) {
             </div>
             <div className="flex flex-col justify-center p-7 md:p-12">
               <p className="flex flex-wrap items-center gap-3 text-sm text-faint">
-                <span className="rounded-full bg-signal px-3 py-1 font-label text-[0.62rem] text-white">Latest</span>
+                <span className="rounded-full bg-cta px-3 py-1 font-label text-[0.62rem] text-white">Latest</span>
                 {featured.category} · {featured.date}
                 {featured.readMinutes ? ` · ${featured.readMinutes} min read` : ""}
               </p>

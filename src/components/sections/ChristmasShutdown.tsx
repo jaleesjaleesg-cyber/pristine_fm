@@ -85,10 +85,10 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href={quoteHref}
-                  className="group inline-flex h-14 items-center gap-3 rounded-full bg-signal pl-6 pr-2 text-[0.95rem] font-semibold text-white transition-colors hover:bg-signal-hover"
+                  className="group inline-flex h-14 items-center gap-3 rounded-full bg-cta pl-6 pr-2 text-[0.95rem] font-semibold text-white transition-colors hover:bg-cta-hover hover:text-white"
                 >
                   Book your shutdown dates
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-signal transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-cta transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5">
                     <Icon name="arrowRight" size={17} />
                   </span>
                 </Link>
@@ -157,7 +157,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                         key={d.iso}
                         className={cn(
                           "relative flex aspect-square flex-col items-center justify-center rounded-xl border text-[0.9rem] font-semibold tabular transition-[background-color,border-color,color] duration-500 sm:aspect-[5/4]",
-                          state === "night" && "border-signal/50 bg-signal/[0.18] text-white",
+                          state === "night" && "border-signal/50 bg-signal/[0.18] text-ink",
                           state === "maybe" && "border-dashed border-signal/50 text-white",
                           state === "reopen" && "border-white/40 bg-white/[0.06] text-white",
                           state === "open" && "border-line text-faint/70",

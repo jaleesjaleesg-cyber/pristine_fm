@@ -34,7 +34,7 @@ export function AfterDark() {
         <Stagger className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:col-span-7">
           {losses.map((l) => (
             <StaggerItem key={l.title} className="group relative bg-night p-8 transition-colors duration-500 hover:bg-night-2">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-steel-light transition-colors duration-500 group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-steel-light transition-colors duration-500 group-hover:border-cta group-hover:bg-cta group-hover:text-white">
                 <Icon name={l.icon} size={22} />
               </span>
               <h3 className="mt-8 text-xl font-bold text-white">{l.title}</h3>

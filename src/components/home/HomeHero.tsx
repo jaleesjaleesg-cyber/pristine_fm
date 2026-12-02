@@ -203,10 +203,10 @@ export function HomeHero() {
           >
             <Link
               href="/get-a-quote/"
-              className="group inline-flex h-14 items-center gap-3 rounded-full bg-signal pl-7 pr-2 text-[0.98rem] font-semibold text-white transition-colors hover:bg-signal-hover"
+              className="group inline-flex h-14 items-center gap-3 rounded-full bg-cta pl-7 pr-2 text-[0.98rem] font-semibold text-white transition-colors hover:bg-cta-hover hover:text-white"
             >
               Get a free quote
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-signal transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-cta transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5">
                 <Icon name="arrowRight" size={17} />
               </span>
             </Link>

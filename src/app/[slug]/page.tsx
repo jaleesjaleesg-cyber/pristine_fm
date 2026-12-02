@@ -55,7 +55,7 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
           <Breadcrumbs items={[{ name: "Blog & News", path: "/blogs/" }, { name: post.title, path: `/${post.slug}/` }]} />
           <div className="mt-10 max-w-4xl">
             <p className="flex flex-wrap items-center gap-3 text-sm text-muted">
-              <span className="rounded-full bg-signal px-3 py-1 font-label text-[0.62rem] text-white">{post.category}</span>
+              <span className="rounded-full bg-cta px-3 py-1 font-label text-[0.62rem] text-white">{post.category}</span>
               <time dateTime={post.published ?? undefined}>{formatDate(post.published)}</time>
               {post.readMinutes && <span>· {post.readMinutes} min read</span>}
             </p>

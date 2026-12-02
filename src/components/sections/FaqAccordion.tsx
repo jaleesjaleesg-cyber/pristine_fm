@@ -39,7 +39,7 @@ export function FaqAccordion({ faqs, tone = "light" }: { faqs: readonly Faq[]; t
                 <span
                   className={cn(
                     "relative flex h-10 w-10 shrink-0 items-center justify-center border transition-colors duration-300",
-                    isOpen ? "border-signal bg-signal text-white" : dark ? "border-line-strong" : "border-graphite/25",
+                    isOpen ? "border-cta bg-cta text-white" : dark ? "border-line-strong" : "border-graphite/25",
                   )}
                   aria-hidden="true"
                 >

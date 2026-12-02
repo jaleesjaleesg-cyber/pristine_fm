@@ -61,7 +61,7 @@ export default function ThankYouPage() {
         <Stagger as="ol" className="space-y-3 lg:col-span-5">
           {next.map((n, i) => (
             <StaggerItem as="li" key={n.title} className="flex gap-4 rounded-xl border border-line bg-night-2/80 p-5 backdrop-blur">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-signal font-label text-white">{i + 1}</span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cta font-label text-white">{i + 1}</span>
               <span>
                 <span className="block font-semibold text-white">{n.title}</span>
                 <span className="block text-sm text-muted">{n.body}</span>

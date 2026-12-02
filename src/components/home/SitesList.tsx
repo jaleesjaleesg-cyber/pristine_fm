@@ -65,7 +65,7 @@ export function SitesList() {
                     {s.title}
                   </span>
                   <span className="text-[0.98rem] leading-relaxed text-graphite-muted">{s.body}</span>
-                  <span className="hidden h-12 w-12 items-center justify-center rounded-full border border-graphite/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-white md:flex">
+                  <span className="hidden h-12 w-12 items-center justify-center rounded-full border border-graphite/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-cta group-hover:bg-cta group-hover:text-white md:flex">
                     <Icon name="arrowUpRight" size={18} />
                   </span>
                 </Link>
