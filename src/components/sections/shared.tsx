@@ -17,7 +17,7 @@ import {
 import { photos, type PhotoKey } from "@/content/media";
 import { relatedCards, type Faq, type Item } from "@/content/services";
 import { posts, featuredGuides, formatDate } from "@/content/posts";
-import { Section, SectionHeading, Eyebrow } from "@/components/ui/Section";
+import { Section, SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ClipReveal, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -26,8 +26,10 @@ import { FaqAccordion } from "./FaqAccordion";
 import { ProcessSteps } from "./ProcessSteps";
 import { CoverageSection } from "./CoverageSection";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { QuoteCard } from "@/components/forms/QuoteCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
+import { ChristmasShutdown } from "@/components/sections/ChristmasShutdown";
 
 /* ───────────────────────────── Trust strip ───────────────────────────── */
 
@@ -214,45 +216,7 @@ export function PricingSection({
 
 export function ChristmasBanner({ quoteHref = "#quote" }: { quoteHref?: string }) {
   if (new Date() > new Date(christmas.showUntil)) return null;
-  return (
-    <section aria-labelledby="xmas-title" className="relative overflow-hidden border-y border-line bg-night-2">
-      <div aria-hidden="true" className="hazard absolute inset-x-0 top-0 h-1 opacity-70" />
-      <div className="wrap grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-20">
-        <Reveal className="lg:col-span-5">
-          <Eyebrow>{christmas.eyebrow}</Eyebrow>
-          <h2 id="xmas-title" className="mt-5 font-display text-[clamp(2.2rem,1.5rem+2.6vw,3.6rem)] text-white">
-            {christmas.title}
-          </h2>
-          <p className="mt-5 text-muted">{christmas.body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={quoteHref} arrow>
-              Book your shutdown dates
-            </ButtonLink>
-            <ButtonLink href={contact.phone.href} variant="outline" icon="phone">
-              {contact.phone.display}
-            </ButtonLink>
-          </div>
-          <Link href="/christmas-security-dog-cover/" className="mt-6 inline-flex items-center gap-2 text-sm text-steel-light hover:text-white">
-            Christmas cover guide: booking, rotas and handovers <Icon name="arrowRight" size={16} />
-          </Link>
-        </Reveal>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <Stagger as="ul" className="border-t border-line">
-            {christmas.dates.map((d) => (
-              <StaggerItem as="li" key={d.title} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[28px_1fr]">
-                <Icon name="clock" size={18} className="mt-1 text-signal" />
-                <span>
-                  <span className="block font-semibold text-white">{d.title}</span>
-                  <span className="block text-sm text-muted">{d.body}</span>
-                </span>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <p className="mt-4 font-label text-faint">{christmas.footnote}</p>
-        </div>
-      </div>
-    </section>
-  );
+  return <ChristmasShutdown quoteHref={quoteHref} />;
 }
 
 /* ───────────────────────────── Grids ───────────────────────────── */
@@ -821,11 +785,9 @@ export function QuoteCta({
           </Reveal>
         </div>
         <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-          <div className="border border-line-strong border-t-signal bg-night p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] md:p-9 [border-top-width:2px]">
-            <p className="font-display text-[2rem] text-white">Get a free quote</p>
-            <p className="mt-2 text-sm text-muted">Name, number and site postcode. We will call you back.</p>
+          <QuoteCard>
             <EnquiryForm variant="quick" service={service} showShutdownDates={showShutdownDates} className="mt-7" id={`${id}-form`} />
-          </div>
+          </QuoteCard>
         </Reveal>
       </div>
     </section>

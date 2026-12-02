@@ -8,7 +8,7 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-signal text-white border-signal hover:bg-signal-hover hover:border-signal-hover shadow-[0_10px_30px_-10px_rgb(214_50_42/0.7)]",
+    "bg-signal text-white border-signal hover:bg-signal-hover hover:border-signal-hover",
   outline: "border-line-strong text-text hover:border-white/50 hover:bg-white/[0.04]",
   outlineDark: "border-graphite/25 text-graphite hover:border-graphite hover:bg-graphite/[0.04]",
   ghost: "border-transparent text-text hover:bg-white/[0.06]",

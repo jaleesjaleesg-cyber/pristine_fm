@@ -11,15 +11,14 @@ import { consentBootstrap } from "@/components/consent/consent-script";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-/* Archivo is the brand typeface on the existing site. One variable file covers
-   weights 100–900 and widths 62–125%, which the design system leans on. */
-const archivo = localFont({
-  src: "../fonts/archivo.woff2",
-  variable: "--font-archivo",
-  weight: "100 900",
+/* Satoshi (Indian Type Foundry, via Fontshare; ITF Free Font License) is the
+   brand typeface. One self-hosted variable file covers weights 300–900. */
+const satoshi = localFont({
+  src: "../fonts/satoshi.woff2",
+  variable: "--font-satoshi",
+  weight: "300 900",
   style: "normal",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Arial"],
 });
 
@@ -52,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en-GB" className={satoshi.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentBootstrap }} />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />

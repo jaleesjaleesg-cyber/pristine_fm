@@ -6,6 +6,7 @@ import { Breadcrumbs, Eyebrow } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal, SplitWords } from "@/components/motion/Reveal";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { QuoteCard } from "@/components/forms/QuoteCard";
 import { HeroBackdrop } from "./HeroBackdrop";
 import type { serviceOptions } from "@/content/site";
 
@@ -90,14 +91,9 @@ export function PageHero({
           </div>
           {form && (
             <Reveal delay={0.3} className="lg:col-span-5">
-              <div
-                id="hero-quote"
-                className="form-dark border border-line-strong bg-ink/90 p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md [border-top:2px_solid_var(--color-signal)] md:p-8"
-              >
-                <h2 className="font-display text-[2rem] text-white">Get a free quote</h2>
-                <p className="mt-1.5 text-sm text-muted">Name, number and site postcode. We will call you back.</p>
-                <EnquiryForm variant="quick" service={formService} showShutdownDates={showShutdownDates} className="mt-6" id="hero-form" />
-              </div>
+              <QuoteCard as="h2" id="hero-quote">
+                <EnquiryForm variant="quick" service={formService} showShutdownDates={showShutdownDates} className="mt-7" id="hero-form" />
+              </QuoteCard>
             </Reveal>
           )}
         </div>

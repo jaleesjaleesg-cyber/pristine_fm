@@ -11,8 +11,8 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { videos, photos } from "@/content/media";
-import { accreditations, contact } from "@/content/site";
-import { ButtonLink } from "@/components/home/classic/Button";
+import Link from "next/link";
+import { accreditations, company, contact, pricing } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
 import { useScrollMap } from "@/lib/useScrollMap";
 
@@ -141,27 +141,31 @@ export function HomeHero() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/60" />
         <div className="absolute inset-0 bg-grid opacity-50 [mask-image:radial-gradient(ellipse_at_70%_50%,#000_20%,transparent_70%)]" />
-        <div className="absolute right-[8%] top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(214_50_42/0.16),transparent_60%)]" />
       </div>
 
       <div className="wrap grid min-h-[100svh] items-center gap-10 pb-28 pt-[calc(var(--header-h)+48px)] lg:grid-cols-12 lg:pb-20 lg:pt-[calc(var(--header-h)+var(--topbar-h)+24px)]">
         <motion.div className="relative z-10 lg:col-span-7" style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}>
           <motion.p
-            className="flex items-center gap-3 font-label-classic text-steel-light"
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
+            className="inline-flex items-center gap-3 rounded-full border border-dashed border-line-strong bg-ink/50 py-1.5 pl-3 pr-4 text-[0.85rem] font-medium text-muted backdrop-blur"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-[pulse-ring_2s_ease-out_infinite] rounded-full bg-signal" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
             </span>
-            Professional dog handling · 24/7 control room
+            <span className="text-white">24/7 control room</span>
+            <span className="h-3.5 w-px bg-line-strong" aria-hidden="true" />
+            Professional dog handling
           </motion.p>
 
-          <h1 id="hero-title" className="mt-7 font-display-classic text-[clamp(2.9rem,1rem+5.6vw,6.2rem)] leading-[0.92] tracking-[-0.035em] text-white">
+          <h1
+            id="hero-title"
+            className="mt-7 text-[clamp(2.6rem,1rem+4.6vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white"
+          >
             {title.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
+              <span key={line} className="block overflow-hidden pb-[0.08em]">
                 <motion.span
                   className="block"
                   initial={{ y: "105%" }}
@@ -170,7 +174,7 @@ export function HomeHero() {
                 >
                   {i === 2 ? (
                     <>
-                      security<span className="text-signal">.</span>
+                      <span className="text-signal-hover">security</span>.
                     </>
                   ) : (
                     line
@@ -181,68 +185,96 @@ export function HomeHero() {
           </h1>
 
           <motion.p
-            className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted md:text-xl"
+            className="mt-7 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-muted md:text-[1.15rem]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
           >
-            SIA licensed dog handlers holding the NASDU Level 2 Award for Security Dog Handlers. K9 security, guarding
-            and fire safety cover for construction, commercial and vacant sites across the UK.
+            <span className="text-white">SIA licensed dog handlers</span> holding the{" "}
+            <span className="text-white">NASDU Level 2 Award</span> for Security Dog Handlers. K9 security, guarding and fire
+            safety cover for construction, commercial and vacant sites across the UK.
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-wrap gap-3"
+            className="mt-9 flex flex-wrap items-center gap-3"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.72 }}
           >
-            <ButtonLink href="/get-a-quote/" size="lg" arrow>
-              Get a quote
-            </ButtonLink>
-            <ButtonLink href={contact.phone.href} size="lg" variant="outline" icon="phone">
-              {contact.phone.display}
-            </ButtonLink>
+            <Link
+              href="/get-a-quote/"
+              className="group inline-flex h-14 items-center gap-3 rounded-full bg-signal pl-7 pr-2 text-[0.98rem] font-semibold text-white transition-colors hover:bg-signal-hover"
+            >
+              Get a free quote
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-signal transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5">
+                <Icon name="arrowRight" size={17} />
+              </span>
+            </Link>
+            <a
+              href={contact.phone.href}
+              className="group inline-flex h-14 items-center gap-3 rounded-full border border-line-strong bg-ink/40 pl-2 pr-6 text-white backdrop-blur transition-colors hover:border-white/50"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] transition-colors group-hover:bg-white/[0.14]">
+                <Icon name="phone" size={17} />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[0.72rem] text-faint">Call 24/7, free</span>
+                <span className="block text-[0.98rem] font-semibold tabular">{contact.phone.display}</span>
+              </span>
+            </a>
           </motion.div>
 
-          <motion.ul
-            className="mt-12 flex flex-wrap gap-3"
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.95 }}
+            className="mt-12 max-w-xl"
           >
-            <li>
-              <a
-                href={accreditations.sia.registerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-lg border border-line bg-ink/50 py-2 pl-2 pr-4 backdrop-blur transition-colors hover:border-line-strong"
-              >
-                <span className="flex h-10 w-9 items-center justify-center rounded bg-white p-0.5">
-                  <Image src={accreditations.sia.logo} alt="" width={101} height={122} className="h-8 w-auto" />
-                </span>
-                <span className="text-sm leading-tight">
-                  <span className="block font-semibold text-white">SIA Approved Contractor</span>
-                  <span className="block text-xs text-faint">View register entry</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={accreditations.nasdu.certificateUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-lg border border-line bg-ink/50 py-2 pl-2 pr-4 backdrop-blur transition-colors hover:border-line-strong"
-              >
-                <span className="flex h-10 w-16 items-center justify-center rounded bg-white px-1">
-                  <Image src={accreditations.nasdu.logo} alt="" width={535} height={210} className="h-auto w-full" />
-                </span>
-                <span className="text-sm leading-tight">
-                  <span className="block font-semibold text-white">NASDU Associate Company Member</span>
-                  <span className="block text-xs text-faint">View membership certificate</span>
-                </span>
-              </a>
-            </li>
-          </motion.ul>
+            <dl className="grid grid-cols-3 border-y border-dashed border-line-strong">
+              {[
+                { value: `${company.yearsProtecting}+`, label: "Years protecting sites" },
+                { value: pricing.guard.from, label: "Guards per hour, from" },
+                { value: "48h", label: "Tailored quote" },
+              ].map((s, i) => (
+                <div key={s.label} className={i > 0 ? "border-l border-dashed border-line-strong py-4 pl-5" : "py-4 pr-5"}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="text-[1.6rem] font-bold leading-none tabular tracking-[-0.02em] text-white">{s.value}</dd>
+                  <dd className="mt-1.5 text-[0.8rem] leading-snug text-faint">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[0.85rem]">
+              <li>
+                <a
+                  href={accreditations.sia.registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2.5 text-muted transition-colors hover:text-white"
+                >
+                  <span className="flex h-9 w-8 items-center justify-center rounded-[5px] bg-white p-0.5">
+                    <Image src={accreditations.sia.logo} alt="" width={101} height={122} className="h-7 w-auto" />
+                  </span>
+                  SIA Approved Contractor
+                  <Icon name="arrowUpRight" size={13} className="text-faint transition-colors group-hover:text-white" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={accreditations.nasdu.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2.5 text-muted transition-colors hover:text-white"
+                >
+                  <span className="flex h-9 w-14 items-center justify-center rounded-[5px] bg-white px-1">
+                    <Image src={accreditations.nasdu.logo} alt="" width={535} height={210} className="h-auto w-full" />
+                  </span>
+                  NASDU member {accreditations.nasdu.membership}
+                  <Icon name="arrowUpRight" size={13} className="text-faint transition-colors group-hover:text-white" />
+                </a>
+              </li>
+            </ul>
+          </motion.div>
         </motion.div>
 
         {/* ── Desktop 3D video panel ── */}
@@ -310,12 +342,12 @@ export function HomeHero() {
               >
                 <div className="relative aspect-[4/5]">
                   <Image
-                    src={photos.handlerNight.src}
+                    src={photos.handlerMalinoisSite.src}
                     alt=""
                     fill
                     sizes="176px"
                     className="object-cover"
-                    style={{ objectPosition: "50% 30%" }}
+                    style={{ objectPosition: "62% 45%" }}
                   />
                 </div>
                 <div className="p-3">

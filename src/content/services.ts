@@ -796,7 +796,7 @@ export const k9Hub = {
   title: "All K9 Services",
   summary:
     "Trained patrol dogs with SIA licensed handlers who hold the NASDU Level 2 Award for Security Dog Handlers, tailored to the risks and hours of your site.",
-  image: "handlerNight" as PhotoKey,
+  image: "handlerMalinoisSite" as PhotoKey,
 };
 
 export type NavLink = { label: string; href: string; description?: string };

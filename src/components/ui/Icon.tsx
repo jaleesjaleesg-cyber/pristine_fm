@@ -35,6 +35,7 @@ const paths = {
   search: "M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5",
   sniff: "M4 13c2-4 5.5-6 9-6 3 0 5.5 1.5 7 4l-3 1.5H14l-2 3H8.5L4 13Zm12-2.5h.01",
   alert: "M12 4 2.5 20h19L12 4Zm0 6v4.5m0 2.5h.01",
+  snow: "M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4M3.5 10.4l3.3.9-.9 3.3M20.5 13.6l-3.3-.9.9-3.3",
 } as const;
 
 export type IconName = keyof typeof paths | "whatsapp";

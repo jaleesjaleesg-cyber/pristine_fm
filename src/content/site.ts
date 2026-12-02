@@ -192,6 +192,22 @@ export const christmas = {
     { title: "Bank holidays: 25 Dec, 28 Dec and 1 Jan", body: "Plus Mon 4 Jan in Scotland. Patrols run every night you are closed." },
   ],
   footnote: "Typical closure dates. Tell us yours in the form and we will plan the rota around them.",
+  /**
+   * The same dates as above, as data for the shutdown calendar. Nights are the
+   * evenings a site sits empty: a site closing Fri 18 Dec and reopening
+   * Mon 4 Jan is empty for the nights of 18 Dec to 3 Jan (17 nights).
+   */
+  calendar: {
+    from: "2026-12-14",
+    to: "2027-01-10",
+    reopen: "2027-01-04",
+    bankHolidays: ["2026-12-25", "2026-12-28", "2027-01-01"],
+    scotlandHoliday: "2027-01-04",
+    closures: {
+      large: { label: "Large contractors", nights: "17 nights", from: "2026-12-18" },
+      small: { label: "Smaller contractors", nights: "12–13 nights", from: "2026-12-23", maybe: "2026-12-22" },
+    },
+  },
   /** Hide the block automatically after the shutdown period ends. */
   showUntil: "2027-01-05",
 } as const;

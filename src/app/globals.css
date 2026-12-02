@@ -9,9 +9,9 @@
    shield's signal red used sparingly as the one accent. Steel blue (the
    shield's other colour) carries links and secondary detail.
 
-   Typography is one variable family, Archivo, used across its width axis:
-   condensed and tight for display (authority, like site signage), normal
-   width for reading. A plain monospace carries labels, times and references,
+   Typography is one variable family, Satoshi (self-hosted, not Google
+   Fonts): heavy and tightly tracked for display (authority, like site
+   signage), regular weight for reading. A plain monospace carries labels, times and references,
    echoing patrol logs and control-room records.
 
    Corners are square, divisions are hairline rules, and decoration is
@@ -41,7 +41,7 @@
   --color-graphite-muted: #4b5361;
   --color-whatsapp: #25d366;
 
-  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-satoshi), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Square, engineered corners everywhere. Pills stay pills (rounded-full). */
@@ -60,7 +60,7 @@
 }
 
 :root {
-  --header-h: 68px;
+  --header-h: 76px;
   --topbar-h: 34px;
   --gutter: clamp(20px, 4vw, 56px);
   --wrap: 1440px;
@@ -79,7 +79,6 @@ body {
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
-  font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -120,23 +119,21 @@ html.lenis body {
 
 /* Condensed display: headlines, figures and statements. */
 @utility font-display {
-  font-stretch: 68%;
   font-weight: 700;
-  letter-spacing: -0.008em;
-  line-height: 0.94;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
 }
 
 /* Upper-case display for short, high-impact statements. */
 @utility font-statement {
-  font-stretch: 64%;
-  font-weight: 750;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.012em;
-  line-height: 0.88;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
 }
 
 @utility font-wide {
-  font-stretch: 112%;
+  letter-spacing: 0.02em;
 }
 
 /* Monospace label: section markers, times, references, metadata. */
@@ -244,11 +241,10 @@ html:not(.js) [data-reveal] {
   margin-top: 1.25em;
 }
 .article h2 {
-  font-stretch: 72%;
   font-weight: 700;
   font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.4rem);
   line-height: 1.05;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.025em;
   margin-top: 2.2em;
   color: var(--color-graphite);
 }
@@ -479,6 +475,16 @@ html:not(.js) [data-reveal] {
   }
 }
 
+/* Detect / Deter / Respond: auto-advance timer bar */
+@keyframes ddr-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* ──────────────────────────────────────────────────────────────────────────
    Homepage "classic" design (kept by request)
 
@@ -525,14 +531,12 @@ html:not(.js) [data-reveal] {
 }
 
 @utility font-display-classic {
-  font-stretch: 118%;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 @utility font-label-classic {
-  font-stretch: 72%;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.16em;

@@ -29,12 +29,6 @@ export function CoverageMap({ active, onHover }: { active?: string | null; onHov
       role="img"
       aria-label="Map of the UK showing Pristine FM coverage areas and offices in London, Manchester and Wetherby"
     >
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#d6322a" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#d6322a" stopOpacity="0" />
-        </radialGradient>
-      </defs>
       <g>
         {(map.dots as unknown as Pt[]).map(([x, y], i) => (
           <motion.circle
@@ -64,7 +58,6 @@ export function CoverageMap({ active, onHover }: { active?: string | null; onHov
             }}
             className="cursor-default"
           >
-            <circle cx={x} cy={y} r={on ? 80 : 54} fill="url(#glow)" className="transition-all duration-500" />
             {!reduce && (
               <circle
                 cx={x}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
 import { StatsBand } from "@/components/home/StatsBand";
-import { DetectDeterRespond, DdrIntro } from "@/components/home/DetectDeterRespond";
+import { DetectDeterRespond } from "@/components/home/DetectDeterRespond";
 import { CinematicBand } from "@/components/home/CinematicBand";
 import { AfterDark } from "@/components/home/AfterDark";
 import { ServicesRail, type RailItem } from "@/components/home/ServicesRail";
@@ -43,7 +43,6 @@ export default function HomePage() {
     <div className="home-classic grain">
       <HomeHero />
       <StatsBand />
-      <DdrIntro />
       <DetectDeterRespond />
       <CinematicBand />
       <PricingSection which="both" title="Hire a security guard from £17.90 an hour" />

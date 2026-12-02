@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { cn } from "@/lib/cn";
 import { contact, serviceOptions, whatsappLink } from "@/content/site";
 import { validateEnquiry, urgencyLabels, type EnquiryResponse } from "@/lib/enquiry";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
 type Variant = "quick" | "quote" | "contact";
 
@@ -29,8 +29,11 @@ type Status =
 
 type Values = Record<string, string>;
 
+/* Padding-left is set per field (pl-12 with an icon, pl-4 without), so it is not part of the base. */
 const inputBase =
-  "block w-full rounded-sm border bg-night-2 px-4 text-[0.97rem] text-white placeholder:text-faint transition-[border-color,box-shadow,background-color] duration-200 hover:border-white/30 focus:border-steel-light focus:bg-night focus:outline-none focus:ring-2 focus:ring-steel-light/25";
+  "peer block w-full rounded-2xl border bg-white/[0.03] pr-11 text-[0.97rem] text-white placeholder:text-faint/80 transition-[border-color,box-shadow,background-color] duration-200 hover:border-white/25 focus:bg-white/[0.05] focus:outline-none focus:ring-4";
+const stateCls = (invalid: boolean) =>
+  invalid ? "border-signal/80 focus:border-signal focus:ring-signal/15" : "border-white/10 focus:border-white/50 focus:ring-white/[0.06]";
 
 function Field({
   label,
@@ -38,6 +41,8 @@ function Field({
   error,
   required,
   hint,
+  icon,
+  valid,
   children,
 }: {
   label: string;
@@ -45,6 +50,8 @@ function Field({
   error?: string;
   required?: boolean;
   hint?: string;
+  icon?: IconName;
+  valid?: boolean;
   children: (ids: { id: string; describedBy?: string; invalid: boolean }) => ReactNode;
 }) {
   const id = `${useId()}-${name}`;
@@ -53,22 +60,42 @@ function Field({
   const describedBy = [error ? errId : null, hint ? hintId : null].filter(Boolean).join(" ") || undefined;
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between gap-3 text-sm font-medium text-muted">
+      <label htmlFor={id} className="mb-2 flex items-center justify-between gap-3 text-[0.82rem] font-medium text-muted">
         <span>
           {label}
-          {required && (
-            <span className="ml-0.5 text-signal" aria-hidden="true">
-              *
-            </span>
-          )}
+          {required && <span className="sr-only"> (required)</span>}
         </span>
         {hint && (
-          <span id={hintId} className="text-xs text-faint">
+          <span id={hintId} className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[0.7rem] text-faint">
             {hint}
           </span>
         )}
       </label>
-      {children({ id, describedBy, invalid: !!error })}
+      <div className="relative">
+        {children({ id, describedBy, invalid: !!error })}
+        {icon && (
+          <Icon
+            name={icon}
+            size={18}
+            className={cn(
+              "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 peer-focus:text-white",
+              error ? "text-signal-hover" : "text-faint",
+            )}
+          />
+        )}
+        <AnimatePresence>
+          {valid && !error && (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              className="pointer-events-none absolute right-4 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-whatsapp/15 text-whatsapp"
+            >
+              <Icon name="check" size={12} strokeWidth={2.5} />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
       <AnimatePresence initial={false}>
         {error && (
           <motion.p
@@ -76,7 +103,7 @@ function Field({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-1.5 overflow-hidden pt-1.5 text-sm text-[#ff8a80]"
+            className="flex items-center gap-1.5 overflow-hidden pt-2 text-[0.82rem] text-[#ff8a80]"
           >
             <Icon name="alert" size={14} /> {error}
           </motion.p>
@@ -104,6 +131,9 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
   }, []);
 
   const isQuick = variant === "quick";
+  const toggleId = useId();
+  /** A filled field the visitor has left, with no error: shows a small tick. */
+  const ok = (name: string) => !!touched[name] && !!values[name] && !errors[name];
 
   function payload() {
     return {
@@ -230,47 +260,60 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
       aria-describedby={status.state === "error" ? `${id ?? "form"}-status` : undefined}
     >
       {variant !== "contact" && (
-        <fieldset className="mb-5">
-          <legend className="mb-2 text-sm font-medium text-muted">Requirement urgency</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {(["planned", "urgent"] as const).map((u) => (
-              <label
-                key={u}
-                className={cn(
-                  "relative flex cursor-pointer items-center gap-3 rounded-sm border px-3.5 py-3 text-sm transition-colors",
-                  values.urgency === u
-                    ? u === "urgent"
-                      ? "border-signal bg-signal-soft text-white"
-                      : "border-steel-light bg-steel/15 text-white"
-                    : "border-line-strong text-muted hover:border-white/30",
-                )}
-              >
-                <input
-                  type="radio"
-                  name="urgency"
-                  value={u}
-                  checked={values.urgency === u}
-                  onChange={() => update("urgency", u)}
-                  className="peer sr-only"
-                />
-                <span
+        <fieldset className="mb-6">
+          <legend className="mb-2 text-[0.82rem] font-medium text-muted">How soon do you need cover?</legend>
+          <div className="grid grid-cols-2 gap-1 rounded-[20px] border border-white/10 bg-white/[0.03] p-1">
+            {(["planned", "urgent"] as const).map((u) => {
+              const on = values.urgency === u;
+              const copy = u === "planned" ? { title: "Planned", sub: "Quote within 48 hours", icon: "clock" as const } : { title: "Urgent", sub: "Cover needed tonight", icon: "bolt" as const };
+              return (
+                <label
+                  key={u}
+                  title={urgencyLabels[u]}
                   className={cn(
-                    "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal",
-                    values.urgency === u ? "border-white" : "border-faint",
+                    "relative flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/60",
+                    on ? (u === "urgent" ? "text-white" : "text-ink") : "text-muted hover:text-white",
                   )}
                 >
-                  {values.urgency === u && <span className="h-2 w-2 rounded-full bg-white" />}
-                </span>
-                {u === "urgent" && <Icon name="bolt" size={15} className="-mx-1 text-signal" />}
-                {urgencyLabels[u]}
-              </label>
-            ))}
+                  {on && (
+                    <motion.span
+                      layoutId={`${toggleId}-urgency`}
+                      className={cn("absolute inset-0 rounded-2xl", u === "urgent" ? "bg-signal" : "bg-white")}
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <input
+                    type="radio"
+                    name="urgency"
+                    value={u}
+                    checked={on}
+                    onChange={() => update("urgency", u)}
+                    className="sr-only"
+                  />
+                  <span
+                    className={cn(
+                      "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
+                      on ? (u === "urgent" ? "bg-white/20" : "bg-ink/[0.07]") : "bg-white/[0.06]",
+                      !on && u === "urgent" && "text-signal-hover",
+                    )}
+                  >
+                    <Icon name={copy.icon} size={16} />
+                  </span>
+                  <span className="relative min-w-0 leading-tight">
+                    <span className="block text-[0.9rem] font-semibold">{copy.title}</span>
+                    <span className={cn("block truncate text-[0.72rem]", on ? (u === "urgent" ? "text-white/75" : "text-ink/60") : "text-faint")}>
+                      {copy.sub}
+                    </span>
+                  </span>
+                </label>
+              );
+            })}
           </div>
         </fieldset>
       )}
 
-      <div className={cn("grid gap-4", !isQuick && "sm:grid-cols-2")}>
-        <Field label={isQuick ? "Name" : "Full name"} name="name" required error={errors.name}>
+      <div className={cn("grid gap-5", !isQuick && "sm:grid-cols-2")}>
+        <Field label={isQuick ? "Name" : "Full name"} name="name" required error={errors.name} icon="users" valid={ok("name")}>
           {({ id: fid, describedBy, invalid }) => (
             <input
               id={fid}
@@ -284,11 +327,11 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
               aria-invalid={invalid}
               aria-describedby={describedBy}
               aria-required
-              className={cn(inputBase, "h-12", invalid ? "border-signal" : "border-line-strong")}
+              className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
             />
           )}
         </Field>
-        <Field label="Phone" name="phone" required error={errors.phone}>
+        <Field label="Phone" name="phone" required error={errors.phone} icon="phone" valid={ok("phone")}>
           {({ id: fid, describedBy, invalid }) => (
             <input
               id={fid}
@@ -303,13 +346,13 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
               aria-invalid={invalid}
               aria-describedby={describedBy}
               aria-required
-              className={cn(inputBase, "h-12", invalid ? "border-signal" : "border-line-strong")}
+              className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
             />
           )}
         </Field>
 
         {isQuick ? (
-          <Field label="Site postcode" name="postcode" required error={errors.postcode}>
+          <Field label="Site postcode" name="postcode" required error={errors.postcode} icon="pin" valid={ok("postcode")}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -324,12 +367,12 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
                 aria-required
-                className={cn(inputBase, "h-12 uppercase placeholder:normal-case", invalid ? "border-signal" : "border-line-strong")}
+                className={cn(inputBase, "h-[52px] pl-12 uppercase tracking-[0.04em] placeholder:normal-case placeholder:tracking-normal", stateCls(invalid))}
               />
             )}
           </Field>
         ) : (
-          <Field label="Email" name="email" error={errors.email} hint="Optional">
+          <Field label="Email" name="email" error={errors.email} hint="Optional" icon="mail" valid={ok("email")}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -343,14 +386,14 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 onBlur={() => blur("email")}
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
-                className={cn(inputBase, "h-12", invalid ? "border-signal" : "border-line-strong")}
+                className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
               />
             )}
           </Field>
         )}
 
         {!isQuick && (
-          <Field label="Site address" name="siteAddress" required error={errors.siteAddress}>
+          <Field label="Site address" name="siteAddress" required error={errors.siteAddress} icon="pin" valid={ok("siteAddress")}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -364,7 +407,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
                 aria-required
-                className={cn(inputBase, "h-12", invalid ? "border-signal" : "border-line-strong")}
+                className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
               />
             )}
           </Field>
@@ -382,7 +425,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     onChange={(e) => update("service", e.target.value)}
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
-                    className={cn(inputBase, "h-12 appearance-none pr-10", invalid ? "border-signal" : "border-line-strong", !values.service && "text-faint")}
+                    className={cn(inputBase, "h-[52px] appearance-none pl-4", stateCls(invalid), !values.service && "text-faint")}
                   >
                     <option value="">Select the service you need</option>
                     {serviceOptions.map((s) => (
@@ -391,7 +434,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                       </option>
                     ))}
                   </select>
-                  <Icon name="chevronDown" size={18} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-faint" />
+                  <Icon name="chevronDown" size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-faint" />
                 </div>
               )}
             </Field>
@@ -399,9 +442,10 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
         )}
 
         {isQuick && showShutdownDates && (
-          <fieldset className="border border-dashed border-line-strong p-3.5">
-            <legend className="px-1 text-sm font-medium text-muted">
-              Christmas shutdown? <span className="text-faint">(optional)</span>
+          <fieldset className="rounded-2xl border border-dashed border-white/15 p-4">
+            <legend className="flex items-center gap-2 px-1.5 text-[0.82rem] font-medium text-muted">
+              <Icon name="snow" size={14} className="text-steel-light" />
+              Christmas shutdown? <span className="text-faint">Optional</span>
             </legend>
             <div className="grid grid-cols-2 gap-3">
               <Field label="First night" name="coverFrom" error={errors.coverFrom}>
@@ -414,7 +458,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     onChange={(e) => update("coverFrom", e.target.value)}
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
-                    className={cn(inputBase, "h-11 [color-scheme:dark]", invalid ? "border-signal" : "border-line-strong")}
+                    className={cn(inputBase, "h-12 pl-4 pr-3 [color-scheme:dark]", stateCls(invalid))}
                   />
                 )}
               </Field>
@@ -429,7 +473,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     onBlur={() => blur("coverTo")}
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
-                    className={cn(inputBase, "h-11 [color-scheme:dark]", invalid ? "border-signal" : "border-line-strong")}
+                    className={cn(inputBase, "h-12 pl-4 pr-3 [color-scheme:dark]", stateCls(invalid))}
                   />
                 )}
               </Field>
@@ -438,7 +482,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
         )}
 
         {isQuick && (
-          <Field label="Work email" name="email" error={errors.email} hint="Optional">
+          <Field label="Work email" name="email" error={errors.email} hint="Optional" icon="mail" valid={ok("email")}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -452,7 +496,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 onBlur={() => blur("email")}
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
-                className={cn(inputBase, "h-12", invalid ? "border-signal" : "border-line-strong")}
+                className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
               />
             )}
           </Field>
@@ -472,7 +516,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                   onBlur={() => blur("message")}
                   aria-invalid={invalid}
                   aria-describedby={describedBy}
-                  className={cn(inputBase, "resize-y py-3 leading-relaxed", invalid ? "border-signal" : "border-line-strong")}
+                  className={cn(inputBase, "resize-y py-3.5 pl-4 leading-relaxed", stateCls(invalid))}
                 />
               )}
             </Field>
@@ -503,7 +547,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-5 border border-signal/50 bg-signal-soft p-4 text-sm"
+            className="mt-5 rounded-2xl border border-signal/50 bg-signal-soft p-4 text-sm"
           >
             <p className="flex items-center gap-2 font-semibold text-white">
               <Icon name="alert" size={16} className="text-signal" /> {status.title}
@@ -511,20 +555,20 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
             <p className="mt-1.5 text-muted">{status.message}</p>
             {status.offerAlternatives && (
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={contact.phone.href} className="inline-flex h-10 items-center gap-2 rounded-md bg-signal px-3.5 font-semibold text-white">
+                <a href={contact.phone.href} className="inline-flex h-10 items-center gap-2 rounded-full bg-signal px-3.5 font-semibold text-white">
                   <Icon name="phone" size={16} /> {contact.phone.display}
                 </a>
                 <a
                   href={whatsappLink(`Hello Pristine FM, I would like to enquire about site security cover.\n\n${summary}`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-whatsapp/50 px-3.5 font-semibold text-white"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-whatsapp/50 px-3.5 font-semibold text-white"
                 >
                   <Icon name="whatsapp" size={16} className="text-whatsapp" /> Send on WhatsApp
                 </a>
                 <a
                   href={`mailto:${contact.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(summary)}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-line-strong px-3.5 font-semibold text-white"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-3.5 font-semibold text-white"
                 >
                   <Icon name="mail" size={16} /> Email instead
                 </a>
@@ -537,29 +581,48 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
       <button
         type="submit"
         disabled={submitting}
-        className="group/btn relative mt-6 flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-sm bg-signal font-semibold tracking-[0.01em] text-white transition-colors hover:bg-signal-hover disabled:cursor-wait disabled:opacity-80"
+        className="group/btn relative mt-7 flex h-14 w-full items-center justify-center overflow-hidden rounded-full bg-signal px-16 text-[0.98rem] font-semibold text-white transition-colors hover:bg-signal-hover disabled:cursor-wait disabled:opacity-80"
       >
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 ease-out-expo group-hover/btn:translate-x-full" />
         {submitting ? (
-          <>
+          <span className="flex items-center gap-3">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
             Sending…
-          </>
+          </span>
         ) : (
           <>
             {submitLabel ?? (variant === "contact" ? "Send message" : "Get my quote")}
-            <Icon name="arrowRight" size={18} className="transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-1" />
+            <span className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-signal transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5">
+              <Icon name="arrowRight" size={17} />
+            </span>
           </>
         )}
       </button>
-      <p className="mt-4 text-center text-xs leading-relaxed text-faint" aria-live="polite">
-        {variant === "contact" ? (
-          <>We use your details only to respond to your enquiry. </>
-        ) : (
-          <>Free site risk assessment check. We reply within 24 hours. Urgent? Call <a className="text-white underline-offset-2 hover:underline" href={contact.phone.href}>{contact.phone.display}</a>. </>
-        )}
+      {variant !== "contact" && (
+        <ul className="mt-5 grid grid-cols-3 gap-2 text-center text-[0.72rem] leading-snug text-faint">
+          <li className="flex flex-col items-center gap-1.5">
+            <Icon name="shield" size={16} className="text-steel-light" />
+            Free site risk assessment check
+          </li>
+          <li className="flex flex-col items-center gap-1.5 border-x border-dashed border-white/10 px-1">
+            <Icon name="clock" size={16} className="text-steel-light" />
+            We reply within 24 hours
+          </li>
+          <li>
+            <a href={contact.phone.href} className="flex flex-col items-center gap-1.5 transition-colors hover:text-white">
+              <Icon name="phone" size={16} className="text-signal-hover" />
+              <span>
+                Urgent? Call <span className="whitespace-nowrap font-semibold tabular text-white">{contact.phone.display}</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      )}
+      <p className="mt-4 text-center text-[0.72rem] leading-relaxed text-faint">
+        {variant === "contact" && <>We use your details only to respond to your enquiry. </>}
+        By sending this you agree to our{" "}
         <Link href="/privacy-policy/" className="underline underline-offset-2 hover:text-white">
-          Privacy policy
+          privacy policy
         </Link>
         .
       </p>

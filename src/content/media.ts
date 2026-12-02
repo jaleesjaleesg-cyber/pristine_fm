@@ -14,6 +14,13 @@ export type Photo = {
 };
 
 export const photos = {
+  handlerMalinoisSite: {
+    src: "/images/handler-malinois-site.jpg",
+    width: 1116,
+    height: 1409,
+    alt: "Pristine FM dog handler in a black Dog Handler jacket standing with a Belgian Malinois in a K9 harness on a gravel compound outside an electricity substation",
+    focus: "55% 40%",
+  },
   handlerNight: {
     src: "/images/handler-k9-night.jpg",
     width: 1086,

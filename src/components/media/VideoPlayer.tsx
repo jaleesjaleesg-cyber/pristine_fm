@@ -94,8 +94,7 @@ export function VideoPlayer({
             className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-ink/70 via-transparent to-transparent"
             aria-label={`Play video: ${title}`}
           >
-            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-signal text-white shadow-[0_20px_50px_-10px_rgb(214_50_42/0.8)] transition-transform duration-500 ease-out-expo group-hover/video:scale-110">
-              <span className="absolute inset-0 animate-[pulse-ring_2.2s_ease-out_infinite] rounded-full bg-signal/60" />
+            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-signal text-white transition-transform duration-500 ease-out-expo group-hover/video:scale-110">
               <Icon name="play" size={28} className="relative ml-1" />
             </span>
           </button>
