@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, company } from "@/content/site";
 import { Header } from "@/components/layout/Header";
@@ -8,11 +9,13 @@ import { ContactDock } from "@/components/layout/ContactDock";
 import { Providers } from "@/components/providers/Providers";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { consentBootstrap } from "@/components/consent/consent-script";
+import { ThemeProvider, themeBootstrap } from "@/components/theme/ThemeProvider";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 /* Satoshi (Indian Type Foundry, via Fontshare; ITF Free Font License) is the
-   brand typeface. One self-hosted variable file covers weights 300–900. */
+   primary sans typeface across themes. */
 const satoshi = localFont({
   src: "../fonts/satoshi.woff2",
   variable: "--font-satoshi",
@@ -20,6 +23,26 @@ const satoshi = localFont({
   style: "normal",
   display: "swap",
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Arial"],
+});
+
+/* Newsreader carries editorial display headlines in Theme 2 (Minimal) & Theme 5 (Heritage). */
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-editorial",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+  fallback: ["Georgia", "Iowan Old Style", "Times New Roman", "serif"],
+});
+
+/* Plus Jakarta Sans carries crisp institutional headings in Theme 3 (Corporate). */
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-corporate",
+  weight: ["500", "600", "700", "800"],
+  style: ["normal"],
+  display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
 const defaultDescription =
@@ -46,27 +69,35 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#131313",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={satoshi.variable} suppressHydrationWarning>
+    <html
+      lang="en-GB"
+      className={`${satoshi.variable} ${newsreader.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: consentBootstrap }} />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
       </head>
       <body className="min-h-dvh">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <Providers>
-          <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-          <ContactDock />
-          <CookieConsent />
-        </Providers>
+        <ThemeProvider>
+          <Providers>
+            <Header />
+            <main id="main" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
+            <Footer />
+            <ContactDock />
+            <ThemeSwitcher />
+            <CookieConsent />
+          </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

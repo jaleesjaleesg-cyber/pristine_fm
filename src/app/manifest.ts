@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "K9 security dog units, manned guarding and fire safety cover across the UK.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0a111d",
-    theme_color: "#0a111d",
+    background_color: "#131313",
+    theme_color: "#131313",
     icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
   };
 }

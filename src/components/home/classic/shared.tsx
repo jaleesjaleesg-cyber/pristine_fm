@@ -8,7 +8,6 @@ import { Section, SectionHeading } from "./Section";
 import { ButtonLink } from "./Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { TiltCard } from "@/components/motion/TiltCard";
 import { ParallaxImage } from "./ParallaxImage";
 import { FaqAccordion } from "./FaqAccordion";
 import { ProcessSteps } from "./ProcessSteps";
@@ -20,10 +19,8 @@ import { faqJsonLd } from "@/lib/seo";
 import { ChristmasShutdown } from "@/components/sections/ChristmasShutdown";
 
 /**
- * The homepage's original ("classic") section designs. The homepage keeps
- * its original look by request; the rest of the site uses
- * src/components/sections/shared.tsx. Styled by the .home-classic scope in
- * globals.css.
+ * The homepage's classic section designs (Theme 1).
+ * Styled by the .home-classic scope in globals.css.
  */
 
 /* ───────────────────────────── Pricing ───────────────────────────── */
@@ -31,61 +28,83 @@ import { ChristmasShutdown } from "@/components/sections/ChristmasShutdown";
 function PriceCard({ which, featured }: { which: "guard" | "dog"; featured?: boolean }) {
   const p = pricing[which];
   return (
-    <TiltCard max={4} className="group h-full rounded-xl">
-      <div
+    <div
+      className={cn(
+        "relative flex h-full flex-col overflow-hidden rounded-xl border p-7 transition-colors md:p-8",
+        featured
+          ? "border-graphite bg-graphite text-white"
+          : "border-graphite/15 bg-white text-graphite hover:border-graphite/30",
+      )}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="text-xl font-bold">{p.title}</h3>
+          <p className={cn("mt-1 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.subtitle}</p>
+        </div>
+        <span
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-full",
+            featured ? "bg-cta text-white" : "bg-bone-2 text-graphite",
+          )}
+        >
+          <Icon name={which === "dog" ? "paw" : "users"} size={22} />
+        </span>
+      </div>
+      <p className="mt-8 font-label-classic text-[0.7rem] opacity-70">From</p>
+      <p className="font-display-classic text-6xl tabular tracking-[-0.04em]">
+        {p.from}
+        <span
+          className={cn(
+            "ml-1 align-top font-sans text-base font-semibold tracking-normal",
+            featured ? "text-muted" : "text-graphite-muted",
+          )}
+        >
+          /hr
+        </span>
+      </p>
+      <p className={cn("mt-2 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.range}</p>
+      <ul
         className={cn(
-          "relative flex h-full flex-col overflow-hidden rounded-xl border p-7 md:p-8",
-          featured ? "border-graphite bg-graphite text-white" : "border-graphite/12 bg-white text-graphite",
+          "mt-7 space-y-3 border-t pt-6 text-[0.95rem]",
+          featured ? "border-white/15" : "border-graphite/15",
         )}
       >
-        {featured && <span className="hazard absolute inset-x-0 top-0 h-1.5 opacity-90" aria-hidden="true" />}
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-bold">{p.title}</h3>
-            <p className={cn("mt-1 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.subtitle}</p>
-          </div>
-          <span className={cn("flex h-11 w-11 items-center justify-center rounded-full", featured ? "bg-cta text-white" : "bg-bone text-graphite")}>
-            <Icon name={which === "dog" ? "paw" : "users"} size={22} />
-          </span>
-        </div>
-        <p className="mt-8 font-label-classic text-[0.7rem] opacity-70">From</p>
-        <p className="font-display-classic text-6xl tabular tracking-[-0.04em]">
-          {p.from}
-          <span className={cn("ml-1 align-top font-sans text-base font-semibold tracking-normal", featured ? "text-muted" : "text-graphite-muted")}>/hr</span>
-        </p>
-        <p className={cn("mt-2 text-sm", featured ? "text-muted" : "text-graphite-muted")}>{p.range}</p>
-        <ul className="mt-7 space-y-3 border-t pt-6 text-[0.95rem] [border-color:inherit]">
-          {p.features.map((f) => (
-            <li key={f} className="flex gap-3">
-              <Icon name="check" size={18} className="mt-0.5 shrink-0 text-signal" />
-              {f}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto pt-8">
-          <Link
-            href={p.href}
-            className={cn("inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline", featured ? "text-white" : "text-graphite")}
-          >
-            {p.linkLabel} <Icon name="arrowRight" size={18} />
-          </Link>
-        </div>
+        {p.features.map((f) => (
+          <li key={f} className="flex gap-3">
+            <Icon name="check" size={18} className="mt-0.5 shrink-0 text-signal" />
+            {f}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto pt-8">
+        <Link
+          href={p.href}
+          className={cn(
+            "inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline",
+            featured ? "text-white" : "text-graphite",
+          )}
+        >
+          {p.linkLabel} <Icon name="arrowRight" size={18} />
+        </Link>
       </div>
-    </TiltCard>
+    </div>
   );
 }
 
 export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
   return (
     <div className="relative flex h-full flex-col overflow-hidden rounded-xl bg-cta p-7 text-white md:p-8">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" />
-      <span className="inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 font-label-classic text-[0.68rem]">Free</span>
+      <span className="inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 font-label-classic text-[0.68rem]">
+        Free
+      </span>
       <h3 className="mt-5 font-display-classic text-3xl leading-tight">{freeCheck.title}</h3>
       <p className="mt-3 text-white/85">{freeCheck.body}</p>
       <ol className="mt-6 space-y-4">
         {freeCheck.steps.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold tabular">{i + 1}</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold tabular">
+              {i + 1}
+            </span>
             <span>
               <span className="block font-semibold">{s.title}</span>
               <span className="block text-sm text-white/80">{s.body}</span>
@@ -97,7 +116,12 @@ export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
         <ButtonLink href={cta} variant="light" arrow>
           Book my free check
         </ButtonLink>
-        <ButtonLink href={contact.phone.href} variant="outline" icon="phone" className="border-white/40 text-white hover:bg-white/10">
+        <ButtonLink
+          href={contact.phone.href}
+          variant="outline"
+          icon="phone"
+          className="border-white/40 text-white hover:bg-white/10"
+        >
           {contact.phone.display}
         </ButtonLink>
       </div>
@@ -116,12 +140,20 @@ export function PricingSection({
   index?: string;
   quoteHref?: string;
 }) {
-  const order: ("guard" | "dog")[] = which === "both" ? (title.includes("Patrol") ? ["dog", "guard"] : ["guard", "dog"]) : [which];
+  const order: ("guard" | "dog")[] =
+    which === "both" ? (title.includes("Patrol") ? ["dog", "guard"] : ["guard", "dog"]) : [which];
   return (
-    <Section tone="bone" grid aria-labelledby="pricing-title">
+    <Section tone="bone" aria-labelledby="pricing-title">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeading id="pricing-title" tone="light" eyebrow="Clear pricing · No hidden fees" index={index} title={title} className="lg:col-span-7" />
+          <SectionHeading
+            id="pricing-title"
+            tone="light"
+            eyebrow="Clear pricing · No hidden fees"
+            index={index}
+            title={title}
+            className="lg:col-span-7"
+          />
           <Reveal className="lg:col-span-5">
             <p className="text-lg leading-relaxed text-graphite-muted">{pricing.note}</p>
           </Reveal>
@@ -250,7 +282,10 @@ export function FaqSection({
           <Reveal delay={0.1}>
             <p className={cn("mt-6", light ? "text-graphite-muted" : "text-muted")}>
               Anything else? Call the control room on{" "}
-              <a href={contact.phone.href} className={cn("font-semibold underline underline-offset-4", light ? "text-graphite" : "text-white")}>
+              <a
+                href={contact.phone.href}
+                className={cn("font-semibold underline underline-offset-4", light ? "text-graphite" : "text-white")}
+              >
                 {contact.phone.display}
               </a>
             </p>
@@ -283,8 +318,8 @@ export function QuoteCta({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative isolate overflow-hidden bg-ink py-20 md:py-28">
       <div className="absolute inset-0 -z-10">
-        <Image src={ph.src} alt="" fill sizes="100vw" className="object-cover opacity-35" style={{ objectPosition: ph.focus }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
+        <Image src={ph.src} alt="" fill sizes="100vw" className="object-cover opacity-30" style={{ objectPosition: ph.focus }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/65" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       </div>
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -303,10 +338,17 @@ export function QuoteCta({
               </span>
               <span>
                 <span className="block font-label-classic text-faint">Need cover tonight? Call</span>
-                <span className="block font-display-classic text-3xl text-white transition-colors group-hover:text-signal">{contact.phone.display}</span>
+                <span className="block font-display-classic text-3xl text-white transition-colors group-hover:text-signal">
+                  {contact.phone.display}
+                </span>
               </span>
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-muted hover:text-white">
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-muted hover:text-white"
+            >
               <Icon name="whatsapp" size={18} className="text-whatsapp" /> Or message the control room on WhatsApp
             </a>
           </Reveal>

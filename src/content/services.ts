@@ -215,180 +215,6 @@ export const services: Service[] = [
     schemaServiceType: "Security dog patrols",
     priceFrom: 18,
   },
-  {
-    slug: "search-dogs",
-    group: "dogs",
-    navLabel: "Search Dogs",
-    shortTitle: "Search Dogs",
-    title: "Search Dogs",
-    eyebrow: "Building & compound searches",
-    intro:
-      "Handler-directed search dog teams that carry out methodical sweeps of buildings, warehouses, yards and compounds, locating intruders who may be hiding out of sight of cameras or foot guards.",
-    summary:
-      "Handler-directed teams that sweep buildings, warehouses, yards and compounds to find concealed trespassers.",
-    metaTitle: "Search Dogs | Building & Compound Search Dog Teams UK",
-    metaDescription:
-      "Search dog teams for controlled sweeps of warehouses, construction sites, yards and vacant buildings. SIA licensed handlers, BS 8517-1 practice and a 24/7 control room.",
-    image: "handlerNightBond",
-    imageAlt: "handlerStreet",
-    protect: {
-      heading: "How a controlled search works",
-      paragraphs: [
-        "Patrol teams focus on visible deterrence and boundary protection. Search dogs are deployed when a facilities manager, logistics director or site agent needs a systematic sweep of a complex internal or external space: blind spots, racking aisles, multi-storey shells or dark plant rooms where a lone foot guard would face high personal risk or could easily miss a hidden trespasser.",
-        "During a controlled search, the handler manages the search pattern, wind direction and entry points. The dog remains under strict verbal and physical control in line with the Guard Dogs Act 1975 and BS 8517-1.",
-        "When the dog indicates human scent or sound in a hidden space, the handler keeps a safe standoff distance and gives a clear verbal challenge. They then coordinate with our 24/7 control room, site management and, where a crime is in progress, the police.",
-      ],
-    },
-    where: [
-      "Distribution centres",
-      "Multi-storey voids",
-      "Timber and plant yards",
-      "Post-alarm industrial sites",
-      "Vacant commercial buildings",
-    ],
-    whereDetailed: {
-      heading: "When a search team is called in",
-      intro: "Typical commercial scenarios for handler-directed building and compound searches.",
-      items: [
-        { title: "End-of-shift warehouse and distribution centre lock-downs", body: "Checking high-bay racking, loading bays, trailer parks and mezzanine floors before locking up. This confirms no stowaways or theft suspects remain inside after working hours." },
-        { title: "Post-intrusion alarm responses", body: "Sweeping a large construction project, timber yard or factory after a perimeter beam activation or forced door alarm. The dog helps the handler find an intruder hiding behind materials without walking blind into unlit rooms." },
-        { title: "Pre-handover or vacant building clearances", body: "Inspecting large void commercial buildings, former hospitals or redevelopment plots before hoarding installation or contractor handover to confirm the site is clear of trespassers." },
-      ],
-    },
-    included: [
-      { title: "Handler-directed sweeps", body: "Methodical searches of buildings, warehouses, yards and compounds, with the handler controlling the search pattern, wind direction and entry points." },
-      { title: "Restricted-zone deployment", body: "Search teams work in cleared, locked or restricted zones away from general public footfall." },
-      { title: "Safe challenge procedure", body: "On an indication the handler keeps a safe standoff distance and gives a clear verbal challenge before escalating." },
-      { title: "Control room coordination", body: "Findings are coordinated with our 24/7 control room, your site management and, where a crime is in progress, the police." },
-    ],
-    why: {
-      heading: "Patrol dog or search dog?",
-      items: [
-        { title: "Patrol dogs", body: "Work with their handler to provide high-visibility perimeter deterrence, boundary walks and asset protection on open sites like construction compounds and industrial estates." },
-        { title: "Search dogs", body: "Are directed by their handler to carry out methodical sweeps of complex buildings, warehouses or yards to find concealed intruders hiding out of sight." },
-        { title: "Standards", body: "Both patrol and building search work fall under BS 8517-1, the code of practice for the use of general-purpose security dogs." },
-      ],
-    },
-    faqs: [
-      {
-        q: "What is the difference between a patrol dog and a search dog?",
-        a: "A patrol dog works with its handler to provide high-visibility perimeter deterrence, boundary walks and asset protection on open sites like construction compounds and industrial estates. A search dog is directed by its handler to carry out methodical sweeps of complex buildings, warehouses or yards to find concealed intruders hiding out of sight.",
-      },
-      {
-        q: "What breeds are used for patrol and search work?",
-        a: "General purpose patrol and building search teams mostly use German Shepherds, Belgian Malinois and Dutch Herders for their stamina, weather resilience and obedience under handler control.",
-      },
-      {
-        q: "Are search dogs used around the public?",
-        a: "No. Search teams are deployed in cleared, locked or restricted zones away from general public footfall, with the dog under strict verbal and physical control in line with the Guard Dogs Act 1975 and BS 8517-1.",
-      },
-      {
-        q: "Can a search team respond after an alarm?",
-        a: "Yes. Post-intrusion alarm responses are a typical use: sweeping a construction project, timber yard or factory after a perimeter beam activation or forced door alarm. For urgent cover, call our 24/7 control room on 0800 195 5810.",
-      },
-    ],
-    related: ["patrol-dogs", "k9-security", "vacant-property-security"],
-    showDogUpsell: false,
-    showWelfare: true,
-    schemaServiceType: "Security search dog teams",
-  },
-  {
-    slug: "drug-detection-dogs",
-    group: "dogs",
-    navLabel: "Drug Detection Dogs",
-    shortTitle: "Drug Detection Dogs",
-    title: "Drug Detection Dogs",
-    eyebrow: "Event & venue screening",
-    intro:
-      "Specialist scent-detection dog teams for event entry screening and premises sweeps. Detection dogs find the specific odour of controlled substances and indicate a find to their handler calmly, without aggression or physical contact.",
-    summary:
-      "Passive and proactive detection teams for festivals, stadiums, licensed venues, logistics hubs and workplaces.",
-    metaTitle: "Drug Detection Dogs for Events, Venues & Workplaces UK",
-    metaDescription:
-      "Drug detection dog teams for festival and event entry screening, venue sweeps and workplaces. SIA Approved Contractor, NASDU member, BS 8517-2 practice and a 24/7 control room.",
-    image: "handlerStreet",
-    imageAlt: "handlerNightBond",
-    protect: {
-      heading: "Two ways detection dogs work",
-      paragraphs: [
-        "Drug detection dogs perform a very different role from general-purpose patrol and building search teams. Rather than tracking human intruders or guarding boundaries, detection dogs are trained to find the specific odour of controlled substances.",
-        "Under BS 8517-2 (Code of practice for the use of detection dogs), commercial deployments use two main working modes: passive detection for people and entry screening, and proactive detection for premises, locker and vehicle sweeps.",
-        "Visible entry checks with drug detection dogs, paired with amnesty bins and clear entry signage, deter illegal substances at the gate and show licensing authorities and insurers that strong controls are in place.",
-      ],
-    },
-    where: [
-      "Festivals and outdoor events",
-      "Stadiums and arenas",
-      "Licensed venues",
-      "Corporate offices",
-      "Logistics hubs",
-      "Safety-critical workplaces",
-    ],
-    whereDetailed: {
-      heading: "Passive and proactive detection",
-      items: [
-        { title: "Passive detection: people and entry screening", body: "The dog works on a lead beside its handler at entry queues, turnstiles, festival gates or staff access points as visitors, contractors or workers walk past. When the dog detects a target scent on a person or in a bag, it gives a trained passive signal such as sitting or staring. SIA licensed door supervisors or site security officers can then invite the person aside for a bag check or refuse entry under venue policy." },
-        { title: "Proactive detection: premises, locker and vehicle sweeps", body: "The handler directs the dog to search empty areas before people arrive or during planned safety audits. Typical areas include backstage dressing rooms, hospitality tents, staff locker rooms, washrooms, construction welfare cabins and delivery vehicles." },
-      ],
-    },
-    included: [
-      { title: "Signs and amnesty bins", body: "Signs along the approach tell people that dogs are in use and searches are a condition of entry. Locked amnesty bins before the dog lane let people get rid of items before they reach it." },
-      { title: "Screening", body: "The handler walks the dog along the queue and watches its behaviour, the wind direction and how busy the lane is. The handler decides whether the dog has given a clear indication." },
-      { title: "Handover", body: "The handler signals a member of the search team. They explain to the person, quietly and politely, that the dog has indicated, and ask them to step into the search area." },
-      { title: "Search", body: "SIA licensed staff search the person’s bag and outer clothing, with their consent, following the event’s search policy. The handler and dog carry on screening the queue." },
-      { title: "Outcome", body: "If nothing is found, the person goes in. If something is found, or the person refuses, the event’s drugs and refusal procedure applies." },
-    ],
-    why: {
-      heading: "What a dog’s indication actually means",
-      items: [
-        { title: "A scent, not proof", body: "An indication means the dog has picked up a scent it was trained on. It does not prove the person is carrying drugs. Scent can stay on clothes or bags after contact with drugs, or with someone who has used them." },
-        { title: "Courtesy first", body: "That is why a search follows and why staff should treat people who have been indicated with courtesy, not as suspects." },
-        { title: "Measure the gate", body: "Your search records should show how many indications led to a find, because this tells you how well the gate is working." },
-      ],
-    },
-    steps: {
-      heading: "Planning checklist for event entry searches",
-      items: [
-        { title: "Conditions of entry published", body: "Dogs, searches and refusal of entry are stated on tickets, the website and signs before the lanes." },
-        { title: "Amnesty bins before the dog lane", body: "Locked and supervised." },
-        { title: "Private search area", body: "Covered, well lit, next to the gate, staffed by male and female SIA licensed staff, and clear of emergency routes agreed with your fire marshals." },
-        { title: "Written drugs procedure", body: "Recording, sealed bags, drugs safe and police handover agreed with the police and the Safety Advisory Group." },
-        { title: "Licences checked", body: "The right SIA licence for each role, checked against the SIA register." },
-        { title: "Supplier checked", body: "SIA Approved Contractor, handler qualifications, dog handling insurance and staff vetting." },
-        { title: "Welfare planned", body: "Enough teams for regular rest, plus shaded parking and water near each gate." },
-        { title: "Records kept", body: "Indications, searches, finds and refusals, so you can review the gate afterwards." },
-      ],
-    },
-    faqs: [
-      {
-        q: "Are drug dogs allowed at festivals?",
-        a: "Yes. Organisers can use passive drug detection dog teams at entrances as part of their conditions of entry. Searches that follow an indication need the person’s consent. If the person refuses, they can be refused entry.",
-      },
-      {
-        q: "What happens if a drug dog indicates on someone?",
-        a: "The handler signals the search team. A member of staff explains what has happened and asks the person to agree to a search of their bag and outer clothing in a private area. An indication is not proof, so the person is treated politely. If nothing is found, they go in.",
-      },
-      {
-        q: "Can someone refuse to be searched?",
-        a: "Yes. Private security staff have no power to force a search. If searching is a condition of entry, the person can be refused admission instead.",
-      },
-      {
-        q: "Do event searches need SIA licensed staff?",
-        a: "Yes, in most cases. The SIA’s events guidance treats searching people and property to stop drugs or other items coming in as licensable. At licensed premises this usually means a door supervisor licence. Staff who only check tickets or passes do not need a licence for that task.",
-      },
-      {
-        q: "How many detection dogs does an event need?",
-        a: "It depends on the number of public and staff gates, how many people arrive at the peak and how long the gates are open. Dogs need regular rest, so busy gates need more than one team working on a rota.",
-      },
-      {
-        q: "Can one dog do patrol and detection?",
-        a: "In UK commercial security, general purpose patrol work (BS 8517-1) and specialist drug detection (BS 8517-2) are kept separate. A patrol dog is trained to deter and locate human intruders away from the public. A drug detection dog works calmly around queues and busy venues, focused only on target odours.",
-      },
-    ],
-    related: ["k9-security", "patrol-dogs", "fire-marshals"],
-    showWelfare: true,
-    schemaServiceType: "Drug detection dog teams",
-  },
 
   // ───────────────────────────── SITES WE PROTECT ─────────────────────────────
   {
@@ -807,10 +633,8 @@ export const navigation: NavGroup[] = [
     label: "Dog Security",
     href: "/k9-security/",
     links: [
-      { label: "All K9 Services", href: "/k9-security/", description: "How our dog teams protect your site" },
+      { label: "All K9 Services", href: "/k9-security/", description: "How our patrol dog teams protect your site" },
       { label: "Patrol Dogs", href: "/patrol-dogs/", description: "Perimeter, compound and lock-up patrols" },
-      { label: "Search Dogs", href: "/search-dogs/", description: "Controlled building and compound sweeps" },
-      { label: "Drug Detection Dogs", href: "/drug-detection-dogs/", description: "Event entry screening and venue sweeps" },
     ],
   },
   {
@@ -838,6 +662,7 @@ export const navigation: NavGroup[] = [
 ];
 
 export const primaryLinks: NavLink[] = [
+  { label: "Manchester", href: "/manchester/" },
   { label: "Blog & News", href: "/blogs/" },
   { label: "About", href: "/about-us/" },
   { label: "Contact", href: "/contact-us/" },

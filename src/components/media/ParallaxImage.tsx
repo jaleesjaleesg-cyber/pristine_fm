@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { cn } from "@/lib/cn";
 import type { Photo } from "@/content/media";
 import { useScrollMap } from "@/lib/useScrollMap";
+import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 /** Image that drifts gently against the scroll direction inside its frame. */
 export function ParallaxImage({
@@ -26,13 +27,21 @@ export function ParallaxImage({
   alt?: string;
   overlay?: boolean;
 }) {
+  const { isMinimal } = useSiteTheme();
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useScrollMap(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
 
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", className)}>
+    <div
+      ref={ref}
+      className={cn(
+        "relative overflow-hidden",
+        isMinimal && "rounded-lg border border-[#E6E4DE]",
+        className,
+      )}
+    >
       <motion.div className="absolute -inset-y-[12%] inset-x-0" style={reduce ? undefined : { y }}>
         <Image
           src={photo.src}
@@ -40,11 +49,11 @@ export function ParallaxImage({
           fill
           sizes={sizes}
           preload={priority}
-          className="photo-grade object-cover"
+          className={cn("object-cover", !isMinimal && "photo-grade")}
           style={{ objectPosition: photo.focus }}
         />
       </motion.div>
-      {overlay && <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />}
+      {overlay && !isMinimal && <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />}
     </div>
   );
 }

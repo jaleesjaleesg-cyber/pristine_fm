@@ -34,7 +34,6 @@ const covers: Record<string, PhotoKey> = {
   "choose-security-dog-company-uk": "handlerNightBond",
   "christmas-security-dog-cover": "dogUnitDusk",
   "christmas-shutdown-site-security": "kennelsSite",
-  "drug-detection-dogs-events": "handlerStreet",
   "fuel-cable-theft-prevention": "patrolVanGate",
   "guard-dogs-act-1975": "dogUnitNissan",
   "how-security-dog-patrols-work": "dogUnitDusk",

@@ -10,25 +10,11 @@ if (typeof window !== "undefined") {
 export { gsap, ScrollTrigger };
 
 /**
- * Keeps ScrollTrigger in sync with Lenis smooth scrolling. Call from a
- * component that creates scroll triggers; returns a cleanup function.
+ * Refreshes ScrollTrigger on mount for components using native scrolling.
  */
 export function connectScrollTrigger() {
-  let off: (() => void) | undefined;
-  const attach = async () => {
-    const { getLenis } = await import("@/components/providers/Providers");
-    const lenis = getLenis();
-    if (!lenis) return;
-    const update = () => ScrollTrigger.update();
-    lenis.on("scroll", update);
-    off = () => lenis.off("scroll", update);
-  };
-  attach();
-  window.addEventListener("pfm:lenis", attach);
   const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 200);
   return () => {
-    off?.();
-    window.removeEventListener("pfm:lenis", attach);
     window.clearTimeout(refresh);
   };
 }

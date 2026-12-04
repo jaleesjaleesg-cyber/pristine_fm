@@ -49,6 +49,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Removed off-scope K9 service routes (Patrol Dogs only) -> redirect to Patrol Dogs.
+      { source: "/search-dogs/", destination: "/patrol-dogs/", permanent: true },
+      { source: "/drug-detection-dogs/", destination: "/patrol-dogs/", permanent: true },
+      { source: "/drug-detection-dogs-events/", destination: "/patrol-dogs/", permanent: true },
+      // Regional Manchester URL aliases -> canonical Manchester page.
+      { source: "/k9-security-manchester/", destination: "/manchester/", permanent: true },
+      { source: "/manchester-security/", destination: "/manchester/", permanent: true },
       // Old WordPress feed / author archives have no equivalent.
       { source: "/feed/", destination: "/blogs/", permanent: true },
       { source: "/author/:slug*", destination: "/blogs/", permanent: true },

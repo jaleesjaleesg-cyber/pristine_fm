@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 /** The card that holds the quick quote form, shared by every page that shows it. */
 export function QuoteCard({
@@ -14,25 +17,51 @@ export function QuoteCard({
   className?: string;
   children: ReactNode;
 }) {
+  const { isMinimal, theme } = useSiteTheme();
+  const sharp = theme === "4";
+
   return (
     <div
       id={id}
       className={cn(
-        "form-dark relative overflow-hidden rounded-[28px] border border-white/10 bg-night-2/90 p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl md:p-8",
+        "relative overflow-hidden border p-6 md:p-8",
+        isMinimal
+          ? cn(
+              "border-[var(--t-border)] bg-[var(--t-surface)] text-[var(--t-ink)]",
+              sharp ? "rounded-[2px]" : "rounded-lg",
+            )
+          : "form-dark rounded-xl border-white/15 bg-night-2",
         className,
       )}
     >
-      <div className="relative flex items-start justify-between gap-4">
+      <div className="relative flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Heading className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-white">Get a free quote</Heading>
-          <p className="mt-1.5 text-[0.9rem] text-muted">Name, number and site postcode. We will call you back.</p>
+          <Heading
+            className={cn(
+              "leading-tight",
+              isMinimal
+                ? "font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[1.8rem] tracking-[-0.015em] text-[var(--t-ink)]"
+                : "text-[1.55rem] font-bold tracking-[-0.02em] text-white",
+            )}
+          >
+            Get a free quote
+          </Heading>
+          <p className={cn("mt-1.5 text-[0.9rem]", isMinimal ? "text-[var(--t-muted)]" : "text-muted")}>
+            Name, number and site postcode. We will call you back.
+          </p>
         </div>
-        <span className="mt-1 flex shrink-0 items-center gap-1.5 rounded-full bg-whatsapp/10 px-2.5 py-1 text-[0.72rem] font-semibold text-whatsapp">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-[pulse-ring_2.4s_ease-out_infinite] rounded-full bg-whatsapp" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-whatsapp" />
-          </span>
-          24/7
+        <span
+          className={cn(
+            "mt-1 shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.08em]",
+            isMinimal
+              ? cn(
+                  "border border-[var(--t-border)] bg-[var(--t-bg)] px-2.5 py-1 text-[var(--t-faint)]",
+                  sharp ? "rounded-[2px]" : "rounded",
+                )
+              : "rounded border border-white/12 bg-white/[0.04] px-2.5 py-1 text-muted",
+          )}
+        >
+          24/7 control room
         </span>
       </div>
       <div className="relative">{children}</div>

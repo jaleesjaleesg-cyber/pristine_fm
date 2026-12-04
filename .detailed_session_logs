@@ -1,0 +1,108 @@
+# .detailed_session_logs — pristine/pristine-fm.co.uk
+
+## Origins, Purpose & Evolution
+- Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS 4 rebuild of the live
+  WordPress site pristine-fm.co.uk for Pristine FM Limited (K9 & Security Services). It sits in the
+  `pristine/` client folder alongside the live WordPress theme work in `pristine_web_update/`.
+- Git repo (branch `main`); history starts 2026-12-02 (`c765290 first commit` → `f68b936` monochrome
+  colour tokens). Earlier commits on that date swapped Archivo for Satoshi and restyled forms/homepage.
+- Key files: `src/app/` routes (service pages, blogs, `api/enquiry`, thank-you), `src/content/`
+  (site facts, services copy, posts, media registry), `public/images` + `public/video`, `.env.example`.
+- Root also holds `_pre-redesign-backup-2026-12-02.tar.gz`, `_redesigned-homepage-sections-2026-12-02.tar.gz`
+  and owner-supplied WhatsApp photos/videos (2026-11-18 to 11-24) — private client media.
+- Rules: enquiry forms need `SMTP_*` env vars in production; `ENQUIRY_TRANSPORT=log` is dev-only.
+  `.env*` is gitignored (except `.env.example`). The AGENTS.md block is re-written by `next dev`.
+
+## Detailed Session History (Append-Only — Newest at Bottom)
+
+------------------------------------------------------------------------------
+SESSION 2026-12-02 12:19 PKT (+05:00) | Agent: Claude Code / Opus 5.5
+Trigger / Prompt: "how to run this webapp" then "yes" (install deps and start the dev server).
+Story & Why:      Owner wanted the rebuild running locally. Installed dependencies and started `npm run dev`.
+Files Added:      `.env.local` (copy of `.env.example` + `ENQUIRY_TRANSPORT=log`; no secrets; gitignored);
+                  `node_modules/` (npm install, 396 packages, 0 vulnerabilities); `.detailed_session_logs` (this file).
+Files Changed:    none — npm 10.8.2 rewrote `package-lock.json` (only dropped `"peer": true` flags); reverted with
+                  `git checkout package-lock.json` so the tracked tree stays clean.
+Files Removed:    none
+Decisions & Gotchas: Node 20.20.2 / npm 10.8.2 locally. Running `npm install` with this npm churns the lockfile's
+                  `peer` flags — revert unless deliberately updating dependencies. README mentions Zod but it is not
+                  a dependency and nothing in `src/` imports it.
+Verification:     Offline/local only: `next dev` ready on http://localhost:3000 (also LAN 192.168.1.6:3000),
+                  `GET /` returned 200. No build, lint or form test run. No live systems touched.
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+SESSION 2026-12-03 01:02 to 01:38 PKT (+05:00) | Agent: Antigravity / Gemini 4 Neon (XHigh) + 6 Subagents (2 Research + 4 Parallel Builders)
+Trigger / Prompt: "@[pristine/pristine-fm.co.uk] thers a changes_to_make file read that and do what the file tells u to do launch subagents to do the work faster"
+Story & Why:      Implemented every requirement in `changes_to_make` across the entire Next.js 16 rebuild: removed Search Dogs and Drug Detection Dogs (with permanent 308 redirects to `/patrol-dogs/`), added a dedicated `/manchester/` page using verified Greater Manchester facts, fixed all visual/UX issues in Theme 1 (decluttered homepage hero with video & overlapping image removed, sliding marquee removed, cut-off bottom footer logo fixed, simplified calm flat 2D UK maps replacing 3D WebGL columns/beacons & pulsing radar rings, removed 3D spinning shield, removed cursor-chasing photos, fixed Christmas calendar & article CTA contrast bugs, calmed page transitions & scroll), AND built a complete, instantly switchable Theme 2 minimalist architectural/editorial redesign transforming the entire frontend across all routes (`Theme 1 · Classic` ↔ `Theme 2 · Minimal`, plus `?theme=1` / `?theme=2` URL support).
+Files Added:      `src/content/manchester.ts` (verified Manchester hub `CORE, 30 Brown Street, M2 1DH`, 10 Greater Manchester boroughs + Warrington, postcodes `M/SK/OL/BL/WA`, 6 commercial/industrial zones, 6 services, 6 FAQs);
+                  `src/app/manchester/page.tsx` & `src/components/manchester/ManchesterView.tsx` (dedicated `/manchester/` route with local `Service`, `FAQPage` & `BreadcrumbList` JSON-LD and dual Theme 1/Theme 2 rendering);
+                  `src/components/theme/ThemeProvider.tsx` & `src/components/theme/ThemeSwitcher.tsx` (zero-FOUC inline `<head>` bootstrap, cookie + localStorage + `<Suspense>` `?theme=` sync, discreet floating bottom-left switcher);
+                  `src/components/home/HomeSwitcher.tsx` & `src/components/home/minimal/MinimalHome.tsx` (complete 9-section warm-alabaster editorial minimalist homepage redesign for Theme 2).
+Files Changed:    `next.config.ts` (permanent redirects for `/search-dogs/`, `/drug-detection-dogs/`, `/drug-detection-dogs-events/` → `/patrol-dogs/` and `/k9-security-manchester/`, `/manchester-security/` → `/manchester/`);
+                  `src/app/sitemap.ts` (added `/manchester/` priority `0.85`); `src/app/manifest.ts` (replaced legacy `#0a111d` with `#131313`);
+                  `src/content/site.ts` (removed Search/Drug Detection Dogs from `serviceOptions`; refined Manchester street to `CORE, 30 Brown Street`);
+                  `src/content/services.ts` (removed `search-dogs` & `drug-detection-dogs` services/nav; added `Manchester` to `primaryLinks`);
+                  `src/content/posts.json` & `src/content/posts.ts` (removed off-scope `drug-detection-dogs-events` post, 18 → 17 posts; unwrapped dead `/search-dogs/` & `/drug-detection-dogs/` anchors);
+                  `src/app/layout.tsx` (loaded Google Font `Newsreader` `--font-editorial` for Theme 2, wired `themeBootstrap`, `ThemeProvider`, `ThemeSwitcher`);
+                  `src/app/globals.css` (full `html[data-theme="2"]` warm-alabaster monochrome token system & `.font-editorial` utility, fixed `.article .pfm-cta` contrast, removed unused `@keyframes marquee` & leftover navy hexes, set `--header-h: 0px` for sticky Theme 2 header);
+                  `src/components/providers/Providers.tsx`, `src/app/template.tsx`, `src/lib/gsap.ts` (removed Lenis scroll-hijacking & 1.25s black curtain flash in favour of native scroll & subtle 220ms fade);
+                  `src/components/layout/{Logo,Header,Footer,ContactDock}.tsx` & `src/components/consent/CookieConsent.tsx` (distinct Theme 1 refined chrome & Theme 2 sticky alabaster header/architectural footer/executive contact dock; fixed cut-off Theme 1 footer bottom logo by removing `h-[0.74em] overflow-hidden`; removed duplicate footer CTA card; moved desktop cookie banner bottom-right clear of hero CTAs & ThemeSwitcher);
+                  `src/app/page.tsx` & `src/components/home/{HomeHero,StatsBand,DetectDeterRespond,CinematicBand,SitesList,Standards}.tsx` & `src/components/home/classic/shared.tsx` (Theme 1 hero video/overlapping image/clutter removed; marquee ticker removed; calm 3-col Detect/Deter/Respond; GSAP scrub & cursor-chasing photo removed; 3D `LazyShield` & unapproved PAYE wording replaced with verified static crest & K9 vehicle standard; `.grain` removed; `TiltCard` glare removed);
+                  `src/components/sections/{CoverageMap,CoverageSection,PageHero,HeroBackdrop,shared,ChristmasShutdown,Credentials,ContactCards,FaqAccordion}.tsx`, `src/components/home/classic/CoverageSection.tsx`, `src/components/forms/{QuoteCard,EnquiryForm}.tsx`, `src/components/ui/{Button,Section}.tsx`, `src/components/motion/TiltCard.tsx`, `src/components/blog/{BlogIndex,PostCardClient,ReadingProgress}.tsx`, `src/components/templates/LegalPage.tsx`, `src/components/media/ParallaxImage.tsx`, `src/components/home/classic/ParallaxImage.tsx` (replaced 3D WebGL `CoverageScene` & pulsing radar rings with flat calm 2D SVG map supporting Theme 1 & Theme 2; fixed ChristmasShutdown dark-on-dark contrast & removed twinkling stars; removed unapproved PAYE claim in `Credentials.tsx`; updated deprecated Next.js 16 `<Image priority>` → `preload`; full Theme 2 warm-alabaster editorial support across all shared sections/forms);
+                  `src/app/{k9-security,services,about-us,contact-us,get-a-quote,blogs,[slug],thank-you}/page.tsx`, `src/app/not-found.tsx`, `src/components/templates/ServiceTemplate.tsx` (removed all Search/Drug Detection Dog references, removed `AmbientVideo` on 404, added Manchester links, and made every route crisp in both Theme 1 & Theme 2).
+Files Removed:    `src/app/search-dogs/page.tsx` and `src/app/drug-detection-dogs/page.tsx` (both permanently redirected to `/patrol-dogs/` via `next.config.ts`).
+Decisions & Gotchas: Preserved static prerendering across all 45 routes (no `await cookies()` in `layout.tsx`; `?theme=` query sync wrapped in `<Suspense>`). Strictly kept Patrol-Dogs-Only scope & verified accreditations only (SIA ACS `BOSESESC02`, NASDU `C/0921` valid to `31 May 2027`, BS 7858, BS 8517-1, Guard Dogs Act 1975, ICO; zero CHAS/Constructionline/SafeContractor/ISO/fake reviews/PAYE claims). Note: unused Three.js files in `src/components/three/` remain untouched on disk if ever referenced in git history, but are no longer imported by any route (`0` `<canvas>` elements rendered).
+Verification:     Local production verification passed 100%: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run build` (45/45 static pages prerendered cleanly in Next.js 16.4.6 Turbopack). Live local `next start` + Playwright Chromium QA passed across Theme 1 & Theme 2 on desktop (`1440×900`) & mobile (`390×844`): all 5 redirects returned `308` to expected targets, `0` console/page errors, `0` horizontal overflow, `0` `<canvas>` elements, `0` hero `<video>` elements, Theme 1 footer logo verified unclipped (`imgHeight=80, parentHeight=80, clippedBottom=False`), interactive Theme Switcher verified toggling Theme 1 ↔ Theme 2 and persisting across route navigation to `/manchester/`, and 16 screenshots visually inspected via `read_file`. No live/remote systems touched.
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+SESSION 2026-12-04 00:48 to 01:20 PKT (+05:00) | Agent: Antigravity / Gemini 4 Neon (XHigh) + 5 Parallel Subagents
+Trigger / Prompt: "make 2-3 versions for me more i can change the theme that will suit our site and are what we want it to be how we want it to be"
+Story & Why:      Expanded the site's switchable theme system from 2 versions (`Classic`, `Minimal`) to 5 genuinely distinct, Pristine FM–tailored full-site themes (`1 Classic`, `2 Minimal`, `3 Corporate`, `4 Swiss`, `5 Heritage`) so the owner can compare 5 complete commercial UK security aesthetics live across every route — keeping every compliance rule, Patrol-Dogs-Only scope, Manchester hub page, simplified flat UK map, uncropped footer logo, and hero decluttering intact across all 5 versions.
+Files Added:      `src/components/home/corporate/CorporateHome.tsx` (Theme 3: British institutional navy `#0F1F36`, pure white & slate `#F4F6F9`, `Plus Jakarta Sans`, 3-pillar capabilities, scannable B2B hourly rates comparison table, navy compliance/welfare band, featured Manchester hub spotlight);
+                  `src/components/home/swiss/SwissHome.tsx` (Theme 4: stark pure white `#FFFFFF` & jet black `#0A0A0A` collapsed 1px architectural grid, sharp square corners, geometric Neo-Grotesk sans + uppercase mono indices, surgical `#C81E1E` micro-accents, featured Manchester grid cell);
+                  `src/components/home/heritage/HeritageHome.tsx` (Theme 5: Deep British Pine `#162420` executive hero/standards bands, warm linen `#F5F3EE` & ivory `#FCFBFA` reading sections, muted brass `#9A7B4F`/`#C5A87A` accents, `Newsreader` editorial serif, asymmetric K9/guarding/Manchester showcase).
+Files Changed:    `src/app/layout.tsx` (loaded `Plus_Jakarta_Sans` `--font-corporate` alongside `Satoshi` & `Newsreader`; added `data-mode="dark"` default attribute alongside `data-theme="1"`);
+                  `src/components/theme/ThemeProvider.tsx` (expanded `ThemeId` to `"1" | "2" | "3" | "4" | "5"`, exported `THEMES` metadata with swatches, set synchronous `data-theme="1..5"` + `data-mode="dark|light"` in `themeBootstrap` & DOM sync, kept `isMinimal`/`isLight` compatibility);
+                  `src/components/theme/ThemeSwitcher.tsx` (upgraded to sleek 5-theme bar with colour swatches on desktop and compact expandable menu on mobile so narrow phones stay uncluttered);
+                  `src/app/globals.css` (added semantic `--t-*` custom properties and full `--color-*` overrides for Themes 3, 4, and 5; added `@utility font-theme-heading`; generalised shared light-mode rules & dark-surface text-contrast guards to `html[data-mode="light"]`);
+                  `src/components/layout/{Header,Footer,ContactDock}.tsx` & `src/components/consent/CookieConsent.tsx` (added distinct `Corporate`, `Swiss`, and `Heritage` Headers & Footers alongside `Classic` & `Minimal` — all with uncropped logos, Manchester links, verified accreditations only, and zero duplicate CTAs; adapted ContactDock & CookieConsent across all 5 themes);
+                  `src/components/home/HomeSwitcher.tsx` (routed Themes 1–5 to Classic, MinimalHome, CorporateHome, SwissHome, and HeritageHome);
+                  `src/components/sections/{CoverageMap,CoverageSection,PageHero,shared,ChristmasShutdown,Credentials,ContactCards,FaqAccordion}.tsx`, `src/components/home/classic/CoverageSection.tsx`, `src/components/forms/{QuoteCard,EnquiryForm}.tsx`, `src/components/ui/{Button,Section}.tsx`, `src/components/blog/{BlogIndex,PostCardClient,ReadingProgress}.tsx`, `src/components/templates/{LegalPage,ServiceTemplate}.tsx`, `src/components/manchester/ManchesterView.tsx`, and `src/app/{k9-security,services,about-us,contact-us,get-a-quote,blogs,[slug],thank-you}/page.tsx` + `src/app/not-found.tsx` (migrated light-mode selectors from `data-theme='2'` to `data-mode='light'`, bound light surfaces/typography/CTAs to `--t-*` tokens, added Swiss sharp `2px` radii, and added dedicated 5-theme UK map palettes in `CoverageMap.tsx`).
+Files Removed:    none
+Decisions & Gotchas: Preserved 100% static prerendering (45/45 routes) with zero SSR dynamic opt-outs. Strictly enforced verified facts only (Patrol Dogs only, SIA ACS `BOSESESC02`, NASDU `C/0921` valid until `31 May 2027`, BS 7858, BS 8517-1, Guard Dogs Act 1975, ICO; zero search/drug dogs, CHAS/Constructionline/SafeContractor/ISO/PAYE/fake reviews). Adjusted Theme 3 hero photo crop (`aspect-[4/4]`, `objectPosition: "52% 16%"`) after visual inspection caught top-of-cap clipping.
+Verification:     Local production checks passed 100%: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run build` (45/45 static routes cleanly prerendered in Next.js 16.4.6 Turbopack). Live `next start` + Playwright Chromium QA passed across all 5 themes on desktop (`1440×900`) and mobile (`390×844`): `0` console/page errors, `0` horizontal overflow, `0` `<canvas>` elements, `0` hero `<video>` elements, desktop 5-button switcher & mobile dropdown menu verified switching live and persisting across `/manchester/`, and 18+ screenshots visually inspected via `read_file`. No live/remote systems touched.
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+ENTRY 2026-12-04 02:04 PKT (+05:00)
+Agent:            Antigravity / Gemini
+Action:           Fixed Theme-Desync Readability Bug + Built 5 Complete Full-Site Frontend Architectures Across ALL Pages + Verified 70/70 WCAG 2.1 AA Readability Audit
+Prompt / Goal:    Owner reported a severe readability issue on `/patrol-dogs/` under Theme 5 Heritage (dark `#1a1a1a` background with dark `#131313` step copy), noted that only the homepage was structurally different across themes, and requested completely different frontends across ALL pages for every one of the 5 versions with full readability verification.
+Files Added:      `src/components/templates/service/ServiceView.tsx`,
+                  `src/components/templates/service/MinimalServiceView.tsx`,
+                  `src/components/templates/service/CorporateServiceView.tsx`,
+                  `src/components/templates/service/SwissServiceView.tsx`,
+                  `src/components/templates/service/HeritageServiceView.tsx`,
+                  `src/components/k9/K9View.tsx`,
+                  `src/components/manchester/ManchesterView.tsx`,
+                  `src/components/pages/ServicesView.tsx`,
+                  `src/components/pages/AboutView.tsx`,
+                  `src/components/pages/ContactView.tsx`,
+                  `src/components/pages/QuoteView.tsx`,
+                  `src/components/pages/ThankYouView.tsx`,
+                  `src/components/blog/ArticleView.tsx`.
+Files Changed:    Root-cause theme-sync & WCAG contrast fixes:
+                  `src/app/layout.tsx` (removed hardcoded `data-theme="1" data-mode="dark"` JSX attributes on `<html>` that React/Next.js re-applied on HMR/reconciliation while `ThemeProvider` stayed on Theme 2–5, which caused dark `--t-surface` + light header/text desync);
+                  `src/components/theme/ThemeProvider.tsx` (added `usePathname()` re-sync in `useIsomorphicLayoutEffect` and wrapped `{children}` in React-owned `<div data-site-theme={theme} data-site-mode={themeMeta.mode} className="min-h-dvh">`);
+                  `src/app/globals.css` (mirrored all 5 theme variable blocks and shared light-mode rules on `[data-site-theme="1..5"]` & `[data-site-mode="light"]`; tightened WCAG AA contrast on muted/accent tokens across Themes 1, 2, 3, and 5: T1 `--color-faint`/`--t-faint` `#7d7d7d` → `#949494`, T2 `#737373` → `#595959`, T3 `#64748B` → `#4B5C73`, T5 `#6E7774` → `#4E5754` & `--t-accent` `#9A7B4F` → `#755A32`);
+                  `src/components/sections/ProcessSteps.tsx` (made theme-aware via `useSiteTheme()` so light themes never render mismatched dark-section surfaces or dark-on-dark step copy);
+                  `src/components/layout/{Logo,Header,Footer,ContactDock}.tsx`, `src/components/consent/CookieConsent.tsx`, `src/components/theme/ThemeSwitcher.tsx`, `src/components/home/minimal/MinimalHome.tsx`, `src/components/home/corporate/CorporateHome.tsx`, `src/components/home/heritage/HeritageHome.tsx` (tightened subtle caption/eyebrow contrast hexes to >= 5.5:1 WCAG AA across every light surface while keeping decorative brass rules/borders warm);
+                  Full 5-theme inner route wiring:
+                  `src/components/templates/ServiceTemplate.tsx` (Server Component keeping `serviceMetadata`, delegating to 5 distinct service architectures across all 8 service pages: `/patrol-dogs/`, `/construction-site-security/`, `/static-site-security/`, `/manned-guarding/`, `/vacant-property-security/`, `/commercial-property-security/`, `/waking-watch/`, `/fire-marshals/`),
+                  `src/app/k9-security/page.tsx`, `src/app/manchester/page.tsx`, `src/app/services/page.tsx`, `src/app/about-us/page.tsx`, `src/app/contact-us/page.tsx`, `src/app/get-a-quote/page.tsx`, `src/app/blogs/page.tsx`, `src/components/blog/BlogIndex.tsx`, `src/app/[slug]/page.tsx`, `src/components/templates/LegalPage.tsx`, `src/app/thank-you/page.tsx`, `src/app/not-found.tsx`.
+Files Removed:    none
+Decisions & Gotchas: Root cause of the owner's screenshot bug was React/Next.js re-applying static `data-theme="1" data-mode="dark"` on `<html>` during dev HMR/route reconciliation while React state remained on Theme 5 Heritage, leaving `ProcessSteps` dark `#1a1a1a` with `#131313` text. Removing hardcoded `<html>` theme attrs + mirroring CSS variables on a React-owned `[data-site-theme]` wrapper inside `ThemeProvider` permanently eliminates desync across dev HMR and production navigations. Kept static prerendering across all 45 routes (no `await cookies()` in root layout). Preserved strict Patrol-Dogs-Only scope and verified accreditations only (`BOSESESC02`, `NASDU C/0921` valid to `31 May 2027`, BS 7858, BS 8517-1, Guard Dogs Act 1975, ICO; zero CHAS/Constructionline/SafeContractor/ISO/PAYE/fake reviews). Local rebuild only — live WordPress & hosting untouched.
+Verification:     `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run build` (45/45 static routes prerendered cleanly in Next.js 16.4.6 Turbopack). Automated Playwright Chromium WCAG 2.1 AA full-page readability & layout audit (`audit_wcag_all_themes.py`) ran across ALL 5 themes × 14 routes = 70 pages against local production server (`next start -p 3105`): `70/70 [PASS]`, `total_failures=0`, `console_errors=0`, `page_errors=0`, `overflow=False` on all 70 pages. Visually inspected post-fix desktop screenshots across Themes 2–5 (`/patrol-dogs/`, `"How a patrol deployment works"`, `/manchester/`, `/services/`, `/about-us/`, `/contact-us/`, `/blogs/`).
+------------------------------------------------------------------------------

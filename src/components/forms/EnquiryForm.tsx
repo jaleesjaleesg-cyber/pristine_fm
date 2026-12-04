@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { contact, serviceOptions, whatsappLink } from "@/content/site";
 import { validateEnquiry, urgencyLabels, type EnquiryResponse } from "@/lib/enquiry";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 type Variant = "quick" | "quote" | "contact";
 
@@ -29,11 +30,23 @@ type Status =
 
 type Values = Record<string, string>;
 
-/* Padding-left is set per field (pl-12 with an icon, pl-4 without), so it is not part of the base. */
-const inputBase =
-  "peer block w-full rounded-2xl border bg-white/[0.03] pr-11 text-[0.97rem] text-white placeholder:text-faint/80 transition-[border-color,box-shadow,background-color] duration-200 hover:border-white/25 focus:bg-white/[0.05] focus:outline-none focus:ring-4";
-const stateCls = (invalid: boolean) =>
-  invalid ? "border-danger/80 focus:border-danger focus:ring-danger/15" : "border-white/10 focus:border-white/50 focus:ring-white/[0.06]";
+function getInputClasses(isMinimal: boolean, invalid: boolean, sharp: boolean) {
+  if (isMinimal) {
+    return cn(
+      "peer block w-full border bg-[var(--t-bg)] pr-11 text-[0.95rem] text-[var(--t-ink)] placeholder:text-[var(--t-faint)] transition-[border-color,box-shadow,background-color] duration-200 hover:border-[var(--t-border-strong)] focus:bg-[var(--t-surface)] focus:outline-none focus:ring-2",
+      sharp ? "rounded-[2px]" : "rounded-md",
+      invalid
+        ? "border-[#dc2626] focus:border-[#dc2626] focus:ring-[#dc2626]/15"
+        : "border-[var(--t-border-strong)] focus:border-[var(--t-ink)] focus:ring-[color-mix(in_srgb,var(--t-ink)_10%,transparent)]",
+    );
+  }
+  return cn(
+    "peer block w-full rounded-lg border bg-white/[0.03] pr-11 text-[0.97rem] text-white placeholder:text-faint/80 transition-[border-color,box-shadow,background-color] duration-200 hover:border-white/25 focus:bg-white/[0.05] focus:outline-none focus:ring-2",
+    invalid
+      ? "border-danger/80 focus:border-danger focus:ring-danger/15"
+      : "border-white/15 focus:border-white/50 focus:ring-white/[0.08]",
+  );
+}
 
 function Field({
   label,
@@ -43,6 +56,8 @@ function Field({
   hint,
   icon,
   valid,
+  isMinimal,
+  sharp,
   children,
 }: {
   label: string;
@@ -52,6 +67,8 @@ function Field({
   hint?: string;
   icon?: IconName;
   valid?: boolean;
+  isMinimal: boolean;
+  sharp: boolean;
   children: (ids: { id: string; describedBy?: string; invalid: boolean }) => ReactNode;
 }) {
   const id = `${useId()}-${name}`;
@@ -60,13 +77,27 @@ function Field({
   const describedBy = [error ? errId : null, hint ? hintId : null].filter(Boolean).join(" ") || undefined;
   return (
     <div>
-      <label htmlFor={id} className="mb-2 flex items-center justify-between gap-3 text-[0.82rem] font-medium text-muted">
+      <label
+        htmlFor={id}
+        className={cn(
+          "mb-2 flex items-center justify-between gap-3 text-[0.82rem] font-medium",
+          isMinimal ? "text-[var(--t-muted)]" : "text-muted",
+        )}
+      >
         <span>
           {label}
           {required && <span className="sr-only"> (required)</span>}
         </span>
         {hint && (
-          <span id={hintId} className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[0.7rem] text-faint">
+          <span
+            id={hintId}
+            className={cn(
+              "px-2 py-0.5 text-[0.7rem]",
+              isMinimal
+                ? cn("bg-[var(--t-subtle)] text-[var(--t-faint)]", sharp ? "rounded-[2px]" : "rounded")
+                : "rounded-full bg-white/[0.06] text-faint",
+            )}
+          >
             {hint}
           </span>
         )}
@@ -78,8 +109,14 @@ function Field({
             name={icon}
             size={18}
             className={cn(
-              "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 peer-focus:text-white",
-              error ? "text-danger" : "text-faint",
+              "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200",
+              isMinimal
+                ? error
+                  ? "text-[#dc2626]"
+                  : "text-[var(--t-faint)] peer-focus:text-[var(--t-ink)]"
+                : error
+                  ? "text-danger"
+                  : "text-faint peer-focus:text-white",
             )}
           />
         )}
@@ -89,7 +126,10 @@ function Field({
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.5 }}
-              className="pointer-events-none absolute right-4 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-whatsapp/15 text-whatsapp"
+              className={cn(
+                "pointer-events-none absolute right-4 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full",
+                isMinimal ? "bg-[#15803d]/10 text-[#15803d]" : "bg-whatsapp/15 text-whatsapp",
+              )}
             >
               <Icon name="check" size={12} strokeWidth={2.5} />
             </motion.span>
@@ -103,7 +143,10 @@ function Field({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-1.5 overflow-hidden pt-2 text-[0.82rem] text-[#ff8a80]"
+            className={cn(
+              "flex items-center gap-1.5 overflow-hidden pt-2 text-[0.82rem]",
+              isMinimal ? "text-[#b91c1c]" : "text-[#ff8a80]",
+            )}
           >
             <Icon name="alert" size={14} /> {error}
           </motion.p>
@@ -114,6 +157,8 @@ function Field({
 }
 
 export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, className, id }: Props) {
+  const { isMinimal, theme } = useSiteTheme();
+  const sharp = theme === "4";
   const router = useRouter();
   const pathname = usePathname();
   const formRef = useRef<HTMLFormElement>(null);
@@ -261,24 +306,49 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
     >
       {variant !== "contact" && (
         <fieldset className="mb-6">
-          <legend className="mb-2 text-[0.82rem] font-medium text-muted">How soon do you need cover?</legend>
-          <div className="grid grid-cols-2 gap-1 rounded-[20px] border border-white/10 bg-white/[0.03] p-1">
+          <legend className={cn("mb-2 text-[0.82rem] font-medium", isMinimal ? "text-[var(--t-muted)]" : "text-muted")}>
+            How soon do you need cover?
+          </legend>
+          <div
+            className={cn(
+              "grid grid-cols-2 gap-1 border p-1",
+              isMinimal
+                ? cn("border-[var(--t-border-strong)] bg-[var(--t-bg)]", sharp ? "rounded-[2px]" : "rounded-md")
+                : "rounded-xl border-white/12 bg-white/[0.03]",
+            )}
+          >
             {(["planned", "urgent"] as const).map((u) => {
               const on = values.urgency === u;
-              const copy = u === "planned" ? { title: "Planned", sub: "Quote within 48 hours", icon: "clock" as const } : { title: "Urgent", sub: "Cover needed tonight", icon: "bolt" as const };
+              const copy =
+                u === "planned"
+                  ? { title: "Planned", sub: "Quote within 48 hours", icon: "clock" as const }
+                  : { title: "Urgent", sub: "Cover needed tonight", icon: "bolt" as const };
               return (
                 <label
                   key={u}
                   title={urgencyLabels[u]}
+                  data-surface={isMinimal && on ? "dark" : undefined}
                   className={cn(
-                    "relative flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/60",
-                    on ? "text-ink" : "text-muted hover:text-white",
+                    "relative flex cursor-pointer items-center gap-3 px-3 py-2.5 transition-colors duration-200",
+                    isMinimal
+                      ? cn(
+                          sharp ? "rounded-[2px]" : "rounded",
+                          "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[color-mix(in_srgb,var(--t-ink)_40%,transparent)]",
+                          on ? "text-[var(--t-cta-text)]" : "text-[var(--t-muted)] hover:text-[var(--t-ink)]",
+                        )
+                      : cn(
+                          "rounded-lg has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/60",
+                          on ? "text-ink" : "text-muted hover:text-white",
+                        ),
                   )}
                 >
                   {on && (
                     <motion.span
                       layoutId={`${toggleId}-urgency`}
-                      className={cn("absolute inset-0 rounded-2xl", "bg-white")}
+                      className={cn(
+                        "absolute inset-0",
+                        isMinimal ? cn("bg-[var(--t-cta)]", sharp ? "rounded-[2px]" : "rounded") : "rounded-lg bg-white",
+                      )}
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -292,16 +362,32 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                   />
                   <span
                     className={cn(
-                      "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
-                      on ? "bg-ink/[0.07]" : "bg-white/[0.06]",
-                      
+                      "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200",
+                      isMinimal
+                        ? on
+                          ? "bg-white/15 text-[var(--t-cta-text)]"
+                          : "bg-[var(--t-subtle)] text-[var(--t-muted)]"
+                        : on
+                          ? "bg-ink/[0.07]"
+                          : "bg-white/[0.06]",
                     )}
                   >
                     <Icon name={copy.icon} size={16} />
                   </span>
                   <span className="relative min-w-0 leading-tight">
                     <span className="block text-[0.9rem] font-semibold">{copy.title}</span>
-                    <span className={cn("block truncate text-[0.72rem]", on ? "text-ink/60" : "text-faint")}>
+                    <span
+                      className={cn(
+                        "block truncate text-[0.72rem]",
+                        isMinimal
+                          ? on
+                            ? "text-[var(--t-cta-text)] opacity-75"
+                            : "text-[var(--t-faint)]"
+                          : on
+                            ? "text-ink/65"
+                            : "text-faint",
+                      )}
+                    >
                       {copy.sub}
                     </span>
                   </span>
@@ -313,7 +399,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
       )}
 
       <div className={cn("grid gap-5", !isQuick && "sm:grid-cols-2")}>
-        <Field label={isQuick ? "Name" : "Full name"} name="name" required error={errors.name} icon="users" valid={ok("name")}>
+        <Field label={isQuick ? "Name" : "Full name"} name="name" required error={errors.name} icon="users" valid={ok("name")} isMinimal={isMinimal} sharp={sharp}>
           {({ id: fid, describedBy, invalid }) => (
             <input
               id={fid}
@@ -327,11 +413,11 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
               aria-invalid={invalid}
               aria-describedby={describedBy}
               aria-required
-              className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
+              className={cn(getInputClasses(isMinimal, invalid, sharp), "h-[50px] pl-12")}
             />
           )}
         </Field>
-        <Field label="Phone" name="phone" required error={errors.phone} icon="phone" valid={ok("phone")}>
+        <Field label="Phone" name="phone" required error={errors.phone} icon="phone" valid={ok("phone")} isMinimal={isMinimal} sharp={sharp}>
           {({ id: fid, describedBy, invalid }) => (
             <input
               id={fid}
@@ -346,13 +432,13 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
               aria-invalid={invalid}
               aria-describedby={describedBy}
               aria-required
-              className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
+              className={cn(getInputClasses(isMinimal, invalid, sharp), "h-[50px] pl-12")}
             />
           )}
         </Field>
 
         {isQuick ? (
-          <Field label="Site postcode" name="postcode" required error={errors.postcode} icon="pin" valid={ok("postcode")}>
+          <Field label="Site postcode" name="postcode" required error={errors.postcode} icon="pin" valid={ok("postcode")} isMinimal={isMinimal} sharp={sharp}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -367,12 +453,15 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
                 aria-required
-                className={cn(inputBase, "h-[52px] pl-12 uppercase tracking-[0.04em] placeholder:normal-case placeholder:tracking-normal", stateCls(invalid))}
+                className={cn(
+                  getInputClasses(isMinimal, invalid, sharp),
+                  "h-[50px] pl-12 uppercase tracking-[0.04em] placeholder:normal-case placeholder:tracking-normal",
+                )}
               />
             )}
           </Field>
         ) : (
-          <Field label="Email" name="email" error={errors.email} hint="Optional" icon="mail" valid={ok("email")}>
+          <Field label="Email" name="email" error={errors.email} hint="Optional" icon="mail" valid={ok("email")} isMinimal={isMinimal} sharp={sharp}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -386,14 +475,14 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 onBlur={() => blur("email")}
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
-                className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
+                className={cn(getInputClasses(isMinimal, invalid, sharp), "h-[50px] pl-12")}
               />
             )}
           </Field>
         )}
 
         {!isQuick && (
-          <Field label="Site address" name="siteAddress" required error={errors.siteAddress} icon="pin" valid={ok("siteAddress")}>
+          <Field label="Site address" name="siteAddress" required error={errors.siteAddress} icon="pin" valid={ok("siteAddress")} isMinimal={isMinimal} sharp={sharp}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -407,7 +496,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
                 aria-required
-                className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
+                className={cn(getInputClasses(isMinimal, invalid, sharp), "h-[50px] pl-12")}
               />
             )}
           </Field>
@@ -415,7 +504,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
 
         {variant === "quote" && (
           <div className="sm:col-span-2">
-            <Field label="Service" name="service" error={errors.service} hint="Choose the closest match">
+            <Field label="Service" name="service" error={errors.service} hint="Choose the closest match" isMinimal={isMinimal} sharp={sharp}>
               {({ id: fid, describedBy, invalid }) => (
                 <div className="relative">
                   <select
@@ -425,7 +514,11 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     onChange={(e) => update("service", e.target.value)}
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
-                    className={cn(inputBase, "h-[52px] appearance-none pl-4", stateCls(invalid), !values.service && "text-faint")}
+                    className={cn(
+                      getInputClasses(isMinimal, invalid, sharp),
+                      "h-[50px] appearance-none pl-4",
+                      !values.service && (isMinimal ? "text-[var(--t-faint)]" : "text-faint"),
+                    )}
                   >
                     <option value="">Select the service you need</option>
                     {serviceOptions.map((s) => (
@@ -434,7 +527,14 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                       </option>
                     ))}
                   </select>
-                  <Icon name="chevronDown" size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-faint" />
+                  <Icon
+                    name="chevronDown"
+                    size={18}
+                    className={cn(
+                      "pointer-events-none absolute right-4 top-1/2 -translate-y-1/2",
+                      isMinimal ? "text-[var(--t-faint)]" : "text-faint",
+                    )}
+                  />
                 </div>
               )}
             </Field>
@@ -442,13 +542,25 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
         )}
 
         {isQuick && showShutdownDates && (
-          <fieldset className="rounded-2xl border border-dashed border-white/15 p-4">
-            <legend className="flex items-center gap-2 px-1.5 text-[0.82rem] font-medium text-muted">
-              <Icon name="snow" size={14} className="text-steel-light" />
-              Christmas shutdown? <span className="text-faint">Optional</span>
+          <fieldset
+            className={cn(
+              "border p-4",
+              isMinimal
+                ? cn("border-[var(--t-border)] bg-[var(--t-bg)]", sharp ? "rounded-[2px]" : "rounded-md")
+                : "rounded-lg border-white/15",
+            )}
+          >
+            <legend
+              className={cn(
+                "flex items-center gap-2 px-1.5 text-[0.82rem] font-medium",
+                isMinimal ? "text-[var(--t-muted)]" : "text-muted",
+              )}
+            >
+              <Icon name="snow" size={14} className={isMinimal ? "text-[var(--t-muted)]" : "text-steel-light"} />
+              Christmas shutdown? <span className={isMinimal ? "text-[var(--t-faint)]" : "text-faint"}>Optional</span>
             </legend>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="First night" name="coverFrom" error={errors.coverFrom}>
+              <Field label="First night" name="coverFrom" error={errors.coverFrom} isMinimal={isMinimal} sharp={sharp}>
                 {({ id: fid, describedBy, invalid }) => (
                   <input
                     id={fid}
@@ -458,11 +570,15 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     onChange={(e) => update("coverFrom", e.target.value)}
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
-                    className={cn(inputBase, "h-12 pl-4 pr-3 [color-scheme:dark]", stateCls(invalid))}
+                    className={cn(
+                      getInputClasses(isMinimal, invalid, sharp),
+                      "h-11 pl-3.5 pr-3",
+                      isMinimal ? "[color-scheme:light]" : "[color-scheme:dark]",
+                    )}
                   />
                 )}
               </Field>
-              <Field label="Last night" name="coverTo" error={errors.coverTo}>
+              <Field label="Last night" name="coverTo" error={errors.coverTo} isMinimal={isMinimal} sharp={sharp}>
                 {({ id: fid, describedBy, invalid }) => (
                   <input
                     id={fid}
@@ -473,7 +589,11 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     onBlur={() => blur("coverTo")}
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
-                    className={cn(inputBase, "h-12 pl-4 pr-3 [color-scheme:dark]", stateCls(invalid))}
+                    className={cn(
+                      getInputClasses(isMinimal, invalid, sharp),
+                      "h-11 pl-3.5 pr-3",
+                      isMinimal ? "[color-scheme:light]" : "[color-scheme:dark]",
+                    )}
                   />
                 )}
               </Field>
@@ -482,7 +602,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
         )}
 
         {isQuick && (
-          <Field label="Work email" name="email" error={errors.email} hint="Optional" icon="mail" valid={ok("email")}>
+          <Field label="Work email" name="email" error={errors.email} hint="Optional" icon="mail" valid={ok("email")} isMinimal={isMinimal} sharp={sharp}>
             {({ id: fid, describedBy, invalid }) => (
               <input
                 id={fid}
@@ -496,7 +616,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                 onBlur={() => blur("email")}
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
-                className={cn(inputBase, "h-[52px] pl-12", stateCls(invalid))}
+                className={cn(getInputClasses(isMinimal, invalid, sharp), "h-[50px] pl-12")}
               />
             )}
           </Field>
@@ -504,7 +624,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
 
         {!isQuick && (
           <div className="sm:col-span-2">
-            <Field label="Message" name="message" error={errors.message}>
+            <Field label="Message" name="message" error={errors.message} isMinimal={isMinimal} sharp={sharp}>
               {({ id: fid, describedBy, invalid }) => (
                 <textarea
                   id={fid}
@@ -516,7 +636,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                   onBlur={() => blur("message")}
                   aria-invalid={invalid}
                   aria-describedby={describedBy}
-                  className={cn(inputBase, "resize-y py-3.5 pl-4 leading-relaxed", stateCls(invalid))}
+                  className={cn(getInputClasses(isMinimal, invalid, sharp), "resize-y py-3.5 pl-4 leading-relaxed")}
                 />
               )}
             </Field>
@@ -547,28 +667,52 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-5 rounded-2xl border border-danger/50 bg-danger/10 p-4 text-sm"
+            className={cn(
+              "mt-5 border p-4 text-sm",
+              isMinimal
+                ? cn("border-[#dc2626]/30 bg-[#fef2f2]", sharp ? "rounded-[2px]" : "rounded-md")
+                : "rounded-lg border-danger/50 bg-danger/10",
+            )}
           >
-            <p className="flex items-center gap-2 font-semibold text-white">
-              <Icon name="alert" size={16} className="text-danger" /> {status.title}
+            <p className={cn("flex items-center gap-2 font-semibold", isMinimal ? "text-[#991b1b]" : "text-white")}>
+              <Icon name="alert" size={16} className={isMinimal ? "text-[#dc2626]" : "text-danger"} /> {status.title}
             </p>
-            <p className="mt-1.5 text-muted">{status.message}</p>
+            <p className={cn("mt-1.5", isMinimal ? "text-[var(--t-muted)]" : "text-muted")}>{status.message}</p>
             {status.offerAlternatives && (
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={contact.phone.href} className="inline-flex h-10 items-center gap-2 rounded-full bg-cta px-3.5 font-semibold text-white">
+                <a
+                  href={contact.phone.href}
+                  data-surface={isMinimal ? "dark" : undefined}
+                  className={cn(
+                    "inline-flex h-10 items-center gap-2 px-3.5 font-semibold",
+                    isMinimal
+                      ? cn("bg-[var(--t-cta)] text-[var(--t-cta-text)]", sharp ? "rounded-[2px]" : "rounded-md")
+                      : "rounded-sm bg-cta text-white",
+                  )}
+                >
                   <Icon name="phone" size={16} /> {contact.phone.display}
                 </a>
                 <a
                   href={whatsappLink(`Hello Pristine FM, I would like to enquire about site security cover.\n\n${summary}`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-whatsapp/50 px-3.5 font-semibold text-white"
+                  className={cn(
+                    "inline-flex h-10 items-center gap-2 border px-3.5 font-semibold",
+                    isMinimal
+                      ? cn("border-[var(--t-border-strong)] bg-[var(--t-surface)] text-[var(--t-ink)]", sharp ? "rounded-[2px]" : "rounded-md")
+                      : "rounded-sm border-whatsapp/50 text-white",
+                  )}
                 >
-                  <Icon name="whatsapp" size={16} className="text-whatsapp" /> Send on WhatsApp
+                  <Icon name="whatsapp" size={16} className={isMinimal ? "text-[#15803d]" : "text-whatsapp"} /> Send on WhatsApp
                 </a>
                 <a
                   href={`mailto:${contact.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(summary)}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-3.5 font-semibold text-white"
+                  className={cn(
+                    "inline-flex h-10 items-center gap-2 border px-3.5 font-semibold",
+                    isMinimal
+                      ? cn("border-[var(--t-border-strong)] bg-[var(--t-surface)] text-[var(--t-ink)]", sharp ? "rounded-[2px]" : "rounded-md")
+                      : "rounded-sm border-line-strong text-white",
+                  )}
                 >
                   <Icon name="mail" size={16} /> Email instead
                 </a>
@@ -581,9 +725,17 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
       <button
         type="submit"
         disabled={submitting}
-        className="group/btn relative mt-7 flex h-14 w-full items-center justify-center overflow-hidden rounded-full bg-cta px-16 text-[0.98rem] font-semibold text-white transition-colors hover:bg-cta-hover disabled:cursor-wait disabled:opacity-80 hover:text-white"
+        data-surface={isMinimal ? "dark" : undefined}
+        className={cn(
+          "group/btn relative mt-7 flex h-13 w-full items-center justify-center gap-2.5 px-6 text-[0.96rem] font-semibold transition-colors disabled:cursor-wait disabled:opacity-80",
+          isMinimal
+            ? cn(
+                "bg-[var(--t-cta)] text-[var(--t-cta-text)] hover:bg-[var(--t-cta-hover)]",
+                sharp ? "rounded-[2px]" : "rounded-md",
+              )
+            : "rounded-sm bg-cta text-white hover:bg-cta-hover",
+        )}
       >
-        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 ease-out-expo group-hover/btn:translate-x-full" />
         {submitting ? (
           <span className="flex items-center gap-3">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
@@ -591,37 +743,62 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
           </span>
         ) : (
           <>
-            {submitLabel ?? (variant === "contact" ? "Send message" : "Get my quote")}
-            <span className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-cta transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5">
-              <Icon name="arrowRight" size={17} />
-            </span>
+            <span>{submitLabel ?? (variant === "contact" ? "Send message" : "Get my quote")}</span>
+            <Icon
+              name="arrowRight"
+              size={17}
+              className="transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5"
+            />
           </>
         )}
       </button>
+
       {variant !== "contact" && (
-        <ul className="mt-5 grid grid-cols-3 gap-2 text-center text-[0.72rem] leading-snug text-faint">
+        <ul
+          className={cn(
+            "mt-5 grid grid-cols-3 gap-2 text-center text-[0.72rem] leading-snug",
+            isMinimal ? "text-[var(--t-faint)]" : "text-faint",
+          )}
+        >
           <li className="flex flex-col items-center gap-1.5">
-            <Icon name="shield" size={16} className="text-steel-light" />
+            <Icon name="shield" size={16} className={isMinimal ? "text-[var(--t-muted)]" : "text-steel-light"} />
             Free site risk assessment check
           </li>
-          <li className="flex flex-col items-center gap-1.5 border-x border-dashed border-white/10 px-1">
-            <Icon name="clock" size={16} className="text-steel-light" />
+          <li
+            className={cn(
+              "flex flex-col items-center gap-1.5 border-x px-1",
+              isMinimal ? "border-[var(--t-border)]" : "border-white/10",
+            )}
+          >
+            <Icon name="clock" size={16} className={isMinimal ? "text-[var(--t-muted)]" : "text-steel-light"} />
             We reply within 24 hours
           </li>
           <li>
-            <a href={contact.phone.href} className="flex flex-col items-center gap-1.5 transition-colors hover:text-white">
-              <Icon name="phone" size={16} className="text-signal-hover" />
+            <a
+              href={contact.phone.href}
+              className={cn(
+                "flex flex-col items-center gap-1.5 transition-colors",
+                isMinimal ? "hover:text-[var(--t-ink)]" : "hover:text-white",
+              )}
+            >
+              <Icon name="phone" size={16} className={isMinimal ? "text-[var(--t-ink)]" : "text-signal-hover"} />
               <span>
-                Urgent? Call <span className="whitespace-nowrap font-semibold tabular text-white">{contact.phone.display}</span>
+                Urgent? Call{" "}
+                <span className={cn("whitespace-nowrap font-semibold tabular", isMinimal ? "text-[var(--t-ink)]" : "text-white")}>
+                  {contact.phone.display}
+                </span>
               </span>
             </a>
           </li>
         </ul>
       )}
-      <p className="mt-4 text-center text-[0.72rem] leading-relaxed text-faint">
+      <p className={cn("mt-4 text-center text-[0.72rem] leading-relaxed", isMinimal ? "text-[var(--t-faint)]" : "text-faint")}>
         {variant === "contact" && <>We use your details only to respond to your enquiry. </>}
         By sending this you agree to our{" "}
-        <Link href="/privacy-policy/" className="underline underline-offset-2 hover:text-white">
+        <Link
+          href="/privacy-policy/"
+          className={cn("underline underline-offset-2", isMinimal ? "hover:text-[var(--t-ink)]" : "hover:text-white")}
+        >
           privacy policy
         </Link>
         .

@@ -48,8 +48,8 @@ export const offices = [
   {
     city: "Manchester",
     label: "Manchester office",
-    lines: ["CORE, Brown Street", "Manchester M2 1DH"],
-    street: "CORE, Brown Street",
+    lines: ["CORE, 30 Brown Street", "Manchester M2 1DH"],
+    street: "CORE, 30 Brown Street",
     locality: "Manchester",
     postcode: "M2 1DH",
     headOffice: false,
@@ -239,8 +239,6 @@ export const compareRows = [
 export const serviceOptions = [
   "K9 security",
   "Patrol dogs",
-  "Search dogs",
-  "Drug detection dogs",
   "Construction site security",
   "Vacant property security",
   "Commercial property security",

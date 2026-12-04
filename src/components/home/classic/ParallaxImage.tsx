@@ -39,7 +39,7 @@ export function ParallaxImage({
           alt={alt ?? photo.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={priority}
           className="object-cover"
           style={{ objectPosition: photo.focus }}
         />
