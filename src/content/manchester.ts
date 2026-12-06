@@ -119,7 +119,7 @@ export const manchesterServices: {
     rate: "From £17.90 / hr",
     href: "/static-site-security/",
     body: "SIA-licensed, BS 7858 vetted officers for gatehouses, commercial receptions, retail premises and active builds across Manchester and Salford.",
-    image: "patrolVanGate",
+    image: "officersStairwell",
   },
   {
     title: "Construction Site Security",

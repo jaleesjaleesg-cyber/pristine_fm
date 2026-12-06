@@ -98,6 +98,13 @@ export const photos = {
     alt: "Two large dog cages with a first-aid kit and fresh water in the boot of a Pristine FM dog unit car on a construction site",
     focus: "50% 45%",
   },
+  officersStairwell: {
+    src: "/images/security-officers-stairwell.jpg",
+    width: 1200,
+    height: 1600,
+    alt: "Two Pristine FM security officers in black jackets, white shirts and black ties standing on a residential block landing beside a Floor 5 sign",
+    focus: "50% 16%",
+  },
   gsdGrass: {
     src: "/images/gsd-resting-grass.jpg",
     width: 1198,

@@ -32,74 +32,10 @@ import { QuoteCard } from "@/components/forms/QuoteCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 import { ChristmasShutdown } from "@/components/sections/ChristmasShutdown";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 /* ───────────────────────────── Trust strip ───────────────────────────── */
 
 export function TrustBadges({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
-
-  if (isMinimal) {
-    const cell = cn(
-      "group flex h-full items-center gap-4 border border-[var(--t-border)] bg-[var(--t-surface)] px-5 py-4 transition-colors hover:border-[var(--t-border-strong)]",
-      sharp ? "rounded-[2px]" : "rounded-lg",
-    );
-    const badgeBox = cn(
-      "flex h-11 shrink-0 items-center justify-center border border-[var(--t-border)] bg-[var(--t-bg)]",
-      sharp ? "rounded-[2px]" : "rounded",
-    );
-    const title = "block text-[0.9rem] font-semibold leading-snug text-[var(--t-ink)]";
-    const sub = "mt-0.5 block font-label text-[0.62rem] text-[var(--t-faint)]";
-    return (
-      <ul className={cn("grid gap-3 sm:grid-cols-2 xl:grid-cols-4", className)}>
-        <li>
-          <a href={accreditations.sia.registerUrl} target="_blank" rel="noopener noreferrer" className={cell}>
-            <span className={cn(badgeBox, "w-10 p-1")}>
-              <Image src={accreditations.sia.logo} alt="" width={101} height={122} className="h-8 w-auto" />
-            </span>
-            <span>
-              <span className={title}>SIA Approved Contractor</span>
-              <span className={sub}>Verify on the Home Office register ↗</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a href={accreditations.nasdu.certificateUrl} target="_blank" rel="noopener noreferrer" className={cell}>
-            <span className={cn(badgeBox, "w-14 px-1")}>
-              <Image src={accreditations.nasdu.logo} alt="" width={535} height={210} className="h-auto w-full" />
-            </span>
-            <span>
-              <span className={title}>NASDU member {accreditations.nasdu.membership}</span>
-              <span className={sub}>Level 2 Award handlers · certificate ↗</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <Link href="/get-a-quote/" className={cell}>
-            <span className={cn(badgeBox, "w-11 text-[var(--t-ink)]")}>
-              <Icon name="doc" size={19} />
-            </span>
-            <span>
-              <span className={title}>Free site risk assessment check</span>
-              <span className={sub}>We visit, then quote within 48 hours</span>
-            </span>
-          </Link>
-        </li>
-        <li>
-          <div className={cell}>
-            <span className={cn(badgeBox, "w-11 text-[var(--t-ink)]")}>
-              <Icon name="shield" size={19} />
-            </span>
-            <span>
-              <span className={title}>BS 7858 vetted, SIA licensed</span>
-              <span className={sub}>Backed by a 24/7 UK control room</span>
-            </span>
-          </div>
-        </li>
-      </ul>
-    );
-  }
 
   const dark = tone === "dark";
   const cell = cn(
@@ -179,59 +115,11 @@ export function TrustBadges({ className, tone = "dark" }: { className?: string; 
 function PriceCard({
   which,
   featured,
-  isMinimal,
-  sharp,
 }: {
   which: "guard" | "dog";
   featured?: boolean;
-  isMinimal: boolean;
-  sharp: boolean;
 }) {
   const p = pricing[which];
-
-  if (isMinimal) {
-    return (
-      <div
-        className={cn(
-          "flex h-full flex-col border p-7 md:p-9",
-          sharp ? "rounded-[2px]" : "rounded-lg",
-          featured ? "border-[var(--t-ink)] bg-[var(--t-surface)]" : "border-[var(--t-border)] bg-[var(--t-bg)]",
-        )}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="font-label text-[var(--t-faint)]">{p.subtitle}</p>
-            <h3 className="mt-2 font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[1.6rem] leading-tight text-[var(--t-ink)]">
-              {p.title}
-            </h3>
-          </div>
-          <Icon name={which === "dog" ? "paw" : "users"} size={22} className="text-[var(--t-muted)]" />
-        </div>
-        <p className="mt-9 font-label text-[var(--t-faint)]">From</p>
-        <p className="mt-1 flex items-baseline font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[clamp(3.2rem,2.4rem+2vw,4.4rem)] leading-none tabular text-[var(--t-ink)]">
-          {p.from}
-          <span className="ml-2 font-sans text-base font-medium tracking-normal text-[var(--t-muted)]">/hr</span>
-        </p>
-        <p className="mt-3 text-sm text-[var(--t-muted)]">{p.range}</p>
-        <ul className="mt-7 space-y-3 border-t border-[var(--t-border)] pt-6 text-[0.95rem] text-[var(--t-muted)]">
-          {p.features.map((f) => (
-            <li key={f} className="flex gap-3">
-              <Icon name="check" size={17} className="mt-0.5 shrink-0 text-[var(--t-accent)]" />
-              {f}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto pt-8">
-          <Link
-            href={p.href}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--t-ink)] underline-offset-4 hover:underline"
-          >
-            {p.linkLabel} <Icon name="arrowRight" size={16} />
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div
@@ -283,44 +171,6 @@ function PriceCard({
 }
 
 export function FreeCheckCard({ cta = "/get-a-quote/" }: { cta?: string }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
-
-  if (isMinimal) {
-    return (
-      <div
-        className={cn(
-          "relative flex h-full flex-col border border-[var(--t-border-strong)] bg-[var(--t-subtle)] p-7 text-[var(--t-ink)] md:p-9",
-          sharp ? "rounded-[2px]" : "rounded-lg",
-        )}
-      >
-        <p className="font-label text-[var(--t-faint)]">Free · no obligation</p>
-        <h3 className="mt-3 font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[1.95rem] leading-[1.1] tracking-[-0.02em] text-[var(--t-ink)]">
-          {freeCheck.title}
-        </h3>
-        <p className="mt-4 text-[0.96rem] leading-relaxed text-[var(--t-muted)]">{freeCheck.body}</p>
-        <ol className="mt-7 space-y-4 border-t border-[var(--t-border-strong)] pt-6">
-          {freeCheck.steps.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[28px_1fr] gap-3">
-              <span className="font-label tabular text-[var(--t-faint)]">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="block font-semibold text-[var(--t-ink)]">{s.title}</span>
-                <span className="block text-sm text-[var(--t-muted)]">{s.body}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-auto flex flex-wrap gap-2.5 pt-8">
-          <ButtonLink href={cta} variant="primary" arrow>
-            Book my free check
-          </ButtonLink>
-          <ButtonLink href={contact.phone.href} variant="outline" icon="phone">
-            {contact.phone.display}
-          </ButtonLink>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="relative flex h-full flex-col bg-cta p-7 text-white md:p-9">
@@ -361,8 +211,6 @@ export function PricingSection({
   index?: string;
   quoteHref?: string;
 }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const order: ("guard" | "dog")[] = which === "both" ? (title.includes("Patrol") ? ["dog", "guard"] : ["guard", "dog"]) : [which];
 
   return (
@@ -378,7 +226,7 @@ export function PricingSection({
             className="lg:col-span-7"
           />
           <Reveal className="lg:col-span-5">
-            <p className={cn("text-lg leading-relaxed", isMinimal ? "text-[var(--t-muted)]" : "text-graphite-muted")}>
+            <p className={cn("text-lg leading-relaxed", "text-graphite-muted")}>
               {pricing.note}
             </p>
           </Reveal>
@@ -386,13 +234,13 @@ export function PricingSection({
         <Stagger
           className={cn(
             "mt-14 grid",
-            isMinimal ? "gap-5" : "gap-px border border-graphite/12 bg-graphite/12",
+            "gap-px border border-graphite/12 bg-graphite/12",
             order.length === 2 ? "lg:grid-cols-3" : "lg:grid-cols-2",
           )}
         >
           {order.map((w, i) => (
             <StaggerItem key={w}>
-              <PriceCard which={w} featured={i === 0} isMinimal={isMinimal} sharp={sharp} />
+              <PriceCard which={w} featured={i === 0} />
             </StaggerItem>
           ))}
           <StaggerItem>
@@ -424,38 +272,6 @@ export function NumberedGrid({
   columns?: 2 | 3 | 4;
   icons?: IconName[];
 }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
-
-  if (isMinimal) {
-    return (
-      <Stagger
-        className={cn(
-          "grid gap-5",
-          columns === 2 && "md:grid-cols-2",
-          columns === 3 && "md:grid-cols-2 lg:grid-cols-3",
-          columns === 4 && "md:grid-cols-2 lg:grid-cols-4",
-        )}
-      >
-        {items.map((it, i) => (
-          <StaggerItem
-            key={it.title}
-            className={cn(
-              "relative border border-[var(--t-border)] bg-[var(--t-surface)] p-7 md:p-8",
-              sharp ? "rounded-[2px]" : "rounded-lg",
-            )}
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-label tabular text-[var(--t-faint)]">{String(i + 1).padStart(2, "0")}</span>
-              {icons?.[i] && <Icon name={icons[i]} size={20} className="text-[var(--t-muted)]" />}
-            </div>
-            <h3 className="mt-7 text-[1.18rem] font-semibold leading-snug text-[var(--t-ink)]">{it.title}</h3>
-            <p className="mt-3 text-[0.96rem] leading-relaxed text-[var(--t-muted)]">{it.body}</p>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    );
-  }
 
   const dark = tone === "dark";
   return (
@@ -489,8 +305,6 @@ export function NumberedGrid({
 }
 
 export function ChipList({ items, tone = "dark" }: { items: readonly string[]; tone?: "dark" | "light" }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((w) => (
@@ -498,12 +312,7 @@ export function ChipList({ items, tone = "dark" }: { items: readonly string[]; t
           key={w}
           className={cn(
             "border px-3.5 py-2 text-sm",
-            isMinimal
-              ? cn(
-                  "border-[var(--t-border)] bg-[var(--t-surface)] text-[var(--t-muted)]",
-                  sharp ? "rounded-[2px]" : "rounded-md",
-                )
-              : tone === "dark"
+            tone === "dark"
                 ? "border-line-strong text-muted"
                 : "border-graphite/15 text-graphite",
           )}
@@ -528,8 +337,6 @@ export function WhenClientsCall({
   image?: PhotoKey;
   quoteHref?: string;
 }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const ph = photos[image];
 
   return (
@@ -541,7 +348,6 @@ export function WhenClientsCall({
             <ClipReveal
               className={cn(
                 "relative mt-10 hidden aspect-[4/5] overflow-hidden lg:block",
-                isMinimal && cn("border border-[var(--t-border)]", sharp ? "rounded-[2px]" : "rounded-lg"),
               )}
             >
               <Image
@@ -549,37 +355,37 @@ export function WhenClientsCall({
                 alt={ph.alt}
                 fill
                 sizes="40vw"
-                className={cn("object-cover", !isMinimal && "photo-grade")}
+                className={cn("object-cover", "photo-grade")}
                 style={{ objectPosition: ph.focus }}
               />
             </ClipReveal>
           </div>
         </div>
         <div className="lg:col-span-7">
-          <Stagger as="ul" className={cn("border-t", isMinimal ? "border-[var(--t-border)]" : "border-line")}>
+          <Stagger as="ul" className={cn("border-t", "border-line")}>
             {items.map((it) => (
               <StaggerItem
                 as="li"
                 key={it.title}
                 className={cn(
                   "group grid gap-3 border-b py-7 md:grid-cols-[1fr_1.1fr] md:gap-10",
-                  isMinimal ? "border-[var(--t-border)]" : "border-line",
+                  "border-line",
                 )}
               >
                 <h3
                   className={cn(
                     "flex items-start gap-3 text-lg leading-snug",
-                    isMinimal ? "font-semibold text-[var(--t-ink)]" : "font-bold text-white",
+                    "font-bold text-white",
                   )}
                 >
                   <Icon
                     name="alert"
                     size={18}
-                    className={cn("mt-1 shrink-0", isMinimal ? "text-[var(--t-muted)]" : "text-signal")}
+                    className={cn("mt-1 shrink-0", "text-signal")}
                   />
                   {it.title}
                 </h3>
-                <p className={cn("leading-relaxed", isMinimal ? "text-[var(--t-muted)]" : "text-muted")}>{it.body}</p>
+                <p className={cn("leading-relaxed", "text-muted")}>{it.body}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -597,84 +403,6 @@ export function WhenClientsCall({
 /* ───────────────────────────── Compare ───────────────────────────── */
 
 export function CompareTable() {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
-
-  if (isMinimal) {
-    return (
-      <Section tone="night" rule aria-labelledby="compare-title">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <SectionHeading
-              id="compare-title"
-              eyebrow="Procurement due diligence"
-              title="Compare before you procure"
-              className="lg:col-span-7"
-            />
-            <Reveal className="lg:col-span-5">
-              <p className="text-lg leading-relaxed text-[var(--t-muted)]">
-                Many security brokers win contracts on a headline rate and then cut corners on vetting, supervision and kit.
-                Compare how our standards protect your site and your audit trail.
-              </p>
-            </Reveal>
-          </div>
-          <div
-            className={cn(
-              "mt-14 overflow-hidden border border-[var(--t-border)] bg-[var(--t-surface)]",
-              sharp ? "rounded-[2px]" : "rounded-lg",
-            )}
-          >
-            <div className="hidden grid-cols-[1fr_1.4fr_1.4fr] border-b border-[var(--t-border)] bg-[var(--t-subtle)] px-6 font-label md:grid">
-              <div className="py-4 text-[var(--t-faint)]">Criteria</div>
-              <div className="flex items-center gap-2 py-4 pl-8 text-[var(--t-ink)]">Pristine FM standard</div>
-              <div className="py-4 pl-8 text-[var(--t-faint)]">Low-cost agency or broker</div>
-            </div>
-            <Stagger>
-              {compareRows.map((r) => (
-                <StaggerItem
-                  key={r.criterion}
-                  className="grid border-b border-[var(--t-border)] px-6 last:border-b-0 md:grid-cols-[1fr_1.4fr_1.4fr]"
-                >
-                  <div className="pb-2 pt-7 font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-xl text-[var(--t-ink)] md:py-7 md:pr-6">
-                    {r.criterion}
-                  </div>
-                  <div className="flex gap-3.5 py-4 md:py-7 md:pl-8">
-                    <span
-                      data-surface="dark"
-                      className={cn(
-                        "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-[var(--t-cta)] text-[var(--t-cta-text)]",
-                        sharp ? "rounded-[2px]" : "rounded",
-                      )}
-                    >
-                      <Icon name="check" size={14} strokeWidth={2.5} />
-                    </span>
-                    <span>
-                      <span className="block font-semibold text-[var(--t-ink)]">{r.ours.title}</span>
-                      <span className="mt-1 block text-[0.94rem] leading-relaxed text-[var(--t-muted)]">{r.ours.body}</span>
-                    </span>
-                  </div>
-                  <div className="flex gap-3.5 pb-7 pt-2 md:py-7 md:pl-8">
-                    <span
-                      className={cn(
-                        "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--t-border-strong)] text-[var(--t-faint)]",
-                        sharp ? "rounded-[2px]" : "rounded",
-                      )}
-                    >
-                      <Icon name="close" size={12} strokeWidth={2.5} />
-                    </span>
-                    <span>
-                      <span className="block font-semibold text-[var(--t-muted)]">{r.theirs.title}</span>
-                      <span className="mt-1 block text-[0.94rem] leading-relaxed text-[var(--t-faint)]">{r.theirs.body}</span>
-                    </span>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-        </div>
-      </Section>
-    );
-  }
 
   return (
     <Section tone="night" rule aria-labelledby="compare-title">
@@ -741,8 +469,6 @@ export function WelfareSection({
   intro?: string;
   title?: string;
 }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
 
   return (
     <Section tone="bone" aria-labelledby="welfare-title">
@@ -751,7 +477,6 @@ export function WelfareSection({
           <ClipReveal
             className={cn(
               "relative aspect-[4/5] overflow-hidden",
-              isMinimal && cn("border border-[var(--t-border)]", sharp ? "rounded-[2px]" : "rounded-lg"),
             )}
           >
             <Image
@@ -759,19 +484,14 @@ export function WelfareSection({
               alt={photos.kennels.alt}
               fill
               sizes="(min-width:1024px) 40vw, 100vw"
-              className={cn("object-cover", !isMinimal && "photo-grade")}
+              className={cn("object-cover", "photo-grade")}
               style={{ objectPosition: photos.kennels.focus }}
             />
           </ClipReveal>
           <Reveal delay={0.3} className="absolute -bottom-8 -right-3 w-[42%] md:-right-8">
             <div
               className={cn(
-                isMinimal
-                  ? cn(
-                      "overflow-hidden border-4 border-[var(--t-surface)] ring-1 ring-[var(--t-border)]",
-                      sharp ? "rounded-[2px]" : "rounded-lg",
-                    )
-                  : "border-[6px] border-bone shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]",
+                "border-[6px] border-bone shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]",
               )}
             >
               <Image
@@ -780,7 +500,7 @@ export function WelfareSection({
                 width={photos.handlerNightBond.width}
                 height={photos.handlerNightBond.height}
                 sizes="20vw"
-                className={cn("aspect-[3/4] object-cover", !isMinimal && "photo-grade")}
+                className={cn("aspect-[3/4] object-cover", "photo-grade")}
               />
             </div>
           </Reveal>
@@ -790,7 +510,7 @@ export function WelfareSection({
           <Stagger
             className={cn(
               "mt-12 grid sm:grid-cols-2",
-              isMinimal ? "gap-4" : "gap-px border border-graphite/12 bg-graphite/12",
+              "gap-px border border-graphite/12 bg-graphite/12",
             )}
           >
             {welfarePoints.map((w) => (
@@ -798,14 +518,12 @@ export function WelfareSection({
                 key={w.title}
                 className={cn(
                   "p-6",
-                  isMinimal
-                    ? cn("border border-[var(--t-border)] bg-[var(--t-bg)]", sharp ? "rounded-[2px]" : "rounded-lg")
-                    : "bg-bone",
+                  "bg-bone",
                 )}
               >
-                <span className={cn("block h-px w-8", isMinimal ? "bg-[var(--t-accent)]" : "bg-signal")} />
-                <h3 className={cn("mt-5 text-lg font-bold", isMinimal ? "text-[var(--t-ink)]" : "text-graphite")}>{w.title}</h3>
-                <p className={cn("mt-2 text-[0.96rem] leading-relaxed", isMinimal ? "text-[var(--t-muted)]" : "text-graphite-muted")}>
+                <span className={cn("block h-px w-8", "bg-signal")} />
+                <h3 className={cn("mt-5 text-lg font-bold", "text-graphite")}>{w.title}</h3>
+                <p className={cn("mt-2 text-[0.96rem] leading-relaxed", "text-graphite-muted")}>
                   {w.body}
                 </p>
               </StaggerItem>
@@ -820,53 +538,7 @@ export function WelfareSection({
 /* ───────────────────────────── Dog upsell ───────────────────────────── */
 
 export function DogUpsell() {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const ph = photos.handlerStreet;
-
-  if (isMinimal) {
-    return (
-      <section aria-labelledby="upsell-title" className="relative border-t border-[var(--t-border)] bg-[var(--t-bg)] py-20 text-[var(--t-ink)] md:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
-          <ClipReveal
-            className={cn(
-              "relative aspect-[4/3] overflow-hidden border border-[var(--t-border)] lg:col-span-6 lg:aspect-[5/4]",
-              sharp ? "rounded-[2px]" : "rounded-lg",
-            )}
-            from="left"
-          >
-            <Image src={ph.src} alt={ph.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: ph.focus }} />
-          </ClipReveal>
-          <div className="lg:col-span-6 lg:pl-6">
-            <SectionHeading
-              id="upsell-title"
-              eyebrow="K9 support"
-              title="Add a dog team"
-              lede={
-                <>
-                  <p>
-                    For large, isolated or high-risk sites, a K9 patrol unit can support intrusion detection and help deter
-                    unauthorised access, especially overnight and at weekends.
-                  </p>
-                  <p className="mt-4">
-                    Dog teams can work on their own or alongside your officers, under the same account manager and control room.
-                  </p>
-                </>
-              }
-            />
-            <Reveal className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/k9-security/" variant="primary" arrow>
-                K9 security
-              </ButtonLink>
-              <ButtonLink href="/patrol-dogs/" variant="outline" arrow>
-                Patrol dogs from {pricing.dog.from}/hr
-              </ButtonLink>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section aria-labelledby="upsell-title" className="relative overflow-hidden bg-ink">
@@ -906,8 +578,6 @@ export function DogUpsell() {
 /* ───────────────────────────── Control room ───────────────────────────── */
 
 export function ControlRoomBlock() {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
 
   return (
     <Section tone="ink" aria-labelledby="control-title">
@@ -934,24 +604,22 @@ export function ControlRoomBlock() {
           <div
             className={cn(
               "border p-6 font-mono text-[0.82rem] leading-relaxed md:p-8",
-              isMinimal
-                ? cn("border-[var(--t-border)] bg-[var(--t-surface)]", sharp ? "rounded-[2px]" : "rounded-lg")
-                : "border-line bg-night",
+              "border-line bg-night",
             )}
             aria-label="How shift activity is recorded"
           >
             <p
               className={cn(
                 "flex items-center justify-between border-b pb-4 font-label",
-                isMinimal ? "border-[var(--t-border)] text-[var(--t-faint)]" : "border-line text-faint",
+                "border-line text-faint",
               )}
             >
               <span>Shift record</span>
-              <span className={cn("flex items-center gap-2", isMinimal ? "text-[var(--t-ink)]" : "text-white")}>
-                <span className={cn("h-1.5 w-1.5 rounded-full", isMinimal ? "bg-[var(--t-accent)]" : "bg-signal")} /> 24/7
+              <span className={cn("flex items-center gap-2", "text-white")}>
+                <span className={cn("h-1.5 w-1.5 rounded-full", "bg-signal")} /> 24/7
               </span>
             </p>
-            <ul className={cn("divide-y", isMinimal ? "divide-[var(--t-border)]" : "divide-line")}>
+            <ul className={cn("divide-y", "divide-line")}>
               {[
                 ["Patrol", "Every area patrolled on an agreed route and timetable"],
                 ["Check", "Escape routes, fire doors, extinguishers and call points"],
@@ -963,12 +631,12 @@ export function ControlRoomBlock() {
                   <span
                     className={cn(
                       "uppercase tracking-[0.08em]",
-                      isMinimal ? "font-semibold text-[var(--t-ink)]" : "text-signal",
+                      "text-signal",
                     )}
                   >
                     {k}
                   </span>
-                  <span className={isMinimal ? "text-[var(--t-muted)]" : "text-muted"}>{v}</span>
+                  <span className="text-muted">{v}</span>
                 </li>
               ))}
             </ul>
@@ -994,8 +662,7 @@ export function ProcessSection({
   tone?: "night" | "bone";
   image?: PhotoKey;
 }) {
-  const { isMinimal } = useSiteTheme();
-  const light = tone === "bone" || isMinimal;
+  const light = tone === "bone";
 
   return (
     <Section tone={tone} aria-labelledby="process-title">
@@ -1027,8 +694,7 @@ export function FaqSection({
   title?: string;
   tone?: "bone" | "night";
 }) {
-  const { isMinimal } = useSiteTheme();
-  const light = tone === "bone" || isMinimal;
+  const light = tone === "bone";
 
   return (
     <Section tone={tone} aria-labelledby="faq-title">
@@ -1041,7 +707,7 @@ export function FaqSection({
               <p
                 className={cn(
                   "mt-6 leading-relaxed",
-                  isMinimal ? "text-[var(--t-muted)]" : light ? "text-graphite-muted" : "text-muted",
+                  light ? "text-graphite-muted" : "text-muted",
                 )}
               >
                 Anything else? Call the control room on{" "}
@@ -1049,7 +715,7 @@ export function FaqSection({
                   href={contact.phone.href}
                   className={cn(
                     "font-semibold underline underline-offset-4",
-                    isMinimal ? "text-[var(--t-ink)]" : light ? "text-graphite" : "text-white",
+                    light ? "text-graphite" : "text-white",
                   )}
                 >
                   {contact.phone.display}
@@ -1107,51 +773,7 @@ export function ServiceCard({
   className?: string;
   index?: number;
 }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const ph = photos[image];
-
-  if (isMinimal) {
-    return (
-      <Link
-        href={href}
-        className={cn(
-          "group flex h-full flex-col overflow-hidden border border-[var(--t-border)] bg-[var(--t-surface)] transition-colors hover:[border-color:color-mix(in_srgb,var(--t-ink)_40%,transparent)]",
-          sharp ? "rounded-[2px]" : "rounded-lg",
-          className,
-        )}
-      >
-        <span className="relative block aspect-[16/10] overflow-hidden bg-[var(--t-subtle)]">
-          <Image
-            src={ph.src}
-            alt=""
-            fill
-            sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
-            style={{ objectPosition: ph.focus }}
-          />
-        </span>
-        <span className="flex flex-1 flex-col p-6">
-          {index !== undefined && (
-            <span className="font-label tabular text-[var(--t-faint)]">{String(index + 1).padStart(2, "0")}</span>
-          )}
-          <span
-            className={cn(
-              "block font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[1.5rem] leading-snug text-[var(--t-ink)]",
-              index !== undefined && "mt-2",
-            )}
-          >
-            {title}
-          </span>
-          <span className="mt-2.5 block text-[0.94rem] leading-relaxed text-[var(--t-muted)]">{summary}</span>
-          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[var(--t-ink)]">
-            Find out more
-            <Icon name="arrowRight" size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </span>
-        </span>
-      </Link>
-    );
-  }
 
   return (
     <Link
@@ -1219,46 +841,7 @@ export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?
 }
 
 export function PostCard({ post, priority }: { post: (typeof posts)[number]; priority?: boolean }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const ph = photos[post.cover];
-
-  if (isMinimal) {
-    return (
-      <Link
-        href={`/${post.slug}/`}
-        className={cn(
-          "group flex h-full flex-col overflow-hidden border border-[var(--t-border)] bg-[var(--t-surface)] transition-colors hover:[border-color:color-mix(in_srgb,var(--t-ink)_40%,transparent)]",
-          sharp ? "rounded-[2px]" : "rounded-lg",
-        )}
-      >
-        <div className="relative aspect-[16/10] overflow-hidden bg-[var(--t-subtle)]">
-          <Image
-            src={ph.src}
-            alt=""
-            fill
-            preload={priority}
-            sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
-            style={{ objectPosition: ph.focus }}
-          />
-        </div>
-        <div className="flex flex-1 flex-col p-6">
-          <p className="font-label text-[0.66rem] text-[var(--t-faint)]">
-            {post.category} · {formatDate(post.published)}
-            {post.readMinutes ? ` · ${post.readMinutes} min read` : ""}
-          </p>
-          <h3 className="mt-3 font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[1.32rem] leading-snug text-[var(--t-ink)] transition-colors group-hover:text-[var(--t-muted)]">
-            {post.title}
-          </h3>
-          {post.description && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--t-muted)]">{post.description}</p>}
-          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[var(--t-ink)]">
-            Read guide <Icon name="arrowRight" size={15} className="transition-transform group-hover:translate-x-1" />
-          </span>
-        </div>
-      </Link>
-    );
-  }
 
   return (
     <Link href={`/${post.slug}/`} className="group flex h-full flex-col border border-line bg-night-2 transition-colors hover:border-line-strong">
@@ -1304,82 +887,7 @@ export function QuoteCta({
   showShutdownDates?: boolean;
   id?: string;
 }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const ph = photos[image];
-
-  if (isMinimal) {
-    return (
-      <section
-        id={id}
-        aria-labelledby={`${id}-title`}
-        className="relative border-t border-[var(--t-border)] bg-[var(--t-bg)] py-20 text-[var(--t-ink)] md:py-28"
-      >
-        <div className="wrap">
-          <div
-            className={cn(
-              "grid gap-12 border border-[var(--t-border)] bg-[var(--t-surface)] p-7 sm:p-10 lg:grid-cols-12 lg:items-start lg:p-14",
-              sharp ? "rounded-[2px]" : "rounded-lg",
-            )}
-          >
-            <div className="lg:col-span-6">
-              <SectionHeading
-                id={`${id}-title`}
-                eyebrow="Free site risk assessment check"
-                title={title}
-                size="lg"
-                lede="Leave your name, number and site postcode. We will call you back, book your free site risk assessment check and send a tailored quote within 48 hours."
-              />
-              <Reveal delay={0.12}>
-                <ol className="mt-9 grid gap-3 sm:grid-cols-2">
-                  {processSteps.map((s, i) => (
-                    <li
-                      key={s.title}
-                      className={cn(
-                        "border border-[var(--t-border)] bg-[var(--t-bg)] p-5",
-                        sharp ? "rounded-[2px]" : "rounded-md",
-                      )}
-                    >
-                      <span className="font-label tabular text-[var(--t-faint)]">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="mt-2 block font-semibold text-[var(--t-ink)]">{s.title}</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-[var(--t-muted)]">{s.body}</span>
-                    </li>
-                  ))}
-                </ol>
-              </Reveal>
-              <Reveal delay={0.18} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[var(--t-border)] pt-7">
-                <a href={contact.phone.href} className="group">
-                  <span className="block font-label text-[var(--t-faint)]">Need cover tonight? Call</span>
-                  <span className="mt-1 block font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[2.2rem] leading-none tabular text-[var(--t-ink)] transition-colors group-hover:text-[var(--t-muted)]">
-                    {contact.phone.display}
-                  </span>
-                </a>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--t-muted)] transition-colors hover:text-[var(--t-ink)]"
-                >
-                  <Icon name="whatsapp" size={18} className="text-[#15803d]" /> Or message the control room on WhatsApp
-                </a>
-              </Reveal>
-            </div>
-            <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
-              <QuoteCard>
-                <EnquiryForm
-                  variant="quick"
-                  service={service}
-                  showShutdownDates={showShutdownDates}
-                  className="mt-6"
-                  id={`${id}-form`}
-                />
-              </QuoteCard>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative isolate overflow-hidden bg-ink py-20 md:py-28 lg:py-36">

@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 import { company, contact, whatsappLink } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
-import { useSiteTheme, type ThemeId } from "@/components/theme/ThemeProvider";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -97,129 +96,11 @@ function ClassicChatPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
-function LightChatPanel({ theme, onClose }: { theme: ThemeId; onClose: () => void }) {
-  const isSwiss = theme === "4";
-  const isCorporate = theme === "3";
-  const isHeritage = theme === "5";
-
-  return (
-    <motion.div
-      id="whatsapp-chat"
-      role="dialog"
-      aria-label="Chat with Pristine FM on WhatsApp"
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 8, transition: { duration: 0.16 } }}
-      transition={{ duration: 0.25, ease: EASE }}
-      className={cn(
-        "absolute bottom-[calc(100%+10px)] right-0 w-[348px] origin-bottom-right overflow-hidden border bg-[var(--t-surface)] text-[var(--t-ink)]",
-        isSwiss
-          ? "rounded-[2px] border-[#0A0A0A]/25 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.14)]"
-          : isCorporate
-            ? "rounded-lg border-[#C3CFE0] border-t-2 border-t-[#0F1F36] shadow-[0_14px_38px_-12px_rgba(15,31,54,0.16)]"
-            : "rounded-xl border-[var(--t-border)] shadow-[0_12px_36px_-12px_rgba(0,0,0,0.12)]",
-      )}
-    >
-      <div className="flex items-center gap-3 border-b border-[var(--t-border)] px-5 py-4">
-        <span
-          className={cn(
-            "flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--t-border)] bg-[var(--t-bg)]",
-            isSwiss ? "rounded-[2px]" : "rounded-full",
-          )}
-        >
-          <Image src="/brand/shield.png" alt="" width={240} height={280} className="h-5 w-auto" sizes="20px" />
-        </span>
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-[0.9rem] font-semibold text-[var(--t-ink)]">{company.name} control room</span>
-          <span className="mt-0.5 flex items-center gap-1.5 text-[0.74rem] text-[var(--t-muted)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#15803d]" aria-hidden="true" />
-            WhatsApp · Open 24/7
-          </span>
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close chat"
-          className={cn(
-            "flex h-8 w-8 items-center justify-center text-[var(--t-faint)] transition-colors hover:bg-[var(--t-subtle)] hover:text-[var(--t-ink)]",
-            isSwiss ? "rounded-[2px]" : "rounded-md",
-          )}
-        >
-          <Icon name="close" size={16} />
-        </button>
-      </div>
-
-      <div className="space-y-4 px-5 py-4">
-        <div
-          className={cn(
-            "border border-[var(--t-border)] bg-[var(--t-bg)] px-4 py-3 text-[0.86rem] leading-relaxed text-[var(--t-ink)]",
-            isSwiss ? "rounded-[2px]" : "rounded-lg",
-          )}
-        >
-          Hello. Tell us about your site and when you need cover, and we will come back with a tailored quote.
-        </div>
-
-        <div>
-          <p
-            className={cn(
-              "mb-2 font-mono text-[0.66rem] uppercase tracking-[0.1em]",
-              isHeritage ? "text-[#755A32]" : "text-[var(--t-faint)]",
-            )}
-          >
-            Quick enquiry
-          </p>
-          <ul className="flex flex-wrap gap-1.5">
-            {starters.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={whatsappLink(s.message)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "block border border-[var(--t-border)] bg-[var(--t-surface)] px-3 py-1.5 text-[0.78rem] font-medium text-[var(--t-ink)] transition-colors hover:border-[var(--t-ink)] hover:bg-[var(--t-bg)]",
-                    isSwiss ? "rounded-[2px]" : "rounded-md",
-                  )}
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-[var(--t-border)] bg-[var(--t-subtle)] px-5 py-4">
-        <a
-          href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "flex h-10 items-center justify-center gap-2 bg-[var(--t-cta)] text-[0.86rem] font-medium text-[var(--t-cta-text)] transition-colors hover:bg-[var(--t-cta-hover)]",
-            isSwiss ? "rounded-[2px]" : "rounded-md",
-          )}
-        >
-          <Icon name="whatsapp" size={16} />
-          Start chat on WhatsApp
-        </a>
-        <a
-          href={contact.phone.href}
-          className="mt-2.5 flex items-center justify-center gap-1.5 text-[0.8rem] text-[var(--t-muted)] transition-colors hover:text-[var(--t-ink)]"
-        >
-          or call free on <span className="font-semibold tabular text-[var(--t-ink)]">{contact.phone.display}</span>
-        </a>
-      </div>
-    </motion.div>
-  );
-}
-
 /**
  * Mobile: a floating bottom bar with Call / WhatsApp / Quote.
  * Desktop: a WhatsApp launcher that appears after the hero and opens a small chat card.
  */
 export function ContactDock() {
-  const { theme, isLight } = useSiteTheme();
-  const isSwiss = theme === "4";
-  const isCorporate = theme === "3";
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
@@ -256,58 +137,7 @@ export function ContactDock() {
         aria-label="Quick contact"
         className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 lg:hidden"
       >
-        {isLight ? (
-          <ul
-            className={cn(
-              "grid grid-cols-[1fr_1fr_1.25fr] items-center gap-1 border bg-[var(--t-surface)]/95 p-1.5 backdrop-blur-md",
-              isSwiss
-                ? "rounded-[2px] border-[#0A0A0A]/25 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.12)]"
-                : isCorporate
-                  ? "rounded-lg border-[#C3CFE0] shadow-[0_8px_24px_-6px_rgba(15,31,54,0.14)]"
-                  : "rounded-xl border-[var(--t-border-strong)] shadow-[0_6px_24px_-6px_rgba(0,0,0,0.1)]",
-            )}
-          >
-            <li>
-              <a
-                href={contact.phone.href}
-                className={cn(
-                  "flex h-11 items-center justify-center gap-1.5 text-[0.82rem] font-medium text-[var(--t-ink)] active:bg-[var(--t-subtle)]",
-                  isSwiss ? "rounded-[2px]" : "rounded-lg",
-                )}
-              >
-                <Icon name="phone" size={16} className="text-[var(--t-muted)]" />
-                Call
-              </a>
-            </li>
-            <li>
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  "flex h-11 items-center justify-center gap-1.5 text-[0.82rem] font-medium text-[var(--t-ink)] active:bg-[var(--t-subtle)]",
-                  isSwiss ? "rounded-[2px]" : "rounded-lg",
-                )}
-              >
-                <Icon name="whatsapp" size={16} className="text-[#15803d]" />
-                WhatsApp
-              </a>
-            </li>
-            <li>
-              <Link
-                href={onQuotePage ? "#quote-form" : "/get-a-quote/"}
-                className={cn(
-                  "flex h-11 items-center justify-center gap-1.5 bg-[var(--t-cta)] text-[0.82rem] font-medium text-[var(--t-cta-text)] active:bg-[var(--t-cta-hover)]",
-                  isSwiss ? "rounded-[2px]" : "rounded-lg",
-                )}
-              >
-                Get a quote
-                <Icon name="arrowRight" size={14} />
-              </Link>
-            </li>
-          </ul>
-        ) : (
-          <ul className="grid grid-cols-[1fr_1fr_1.25fr] items-center gap-1 rounded-full border border-line-strong bg-ink/92 p-1.5 shadow-[0_14px_36px_-12px_rgb(0_0_0/0.75)] backdrop-blur-xl">
+        <ul className="grid grid-cols-[1fr_1fr_1.25fr] items-center gap-1 rounded-full border border-line-strong bg-ink/92 p-1.5 shadow-[0_14px_36px_-12px_rgb(0_0_0/0.75)] backdrop-blur-xl">
             <li>
               <a href={contact.phone.href} className="flex h-12 items-center justify-center gap-2 rounded-full text-[0.82rem] font-semibold text-white active:bg-white/10">
                 <Icon name="phone" size={18} />
@@ -335,7 +165,6 @@ export function ContactDock() {
               </Link>
             </li>
           </ul>
-        )}
       </nav>
 
       {/* Desktop WhatsApp launcher + chat card */}
@@ -347,39 +176,10 @@ export function ContactDock() {
         className="fixed bottom-6 right-6 z-40 hidden lg:block"
       >
         <AnimatePresence>
-          {open && (isLight ? <LightChatPanel theme={theme} onClose={() => setOpen(false)} /> : <ClassicChatPanel onClose={() => setOpen(false)} />)}
+          {open && (<ClassicChatPanel onClose={() => setOpen(false)} />)}
         </AnimatePresence>
 
-        {isLight ? (
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="whatsapp-chat"
-            aria-label={open ? "Close WhatsApp chat" : "Chat with us on WhatsApp"}
-            className={cn(
-              "inline-flex h-11 cursor-pointer items-center gap-2.5 border bg-[var(--t-surface)] px-4 text-[0.84rem] font-medium text-[var(--t-ink)] transition-colors hover:border-[var(--t-ink)]",
-              isSwiss
-                ? "rounded-[2px] border-[#0A0A0A]/25 shadow-[0_2px_10px_rgba(0,0,0,0.08)]"
-                : isCorporate
-                  ? "rounded-lg border-[#C3CFE0] shadow-[0_4px_14px_rgba(15,31,54,0.1)]"
-                  : "rounded-full border-[var(--t-border-strong)] shadow-[0_2px_12px_rgba(0,0,0,0.06)]",
-            )}
-          >
-            {open ? (
-              <>
-                <Icon name="close" size={15} className="text-[var(--t-muted)]" />
-                <span>Close</span>
-              </>
-            ) : (
-              <>
-                <Icon name="whatsapp" size={17} className="text-[#15803d]" />
-                <span>WhatsApp · 24/7</span>
-              </>
-            )}
-          </button>
-        ) : (
-          <button
+        <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
@@ -410,7 +210,6 @@ export function ContactDock() {
               {open ? "Close" : "WhatsApp · 24/7"}
             </span>
           </button>
-        )}
       </motion.div>
     </>
   );

@@ -4,17 +4,14 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
 import type { Item } from "@/content/services";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 /** Vertical timeline whose spine fills as the visitor scrolls through it. */
 export function ProcessSteps({ steps, tone = "dark" }: { steps: readonly Item[]; tone?: "dark" | "light" }) {
   const ref = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
-  const { isMinimal, theme } = useSiteTheme();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
-  const dark = !isMinimal && tone === "dark";
-  const sharp = theme === "4";
+  const dark = tone === "dark";
 
   return (
     <ol ref={ref} className="relative">
@@ -22,14 +19,14 @@ export function ProcessSteps({ steps, tone = "dark" }: { steps: readonly Item[];
         aria-hidden="true"
         className={cn(
           "absolute bottom-6 left-[23px] top-6 w-px",
-          isMinimal ? "bg-[var(--t-border-strong)]" : dark ? "bg-line-strong" : "bg-graphite/15",
+          dark ? "bg-line-strong" : "bg-graphite/15",
         )}
       />
       <motion.span
         aria-hidden="true"
         className={cn(
           "absolute bottom-6 left-[23px] top-6 w-px origin-top",
-          isMinimal ? "bg-[var(--t-accent)]" : "bg-signal",
+          "bg-signal",
         )}
         style={reduce ? { scaleY: 1 } : { scaleY }}
       />
@@ -45,12 +42,7 @@ export function ProcessSteps({ steps, tone = "dark" }: { steps: readonly Item[];
           <span
             className={cn(
               "relative z-10 flex h-12 w-12 items-center justify-center border font-label text-[0.8rem] tabular",
-              isMinimal
-                ? cn(
-                    "border-[var(--t-border-strong)] bg-[var(--t-surface)] text-[var(--t-ink)]",
-                    sharp ? "rounded-[2px]" : "rounded-md",
-                  )
-                : dark
+              dark
                   ? "border-line-strong bg-night text-white"
                   : "border-graphite/20 bg-bone text-graphite",
             )}
@@ -60,9 +52,7 @@ export function ProcessSteps({ steps, tone = "dark" }: { steps: readonly Item[];
           <div className="pt-2">
             <h3
               className={cn(
-                isMinimal
-                  ? "font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[1.6rem] leading-[1.15] tracking-[-0.02em] text-[var(--t-ink)] md:text-[1.9rem]"
-                  : cn("font-display text-[1.9rem] leading-none md:text-[2.3rem]", dark ? "text-white" : "text-graphite"),
+                cn("font-display text-[1.9rem] leading-none md:text-[2.3rem]", dark ? "text-white" : "text-graphite"),
               )}
             >
               {s.title}
@@ -70,7 +60,7 @@ export function ProcessSteps({ steps, tone = "dark" }: { steps: readonly Item[];
             <p
               className={cn(
                 "mt-3 max-w-xl leading-relaxed",
-                isMinimal ? "text-[var(--t-muted)]" : dark ? "text-muted" : "text-graphite-muted",
+                dark ? "text-muted" : "text-graphite-muted",
               )}
             >
               {s.body}

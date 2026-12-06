@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { photos, type PhotoKey } from "@/content/media";
-import { contact, type serviceOptions } from "@/content/site";
+import { accreditations, contact, type serviceOptions } from "@/content/site";
 import type { Service } from "@/content/services";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 import { PageHero } from "@/components/sections/PageHero";
 import {
   ChristmasBanner,
@@ -28,10 +27,6 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/media/ParallaxImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { MinimalServiceView } from "./MinimalServiceView";
-import { CorporateServiceView } from "./CorporateServiceView";
-import { SwissServiceView } from "./SwissServiceView";
-import { HeritageServiceView } from "./HeritageServiceView";
 
 export type ServiceCrumb = {
   name: string;
@@ -210,12 +205,12 @@ function ClassicServiceView({ service: s, crumbs, formService }: ServiceThemeVie
               <Reveal>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
                   <Image
-                    src={photos.handlerNight.src}
-                    alt={photos.handlerNight.alt}
+                    src={photos.officersStairwell.src}
+                    alt={photos.officersStairwell.alt}
                     fill
                     sizes="(min-width:1024px) 40vw, 100vw"
                     className="object-cover"
-                    style={{ objectPosition: photos.handlerNight.focus }}
+                    style={{ objectPosition: photos.officersStairwell.focus }}
                   />
                 </div>
               </Reveal>
@@ -230,6 +225,22 @@ function ClassicServiceView({ service: s, crumbs, formService }: ServiceThemeVie
               />
               <Reveal delay={0.1}>
                 <p className="mt-5 leading-relaxed text-graphite-muted">{s.extra.body}</p>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <a
+                  href={accreditations.sia.registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 inline-flex items-center gap-4 rounded-lg border border-graphite/15 bg-white py-3 pl-3 pr-5 transition-colors hover:border-graphite/40"
+                >
+                  <Image src={accreditations.sia.logo} alt="" width={101} height={122} className="h-11 w-auto" />
+                  <span className="flex flex-col">
+                    <span className="font-bold leading-tight text-graphite">SIA Approved Contractor</span>
+                    <span className="mt-0.5 text-[0.88rem] leading-tight text-graphite-muted">
+                      Licensed, BS 7858 vetted retail officers
+                    </span>
+                  </span>
+                </a>
               </Reveal>
               <Stagger as="ul" className="mt-8 grid gap-6 sm:grid-cols-2">
                 {s.extra.items.map((it) => (
@@ -284,7 +295,7 @@ function ClassicServiceView({ service: s, crumbs, formService }: ServiceThemeVie
         <WhenClientsCall
           intro={s.whenClientsCall.intro}
           items={s.whenClientsCall.items}
-          image={isDogs ? "dogUnitAudi" : "handlerStreet"}
+          image={isDogs ? "dogUnitAudi" : "patrolVan"}
         />
       )}
 
@@ -328,18 +339,5 @@ function ClassicServiceView({ service: s, crumbs, formService }: ServiceThemeVie
 }
 
 export function ServiceView(props: ServiceThemeViewProps) {
-  const { theme } = useSiteTheme();
-
-  switch (theme) {
-    case "2":
-      return <MinimalServiceView {...props} />;
-    case "3":
-      return <CorporateServiceView {...props} />;
-    case "4":
-      return <SwissServiceView {...props} />;
-    case "5":
-      return <HeritageServiceView {...props} />;
-    default:
-      return <ClassicServiceView {...props} />;
-  }
+  return <ClassicServiceView {...props} />;
 }

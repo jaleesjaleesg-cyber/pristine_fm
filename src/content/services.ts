@@ -367,8 +367,8 @@ export const services: Service[] = [
     metaTitle: "Static Security Guards from £17.90/hr | Retail Guarding UK",
     metaDescription:
       "Hire a static security guard from £17.90 per hour. SIA-licensed, vetted officers for construction sites, warehouses, offices, shops and empty buildings. Free site risk assessment check and a tailored quote within 48 hours.",
-    image: "patrolVanGate",
-    imageAlt: "handlerNight",
+    image: "officersStairwell",
+    imageAlt: "patrolVanGate",
     deployChips: [
       "Construction and site compounds",
       "Warehouses and yards",
@@ -538,7 +538,7 @@ export const services: Service[] = [
     metaDescription:
       "Waking watch and fire watch patrols for warehouses and industrial buildings when fire alarms or sprinklers are down or works create extra fire risk.",
     image: "patrolVan",
-    imageAlt: "kennelsSite",
+    imageAlt: "officersStairwell",
     protect: {
       heading: "How we protect it",
       paragraphs: [
@@ -583,7 +583,7 @@ export const services: Service[] = [
     metaDescription:
       "Trained fire marshals for sites and buildings: fire checks, safe escape routes, evacuation and incident logs.",
     image: "patrolVanGate",
-    imageAlt: "kennels",
+    imageAlt: "officersStairwell",
     protect: {
       heading: "How we protect it",
       paragraphs: [

@@ -106,3 +106,58 @@ Files Removed:    none
 Decisions & Gotchas: Root cause of the owner's screenshot bug was React/Next.js re-applying static `data-theme="1" data-mode="dark"` on `<html>` during dev HMR/route reconciliation while React state remained on Theme 5 Heritage, leaving `ProcessSteps` dark `#1a1a1a` with `#131313` text. Removing hardcoded `<html>` theme attrs + mirroring CSS variables on a React-owned `[data-site-theme]` wrapper inside `ThemeProvider` permanently eliminates desync across dev HMR and production navigations. Kept static prerendering across all 45 routes (no `await cookies()` in root layout). Preserved strict Patrol-Dogs-Only scope and verified accreditations only (`BOSESESC02`, `NASDU C/0921` valid to `31 May 2027`, BS 7858, BS 8517-1, Guard Dogs Act 1975, ICO; zero CHAS/Constructionline/SafeContractor/ISO/PAYE/fake reviews). Local rebuild only — live WordPress & hosting untouched.
 Verification:     `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run build` (45/45 static routes prerendered cleanly in Next.js 16.4.6 Turbopack). Automated Playwright Chromium WCAG 2.1 AA full-page readability & layout audit (`audit_wcag_all_themes.py`) ran across ALL 5 themes × 14 routes = 70 pages against local production server (`next start -p 3105`): `70/70 [PASS]`, `total_failures=0`, `console_errors=0`, `page_errors=0`, `overflow=False` on all 70 pages. Visually inspected post-fix desktop screenshots across Themes 2–5 (`/patrol-dogs/`, `"How a patrol deployment works"`, `/manchester/`, `/services/`, `/about-us/`, `/contact-us/`, `/blogs/`).
 ------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+ENTRY 2026-12-05 19:45 PKT (+05:00)
+Agent:            Claude Code / Opus 5.5
+Action:           Removed dog photos from Static/Retail Guarding, Waking Watch and Fire Marshals in themes 2–5. Added the owner's new two-officer photo and an SIA Approved Contractor badge to the Retail Guarding section.
+Prompt / Goal:    "every option except the orignal classic then change the static and retial guarding images the one with the dog use anything else ... use [Image #1] this image wherever possibel ... same witht he fire marshal and waking watch and in this div write sia approved contractor too rest is fine"
+Files Added:      public/images/security-officers-stairwell.jpg (1200x1600, from ~/Downloads/WhatsApp Image 2026-12-05 at 4.42.49 PM.jpeg, source sha256 b650ed567979bb79…, output sha256 db0d8d29e9e69f2c…). Both ID badges are blurred, and so is the "1-54 Broad Gauge Way" site-address line on the floor sign. EXIF stripped.
+Files Changed:    src/content/media.ts: added the officersStairwell photo, a modernServicePhotos override map (themes 2–5 only) and modernCardPhoto().
+                  src/components/templates/service/{Minimal,Corporate,Swiss,Heritage}ServiceView.tsx: the hero, "how we protect it", Retail Guarding and "when clients call" images now go through the override map. The Retail Guarding section has a linked SIA ACS badge reading "SIA Approved Contractor · Licensed, BS 7858 vetted retail officers".
+                  src/components/home/corporate/CorporateHome.tsx (Static & Manned pillar) and src/components/home/heritage/HeritageHome.tsx (Static & Retail card) now use officersStairwell.
+                  src/components/pages/ServicesView.tsx (Minimal/Corporate/Swiss/Heritage only) and src/components/manchester/ManchesterView.tsx (non-Classic only): static-guarding cards use officersStairwell.
+                  Result in themes 2–5: Static page hero = officers, protect = van at gate, retail = officers, when-clients-call = van. Waking Watch hero = officers, protect = van at gate (was kennelsSite). Fire Marshals hero = officers, protect = van (was kennels).
+Files Removed:    none
+Decisions & Gotchas: Classic (theme 1) is unchanged. services.ts and manchester.ts images are shared with Classic, so the changes go through the override map and were not made in that data. The Static page keeps its "K9 support" upsell photo (handler-gsd-street) because that section sells dog teams. Related-service cards for the dog services still show dogs. Manned Guarding still uses handlerNight as its "how we protect it" image. The owner did not ask for that, so it is left as it was.
+Verification:     tsc --noEmit 0 errors; eslint clean; next build 45/45 static pages. A Playwright (system Chrome) image audit on a local next start (:3107) showed Classic images identical to before and no page errors. Screenshots of the hero and Retail Guarding sections were checked by eye in themes 2–5, and the hero focus was moved to 50% 16% so faces are not cropped. No live site or hosting was touched, and nothing was deployed.
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+ENTRY 2026-12-05 21:55 PKT (+05:00)
+Agent:            Claude Code / Opus 5.5
+Action:           CORRECTION of the 19:45 entry. Removed versions 2–5 (Minimal, Corporate, Swiss, Heritage); Classic is now the only design. Re-applied the dog-photo and SIA changes to Classic.
+Prompt / Goal:    "i asked u to drop ever version except classic and make changed on the classic version only we finalized classic". The 19:45 entry misread the first prompt and changed themes 2–5 instead.
+Backup:           _pre-classic-only-backup-2026-12-05.tar.gz (src, public, package.json, next.config.ts as they were before this entry, including the 19:45 edits). sha256 717b73b690b0c07908c1e82eaf485c73b98f7b20b59e9b7791d1a9d632934012. The pre-switch multi-theme code is also in git HEAD (a1ddefe).
+Files Removed:    src/components/home/{minimal,corporate,swiss,heritage}/ (4 home files); src/components/templates/service/{Minimal,Corporate,Swiss,Heritage}ServiceView.tsx; src/components/theme/ThemeSwitcher.tsx.
+Files Changed:    Theme removal:
+                  src/components/theme/ThemeProvider.tsx now returns a fixed Classic value: no switching, ?theme= param, localStorage or cookie. useSiteTheme() is constant theme "1".
+                  src/app/layout.tsx: removed the theme bootstrap script, the ThemeSwitcher and the Newsreader / Plus Jakarta Sans Google fonts (used only by themes 2–5). <html> is fixed to data-theme="1" data-mode="dark".
+                  src/app/globals.css: removed the theme 2–5 variable blocks, all data-mode="light" rules and the font-editorial utility (1076 → ~625 lines).
+                  Theme 2–5 functions stripped and dispatchers collapsed to Classic in Header, Footer, K9View, AboutView, ContactView, QuoteView, ThankYouView (+NotFoundView), ArticleView, BlogIndex, LegalPage, ServicesView, ManchesterView, ServiceView and HomeSwitcher. Unused imports and constants were cleared to zero ESLint warnings.
+                  Classic content:
+                  src/content/media.ts: officersStairwell photo kept; the 19:45 modernServicePhotos map and modernCardPhoto() removed.
+                  src/content/services.ts: static-site-security image officersStairwell, imageAlt patrolVanGate (was patrolVanGate / handlerNight-dog). waking-watch imageAlt officersStairwell (was kennelsSite). fire-marshals imageAlt officersStairwell (was kennels).
+                  src/content/manchester.ts: Static & Retail card image officersStairwell.
+                  src/components/templates/service/ServiceView.tsx (Classic): the Retail Guarding image is now officersStairwell (was handlerNight), with a linked SIA ACS badge "SIA Approved Contractor · Licensed, BS 7858 vetted retail officers". The non-dog "When clients call us" image is now patrolVan (was handlerStreet-dog).
+Decisions & Gotchas: Shared components (Button, EnquiryForm, shared.tsx, Credentials, ContactDock and others) still contain isMinimal / theme === "N" branches. They always resolve to Classic because useSiteTheme() is constant. They were left in place to avoid regressions and can be cleaned up later. The Static page still shows the K9 upsell section's dog photo, and Manned Guarding still uses handlerNight. Neither was requested.
+Verification:     tsc 0 errors; eslint 0 warnings; next build 45/45. A Playwright (system Chrome) pass over 16 routes with ?theme=3 showed data-theme "1" everywhere, no switcher, HTTP 200 (404 on the test route), no page or console errors. Static, Waking Watch and Fire Marshals show no dog photos apart from the K9 upsell and related K9 cards. Screenshots were checked by eye. Not deployed; live site untouched.
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+ENTRY 2026-12-06 00:30 PKT (+05:00)
+Agent:            Claude Code / Opus 5.5
+Action:           Hosted the Classic-only build as a client-review preview at https://pristine-preview.escsupportltd.co.uk (ESC Hostinger). No file in this folder was changed.
+Prompt / Goal:    "was this hosted somehwere i asked u to do that" (answer: no, no record of it) then "host it on one of the temporaily subdomain of esc so client can reviwe it".
+Files Added:      none here. Files Changed: none here (only this log). Files Removed: none.
+How it was built: The working tree, uncommitted Classic-only state included, was copied to a scratch folder and built with NEXT_PUBLIC_SITE_URL=https://pristine-preview.escsupportltd.co.uk. Only the copy was changed:
+                  next.config.ts: output "export", images.unoptimized true, headers()/redirects() removed (moved to .htaccess).
+                  src/app/api removed. A PHP stub, api/enquiry/index.php, returns {"ok":true,"id":"preview"} so forms reach /thank-you/. It sends no email and stores nothing.
+                  src/content/site.ts: ga4/ads set to "". consent-script.ts skips gtag config and loading when no ID is set, so there is no GA4 or Google Ads tracking or conversions.
+                  robots.ts: Disallow /. manifest/robots/sitemap got `export const dynamic = "force-static"` (required by output export).
+                  .htaccess: HTTPS redirect, the same 301s as next.config, ErrorDocument 404 /404.html, X-Robots-Tag noindex/nofollow, security headers, dotfile and .env denies, Options -Indexes.
+Server:           ~/domains/escsupportltd.co.uk/public_html/pristine-preview/ (new folder, 293 files, 19M; upload tgz sha256 7a99fba8c55e618b06ab777e26a9d90ddcd25f08de86b5b709cf56039beb7ea0). The hPanel placeholder default.php was removed. hPanel created the subdomain pristine-preview.escsupportltd.co.uk with that folder and issued a Lifetime SSL.
+Decisions & Gotchas: temp.escsupportltd.co.uk is the live "ESC Web Desk" Node app and pristine-staging is the WordPress staging site. Neither was touched. The preview has no password. A static export cannot run the Next API route, so a real form or a production deploy needs Node hosting or a PHP mail endpoint. To rebuild after changes, repeat the copy and patch steps above, then re-upload the out/ folder.
+Verification:     35/35 sitemap URLs return HTTPS 200. /nope/ returns 404. /search-dogs/ 301s to /patrol-dogs/. http 301s to https. robots.txt has Disallow: /. X-Robots-Tag noindex is present. The POST stub returns ok. A Chrome check of 10 key pages found 0 broken assets and no gtag loader, and the homepage looked right by eye. The static page shows officers-stairwell.jpg and "BS 7858 vetted retail officers". The form was not submitted end to end in the browser.
+Undo:             hPanel > Domains > Subdomains: delete pristine-preview, then rm -r public_html/pristine-preview.
+------------------------------------------------------------------------------

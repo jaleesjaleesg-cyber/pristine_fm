@@ -6,7 +6,6 @@ import { christmas, contact } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 type Mode = keyof typeof christmas.calendar.closures;
 
@@ -35,8 +34,6 @@ function nightState(t: number, mode: Mode) {
 }
 
 export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string }) {
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
   const [mode, setMode] = useState<Mode>("large");
   const closure = cal.closures[mode];
   const [large, small, holidays] = christmas.dates;
@@ -47,16 +44,14 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
       aria-labelledby="xmas-title"
       className={cn(
         "relative overflow-hidden py-16 md:py-24",
-        isMinimal ? "border-t border-[var(--t-border)] bg-[var(--t-bg)] text-[var(--t-ink)]" : "bg-night text-text",
+        "bg-night text-text",
       )}
     >
       <div className="wrap">
         <div
           className={cn(
             "relative overflow-hidden border",
-            isMinimal
-              ? cn("border-[var(--t-border)] bg-[var(--t-surface)]", sharp ? "rounded-[2px]" : "rounded-lg")
-              : "rounded-2xl border-white/15 bg-night-2",
+            "rounded-2xl border-white/15 bg-night-2",
           )}
         >
           <div className="relative grid gap-12 p-6 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-14">
@@ -65,33 +60,26 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
               <p
                 className={cn(
                   "inline-flex items-center gap-2 border px-3 py-1.5 text-[0.8rem] font-medium",
-                  isMinimal
-                    ? cn(
-                        "border-[var(--t-border)] bg-[var(--t-bg)] font-mono text-[0.72rem] uppercase tracking-[0.08em] text-[var(--t-muted)]",
-                        sharp ? "rounded-[2px]" : "rounded-md",
-                      )
-                    : "rounded-full border-white/15 bg-ink/50 text-white",
+                  "rounded-full border-white/15 bg-ink/50 text-white",
                 )}
               >
-                <Icon name="snow" size={14} className={isMinimal ? "text-[var(--t-muted)]" : "text-steel-light"} />
+                <Icon name="snow" size={14} className="text-steel-light" />
                 {christmas.eyebrow}
               </p>
               <h2
                 id="xmas-title"
                 className={cn(
                   "mt-6",
-                  isMinimal
-                    ? "font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[clamp(2rem,1.3rem+2.5vw,3.1rem)] leading-[1.08] tracking-[-0.02em] text-[var(--t-ink)]"
-                    : "text-[clamp(2.1rem,1.3rem+2.8vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white",
+                  "text-[clamp(2.1rem,1.3rem+2.8vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white",
                 )}
               >
                 Shutting your site{" "}
-                <span className={isMinimal ? "text-[var(--t-muted)]" : "text-signal-hover"}>for Christmas?</span>
+                <span className="text-signal-hover">for Christmas?</span>
               </h2>
               <p
                 className={cn(
                   "mt-5 max-w-md text-[1.02rem] leading-relaxed",
-                  isMinimal ? "text-[var(--t-muted)]" : "text-muted",
+                  "text-muted",
                 )}
               >
                 {christmas.body}
@@ -100,15 +88,9 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href={quoteHref}
-                  data-surface={isMinimal ? "dark" : undefined}
                   className={cn(
                     "group inline-flex h-12 items-center gap-2.5 px-5 text-[0.94rem] font-semibold transition-colors",
-                    isMinimal
-                      ? cn(
-                          "bg-[var(--t-cta)] text-[var(--t-cta-text)] hover:bg-[var(--t-cta-hover)]",
-                          sharp ? "rounded-[2px]" : "rounded-md",
-                        )
-                      : "rounded-sm bg-cta text-white hover:bg-cta-hover",
+                    "rounded-sm bg-cta text-white hover:bg-cta-hover",
                   )}
                 >
                   Book your shutdown dates
@@ -122,12 +104,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                   href={contact.phone.href}
                   className={cn(
                     "inline-flex h-12 items-center gap-2.5 border px-5 text-[0.94rem] font-semibold transition-colors tabular",
-                    isMinimal
-                      ? cn(
-                          "border-[var(--t-border-strong)] bg-[var(--t-surface)] text-[var(--t-ink)] hover:border-[var(--t-ink)] hover:bg-[var(--t-subtle)]",
-                          sharp ? "rounded-[2px]" : "rounded-md",
-                        )
-                      : "rounded-sm border-white/20 text-white hover:border-white/50 hover:bg-white/[0.04]",
+                    "rounded-sm border-white/20 text-white hover:border-white/50 hover:bg-white/[0.04]",
                   )}
                 >
                   <Icon name="phone" size={16} />
@@ -139,7 +116,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                 href="/christmas-security-dog-cover/"
                 className={cn(
                   "group mt-7 inline-flex items-center gap-2 text-[0.9rem] transition-colors",
-                  isMinimal ? "font-medium text-[var(--t-ink)] hover:text-[var(--t-muted)]" : "text-steel-light hover:text-white",
+                  "text-steel-light hover:text-white",
                 )}
               >
                 Christmas cover guide: booking, rotas and handovers
@@ -152,9 +129,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
               <div
                 className={cn(
                   "border p-5 sm:p-7",
-                  isMinimal
-                    ? cn("border-[var(--t-border)] bg-[var(--t-bg)]", sharp ? "rounded-[2px]" : "rounded-lg")
-                    : "rounded-xl border-white/15 bg-ink/85",
+                  "rounded-xl border-white/15 bg-ink/85",
                 )}
               >
                 <div className="flex flex-wrap items-end justify-between gap-5">
@@ -162,7 +137,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                     <p
                       className={cn(
                         "text-[0.8rem] font-medium",
-                        isMinimal ? "text-[var(--t-faint)]" : "text-faint",
+                        "text-faint",
                       )}
                     >
                       Your site sits empty for about
@@ -170,15 +145,13 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                     <p
                       className={cn(
                         "mt-1 leading-none tabular",
-                        isMinimal
-                          ? "font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] tracking-[-0.02em] text-[var(--t-ink)]"
-                          : "text-[clamp(2rem,1.5rem+1.6vw,2.8rem)] font-bold tracking-[-0.03em] text-white",
+                        "text-[clamp(2rem,1.5rem+1.6vw,2.8rem)] font-bold tracking-[-0.03em] text-white",
                       )}
                       aria-live="polite"
                     >
                       {closure.nights}
                     </p>
-                    <p className={cn("mt-2 text-[0.88rem]", isMinimal ? "text-[var(--t-muted)]" : "text-muted")}>
+                    <p className={cn("mt-2 text-[0.88rem]", "text-muted")}>
                       {rangeText}
                     </p>
                   </div>
@@ -187,9 +160,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                     aria-label="Contractor size"
                     className={cn(
                       "flex border p-1",
-                      isMinimal
-                        ? cn("border-[var(--t-border)] bg-[var(--t-surface)]", sharp ? "rounded-[2px]" : "rounded-md")
-                        : "rounded-lg border-white/15 bg-night",
+                      "rounded-lg border-white/15 bg-night",
                     )}
                   >
                     {(Object.keys(cal.closures) as Mode[]).map((m) => (
@@ -197,18 +168,13 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                         key={m}
                         type="button"
                         aria-pressed={mode === m}
-                        data-surface={isMinimal && mode === m ? "dark" : undefined}
                         onClick={() => setMode(m)}
                         className={cn(
                           "px-3.5 py-2 text-[0.82rem] font-semibold transition-colors duration-200",
-                          isMinimal ? (sharp ? "rounded-[2px]" : "rounded") : "rounded-md",
+                          "rounded-md",
                           mode === m
-                            ? isMinimal
-                              ? "bg-[var(--t-cta)] text-[var(--t-cta-text)]"
-                              : "bg-white text-ink"
-                            : isMinimal
-                              ? "text-[var(--t-muted)] hover:text-[var(--t-ink)]"
-                              : "text-muted hover:text-white",
+                            ? "bg-white text-ink"
+                            : "text-muted hover:text-white",
                         )}
                       >
                         {cal.closures[m].label}
@@ -223,7 +189,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                       key={w}
                       className={cn(
                         "pb-1 text-center text-[0.7rem] font-medium uppercase tracking-[0.08em]",
-                        isMinimal ? "text-[var(--t-faint)]" : "text-faint",
+                        "text-faint",
                       )}
                     >
                       {w.slice(0, 1)}
@@ -239,16 +205,8 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                         key={d.iso}
                         className={cn(
                           "relative flex aspect-square flex-col items-center justify-center border text-[0.9rem] font-semibold tabular transition-colors duration-200 sm:aspect-[5/4]",
-                          isMinimal ? (sharp ? "rounded-[2px]" : "rounded-md") : "rounded-lg",
-                          isMinimal
-                            ? cn(
-                                state === "night" && "border-[var(--t-border-strong)] bg-[var(--t-subtle)] text-[var(--t-ink)]",
-                                state === "maybe" && "border-dashed border-[var(--t-border-strong)] bg-[var(--t-surface)] text-[var(--t-ink)]",
-                                state === "reopen" && "border-[var(--t-ink)] bg-[var(--t-surface)] text-[var(--t-ink)]",
-                                state === "open" && "border-[var(--t-border)] bg-[var(--t-surface)] text-[var(--t-faint)]",
-                                holiday && "border-[var(--t-accent)]",
-                              )
-                            : cn(
+                          "rounded-lg",
+                          cn(
                                 state === "night" && "border-white/35 bg-white/15 text-white",
                                 state === "maybe" && "border-dashed border-white/35 bg-white/[0.04] text-white/90",
                                 state === "reopen" && "border-white/50 bg-white/[0.08] text-white",
@@ -261,7 +219,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                           <span
                             className={cn(
                               "absolute left-1.5 top-1 text-[0.55rem] font-medium uppercase tracking-[0.06em]",
-                              isMinimal ? "text-[var(--t-faint)]" : "text-white/60",
+                              "text-white/60",
                             )}
                           >
                             {d.month}
@@ -272,7 +230,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                           <span
                             className={cn(
                               "absolute bottom-1 text-[0.5rem] font-medium uppercase tracking-[0.06em] max-sm:hidden",
-                              isMinimal ? "text-[var(--t-muted)]" : "text-white/75",
+                              "text-white/75",
                             )}
                           >
                             Back
@@ -282,7 +240,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                           <span
                             className={cn(
                               "absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full",
-                              isMinimal ? "bg-[var(--t-accent)]" : "bg-[#d6322a]",
+                              "bg-[#d6322a]",
                             )}
                           />
                         )}
@@ -290,7 +248,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                           <span
                             className={cn(
                               "absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full border",
-                              isMinimal ? "border-[var(--t-muted)]" : "border-white/80",
+                              "border-white/80",
                             )}
                           />
                         )}
@@ -302,14 +260,14 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                 <ul
                   className={cn(
                     "mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.78rem]",
-                    isMinimal ? "text-[var(--t-muted)]" : "text-muted",
+                    "text-muted",
                   )}
                 >
                   <li className="flex items-center gap-2">
                     <span
                       className={cn(
                         "h-3 w-3 rounded-[3px] border",
-                        isMinimal ? "border-[var(--t-border-strong)] bg-[var(--t-subtle)]" : "border-white/35 bg-white/15",
+                        "border-white/35 bg-white/15",
                       )}
                     />
                     Patrols every night
@@ -319,7 +277,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                       <span
                         className={cn(
                           "h-3 w-3 rounded-[3px] border border-dashed",
-                          isMinimal ? "border-[var(--t-border-strong)] bg-[var(--t-surface)]" : "border-white/35",
+                          "border-white/35",
                         )}
                       />
                       Depends on your last day
@@ -329,7 +287,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full",
-                        isMinimal ? "bg-[var(--t-accent)]" : "bg-[#d6322a]",
+                        "bg-[#d6322a]",
                       )}
                     />
                     Bank holiday
@@ -338,7 +296,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full border",
-                        isMinimal ? "border-[var(--t-muted)]" : "border-white/80",
+                        "border-white/80",
                       )}
                     />
                     Scotland
@@ -347,7 +305,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                     <span
                       className={cn(
                         "h-3 w-3 rounded-[3px] border",
-                        isMinimal ? "border-[var(--t-ink)] bg-[var(--t-surface)]" : "border-white/50 bg-white/[0.08]",
+                        "border-white/50 bg-white/[0.08]",
                       )}
                     />
                     Back on site
@@ -357,19 +315,19 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                 <p
                   className={cn(
                     "mt-5 flex items-start gap-3 border-t pt-5 text-[0.9rem]",
-                    isMinimal ? "border-[var(--t-border)]" : "border-white/12",
+                    "border-white/12",
                   )}
                 >
                   <Icon
                     name="clock"
                     size={18}
-                    className={cn("mt-0.5 shrink-0", isMinimal ? "text-[var(--t-ink)]" : "text-white")}
+                    className={cn("mt-0.5 shrink-0", "text-white")}
                   />
                   <span>
-                    <span className={cn("block font-semibold", isMinimal ? "text-[var(--t-ink)]" : "text-white")}>
+                    <span className={cn("block font-semibold", "text-white")}>
                       {holidays.title}
                     </span>
-                    <span className={cn("block", isMinimal ? "text-[var(--t-muted)]" : "text-muted")}>
+                    <span className={cn("block", "text-muted")}>
                       {holidays.body}
                     </span>
                   </span>
@@ -385,7 +343,7 @@ export function ChristmasShutdown({ quoteHref = "#quote" }: { quoteHref?: string
                 ))}
               </ul>
 
-              <p className={cn("mt-4 text-[0.85rem]", isMinimal ? "text-[var(--t-faint)]" : "text-faint")}>
+              <p className={cn("mt-4 text-[0.85rem]", "text-faint")}>
                 {christmas.footnote}
               </p>
             </Reveal>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 import { HomeHero } from "@/components/home/HomeHero";
 import { StatsBand } from "@/components/home/StatsBand";
 import { DetectDeterRespond } from "@/components/home/DetectDeterRespond";
@@ -19,28 +18,9 @@ import {
   QuoteCta,
   WelfareSection,
 } from "@/components/home/classic/shared";
-import { MinimalHome } from "@/components/home/minimal/MinimalHome";
-import { CorporateHome } from "@/components/home/corporate/CorporateHome";
-import { SwissHome } from "@/components/home/swiss/SwissHome";
-import { HeritageHome } from "@/components/home/heritage/HeritageHome";
 import { k9Faqs } from "@/content/services";
 
 export function HomeSwitcher({ railItems }: { railItems: RailItem[] }) {
-  const { theme } = useSiteTheme();
-
-  switch (theme) {
-    case "2":
-      return <MinimalHome />;
-    case "3":
-      return <CorporateHome />;
-    case "4":
-      return <SwissHome />;
-    case "5":
-      return <HeritageHome />;
-    default:
-      break;
-  }
-
   return (
     <div className="home-classic">
       <HomeHero />

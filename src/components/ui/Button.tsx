@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName } from "./Icon";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 type Variant = "primary" | "outline" | "outlineDark" | "ghost" | "dark" | "whatsapp" | "light";
 type Size = "sm" | "md" | "lg";
@@ -17,21 +16,6 @@ const darkVariants: Record<Variant, string> = {
   dark: "bg-graphite text-bone border-graphite hover:bg-night",
   light: "bg-paper text-graphite border-paper hover:bg-white",
   whatsapp: "bg-transparent text-text border-whatsapp/45 hover:bg-whatsapp/10 hover:border-whatsapp/80",
-};
-
-const minimalVariants: Record<Variant, string> = {
-  primary:
-    "bg-[var(--t-cta)] text-[var(--t-cta-text)] border-[var(--t-cta)] hover:bg-[var(--t-cta-hover)] hover:border-[var(--t-cta-hover)] hover:text-[var(--t-cta-text)]",
-  outline:
-    "bg-transparent border-[var(--t-border-strong)] text-[var(--t-ink)] hover:border-[var(--t-ink)] hover:bg-[var(--t-subtle)]",
-  outlineDark:
-    "bg-transparent border-[var(--t-border-strong)] text-[var(--t-ink)] hover:border-[var(--t-ink)] hover:bg-[var(--t-subtle)]",
-  ghost: "border-transparent text-[var(--t-ink)] hover:bg-[var(--t-subtle)]",
-  dark: "bg-[var(--t-cta)] text-[var(--t-cta-text)] border-[var(--t-cta)] hover:bg-[var(--t-cta-hover)] hover:border-[var(--t-cta-hover)] hover:text-[var(--t-cta-text)]",
-  light:
-    "bg-[var(--t-surface)] text-[var(--t-ink)] border-[var(--t-border-strong)] hover:bg-[var(--t-subtle)] hover:border-[var(--t-ink)]",
-  whatsapp:
-    "bg-[var(--t-surface)] text-[var(--t-ink)] border-[var(--t-border-strong)] hover:border-[var(--t-ink)] hover:bg-[var(--t-subtle)]",
 };
 
 const sizes: Record<Size, string> = {
@@ -53,16 +37,15 @@ type CommonProps = {
 function Inner({
   icon,
   arrow,
-  isMinimal,
   children,
-}: Pick<CommonProps, "icon" | "arrow" | "children"> & { isMinimal: boolean }) {
+}: Pick<CommonProps, "icon" | "arrow" | "children"> & { }) {
   return (
     <>
       {icon && (
         <Icon
           name={icon}
           size={18}
-          className={cn("shrink-0", isMinimal && icon === "whatsapp" && "text-[#15803d]")}
+          className={cn("shrink-0")}
         />
       )}
       <span className="relative">{children}</span>
@@ -97,13 +80,12 @@ export function ButtonLink({
   children,
   ...rest
 }: CommonProps & { href: string } & Omit<ComponentProps<"a">, "href" | "children" | "className">) {
-  const { isMinimal, theme } = useSiteTheme();
-  const radius = isMinimal ? (theme === "4" ? "rounded-[2px]" : "rounded-md") : "rounded-sm";
-  const darkSurface = isMinimal && (variant === "primary" || variant === "dark") ? "dark" : undefined;
+  const radius = "rounded-sm";
+  const darkSurface = undefined;
   const cls = cn(
     base,
     radius,
-    isMinimal ? minimalVariants[variant] : darkVariants[variant],
+    darkVariants[variant],
     sizes[size],
     className,
   );
@@ -118,7 +100,7 @@ export function ButtonLink({
         {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         {...rest}
       >
-        <Inner icon={icon} arrow={arrow} isMinimal={isMinimal}>
+        <Inner icon={icon} arrow={arrow}>
           {children}
         </Inner>
       </a>
@@ -126,7 +108,7 @@ export function ButtonLink({
   }
   return (
     <Link href={href} data-surface={darkSurface} className={cls} {...rest}>
-      <Inner icon={icon} arrow={arrow} isMinimal={isMinimal}>
+      <Inner icon={icon} arrow={arrow}>
         {children}
       </Inner>
     </Link>
@@ -142,22 +124,21 @@ export function Button({
   children,
   ...rest
 }: CommonProps & Omit<ComponentProps<"button">, "children" | "className">) {
-  const { isMinimal, theme } = useSiteTheme();
-  const radius = isMinimal ? (theme === "4" ? "rounded-[2px]" : "rounded-md") : "rounded-sm";
-  const darkSurface = isMinimal && (variant === "primary" || variant === "dark") ? "dark" : undefined;
+  const radius = "rounded-sm";
+  const darkSurface = undefined;
   return (
     <button
       data-surface={darkSurface}
       className={cn(
         base,
         radius,
-        isMinimal ? minimalVariants[variant] : darkVariants[variant],
+        darkVariants[variant],
         sizes[size],
         className,
       )}
       {...rest}
     >
-      <Inner icon={icon} arrow={arrow} isMinimal={isMinimal}>
+      <Inner icon={icon} arrow={arrow}>
         {children}
       </Inner>
     </button>

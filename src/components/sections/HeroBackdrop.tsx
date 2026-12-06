@@ -5,20 +5,15 @@ import { motion, useReducedMotion, useScroll } from "motion/react";
 import { useRef } from "react";
 import type { Photo } from "@/content/media";
 import { useScrollMap } from "@/lib/useScrollMap";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 /**
- * Inner-page hero imagery for Theme 1 (Classic Dark). Theme 2 uses clean
- * warm-alabaster editorial headers without full-bleed dark photo scrims.
+ * Inner-page hero imagery: full-bleed photo behind a dark scrim.
  */
 export function HeroBackdrop({ photo, opacity = 0.65 }: { photo: Photo; opacity?: number }) {
-  const { isMinimal } = useSiteTheme();
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useScrollMap(scrollYProgress, [0, 1], ["0%", "12%"]);
-
-  if (isMinimal) return null;
 
   return (
     <div ref={ref} className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">

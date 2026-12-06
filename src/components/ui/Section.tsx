@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn";
 import { SplitWords, Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 type Tone = "night" | "ink" | "surface" | "bone" | "paper";
 
@@ -16,14 +15,6 @@ const darkTones: Record<Tone, string> = {
   surface: "bg-night-2 text-text",
   bone: "bg-bone text-graphite",
   paper: "bg-paper text-graphite",
-};
-
-const minimalTones: Record<Tone, string> = {
-  night: "bg-[var(--t-bg)] text-[var(--t-ink)]",
-  ink: "bg-[var(--t-subtle)] text-[var(--t-ink)]",
-  surface: "bg-[var(--t-subtle)] text-[var(--t-ink)]",
-  bone: "bg-[var(--t-surface)] text-[var(--t-ink)]",
-  paper: "bg-[var(--t-surface)] text-[var(--t-ink)]",
 };
 
 export function Section({
@@ -46,18 +37,15 @@ export function Section({
   "aria-labelledby"?: string;
 }) {
   void _grid;
-  const { isMinimal } = useSiteTheme();
   const light = tone === "bone" || tone === "paper";
   return (
     <section
       id={id}
-      data-tone={isMinimal ? (tone === "ink" ? "surface" : tone) : tone}
+      data-tone={tone}
       className={cn(
         "relative py-20 md:py-28 lg:py-36",
-        isMinimal ? minimalTones[tone] : darkTones[tone],
-        isMinimal
-          ? "border-t border-[var(--t-border)]"
-          : rule && (light ? "border-t border-graphite/12" : "border-t border-line"),
+        darkTones[tone],
+        rule && (light ? "border-t border-graphite/12" : "border-t border-line"),
         className,
       )}
       {...rest}
@@ -82,16 +70,6 @@ export function Eyebrow({
   tone?: "dark" | "light";
   className?: string;
 }) {
-  const { isMinimal } = useSiteTheme();
-  if (isMinimal) {
-    return (
-      <p className={cn("flex items-center gap-3 font-label text-[var(--t-faint)]", className)}>
-        <span className="h-px w-6 shrink-0 bg-[var(--t-border-strong)]" aria-hidden="true" />
-        <span>{children}</span>
-        {index && <span className="tabular text-[var(--t-faint)] opacity-80">/{index}</span>}
-      </p>
-    );
-  }
   return (
     <p className={cn("flex items-center gap-3 font-label", tone === "dark" ? "text-muted" : "text-graphite-muted", className)}>
       <span className="h-px w-6 shrink-0 bg-signal" aria-hidden="true" />
@@ -124,23 +102,17 @@ export function SectionHeading({
   id?: string;
   size?: "md" | "lg" | "xl";
 }) {
-  const { isMinimal } = useSiteTheme();
   const darkSizes = {
     md: "text-[clamp(2rem,1.45rem+2.2vw,3.1rem)]",
     lg: "text-[clamp(2.5rem,1.6rem+3.6vw,4.75rem)]",
     xl: "text-[clamp(3rem,1.6rem+5.6vw,7rem)]",
-  };
-  const minimalSizes = {
-    md: "text-[clamp(1.75rem,1.25rem+1.8vw,2.55rem)]",
-    lg: "text-[clamp(2.1rem,1.35rem+2.6vw,3.45rem)]",
-    xl: "text-[clamp(2.5rem,1.5rem+3.6vw,4.4rem)]",
   };
 
   return (
     <div className={cn(align === "center" && "mx-auto text-center", "max-w-3xl", className)}>
       {eyebrow && (
         <Reveal y={10}>
-          <Eyebrow index={index} tone={isMinimal ? "light" : tone} className={cn(align === "center" && "justify-center")}>
+          <Eyebrow index={index} tone={tone} className={cn(align === "center" && "justify-center")}>
             {eyebrow}
           </Eyebrow>
         </Reveal>
@@ -149,13 +121,8 @@ export function SectionHeading({
         id={id}
         className={cn(
           "text-balance",
-          isMinimal
-            ? cn(
-                "font-[family-name:var(--t-font-heading)] [font-weight:var(--t-heading-weight)] leading-[1.08] tracking-[-0.02em] text-[var(--t-ink)]",
-                minimalSizes[size],
-              )
-            : cn("font-display", darkSizes[size], tone === "dark" ? "text-white" : "text-graphite"),
-          eyebrow && (isMinimal ? "mt-5" : "mt-6"),
+          cn("font-display", darkSizes[size], tone === "dark" ? "text-white" : "text-graphite"),
+          eyebrow && ("mt-6"),
         )}
       >
         <SplitWords text={title} />
@@ -166,7 +133,7 @@ export function SectionHeading({
             className={cn(
               "mt-6 max-w-2xl text-pretty text-lg leading-relaxed",
               align === "center" && "mx-auto",
-              isMinimal ? "text-[var(--t-muted)]" : tone === "dark" ? "text-muted" : "text-graphite-muted",
+              tone === "dark" ? "text-muted" : "text-graphite-muted",
             )}
           >
             {lede}
@@ -178,9 +145,8 @@ export function SectionHeading({
 }
 
 export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; path: string }[]; tone?: "dark" | "light" }) {
-  const { isMinimal } = useSiteTheme();
   const all = [{ name: "Home", path: "/" }, ...items];
-  const dark = !isMinimal && tone === "dark";
+  const dark = tone === "dark";
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(all)} />
@@ -188,7 +154,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; p
         <ol
           className={cn(
             "flex flex-wrap items-center gap-2 font-label",
-            isMinimal ? "text-[var(--t-faint)]" : dark ? "text-faint" : "text-graphite-muted",
+            dark ? "text-faint" : "text-graphite-muted",
           )}
         >
           {all.map((it, i) => (
@@ -199,7 +165,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; p
                   href={it.path}
                   className={cn(
                     "transition-colors",
-                    isMinimal ? "hover:text-[var(--t-ink)]" : dark ? "hover:text-white" : "hover:text-graphite",
+                    dark ? "hover:text-white" : "hover:text-graphite",
                   )}
                 >
                   {it.name}
@@ -207,7 +173,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; p
               ) : (
                 <span
                   aria-current="page"
-                  className={isMinimal ? "text-[var(--t-ink)]" : dark ? "text-muted" : "text-graphite"}
+                  className={dark ? "text-muted" : "text-graphite"}
                 >
                   {it.name}
                 </span>

@@ -7,19 +7,16 @@ import { cn } from "@/lib/cn";
 import { SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { CoverageMap } from "@/components/sections/CoverageMap";
-import { useSiteTheme } from "@/components/theme/ThemeProvider";
 
 export function CoverageSection({ index }: { index?: string }) {
   const [active, setActive] = useState<string | null>(null);
-  const { isMinimal, theme } = useSiteTheme();
-  const sharp = theme === "4";
 
   return (
     <section
       aria-labelledby="coverage-title"
       className={cn(
         "relative overflow-hidden border-t py-20 md:py-28 lg:py-36",
-        isMinimal ? "border-[var(--t-border)] bg-[var(--t-bg)] text-[var(--t-ink)]" : "border-line bg-night text-text",
+        "border-line bg-night text-text",
       )}
     >
       <div className="wrap relative grid gap-14 lg:grid-cols-12 lg:items-center">
@@ -35,7 +32,7 @@ export function CoverageSection({ index }: { index?: string }) {
             <ul
               className={cn(
                 "mt-10 grid grid-cols-2 gap-x-6 border-t sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3",
-                isMinimal ? "border-[var(--t-border)]" : "border-line",
+                "border-line",
               )}
               aria-label="Coverage areas"
             >
@@ -52,22 +49,13 @@ export function CoverageSection({ index }: { index?: string }) {
                       aria-pressed={on}
                       className={cn(
                         "flex w-full items-center gap-2.5 border-b py-3 text-left text-[0.95rem] transition-colors",
-                        isMinimal
-                          ? cn(
-                              "border-[var(--t-border)]",
-                              on ? "font-medium text-[var(--t-ink)]" : "text-[var(--t-muted)] hover:text-[var(--t-ink)]",
-                            )
-                          : cn("border-line", on ? "text-white" : "text-muted hover:text-white"),
+                        cn("border-line", on ? "text-white" : "text-muted hover:text-white"),
                       )}
                     >
                       <span
                         className={cn(
                           "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
-                          isMinimal
-                            ? on
-                              ? "bg-[var(--t-accent)]"
-                              : "bg-[var(--t-border-strong)]"
-                            : on
+                          on
                               ? "bg-[#d6322a]"
                               : "bg-faint",
                         )}
@@ -83,7 +71,7 @@ export function CoverageSection({ index }: { index?: string }) {
             <ul
               className={cn(
                 "mt-10 grid sm:grid-cols-3",
-                isMinimal ? "gap-4" : "gap-px border border-line bg-line",
+                "gap-px border border-line bg-line",
               )}
             >
               {offices.map((o) => (
@@ -91,21 +79,19 @@ export function CoverageSection({ index }: { index?: string }) {
                   key={o.city}
                   className={cn(
                     "flex flex-col p-4",
-                    isMinimal
-                      ? cn("border border-[var(--t-border)] bg-[var(--t-surface)]", sharp ? "rounded-[2px]" : "rounded-lg")
-                      : "bg-night",
+                    "bg-night",
                   )}
                 >
                   <p
                     className={cn(
                       "flex items-center gap-2 font-label",
-                      isMinimal ? "text-[var(--t-ink)]" : "text-white",
+                      "text-white",
                     )}
                   >
                     <span
                       className={cn(
                         "h-2 w-2 rotate-45 border",
-                        isMinimal ? "border-[var(--t-ink)]" : "border-white/80",
+                        "border-white/80",
                       )}
                       aria-hidden="true"
                     />
@@ -114,7 +100,7 @@ export function CoverageSection({ index }: { index?: string }) {
                   <address
                     className={cn(
                       "mt-2 text-sm not-italic leading-relaxed",
-                      isMinimal ? "text-[var(--t-muted)]" : "text-faint",
+                      "text-faint",
                     )}
                   >
                     {o.lines.map((l) => (
@@ -128,7 +114,7 @@ export function CoverageSection({ index }: { index?: string }) {
                       href="/manchester/"
                       className={cn(
                         "mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold underline-offset-4 hover:underline",
-                        isMinimal ? "text-[var(--t-ink)]" : "text-white hover:text-muted",
+                        "text-white hover:text-muted",
                       )}
                     >
                       Manchester coverage →
@@ -145,14 +131,14 @@ export function CoverageSection({ index }: { index?: string }) {
           <div
             className={cn(
               "mt-4 flex items-center justify-center gap-6 font-label text-[0.68rem]",
-              isMinimal ? "text-[var(--t-faint)]" : "text-faint",
+              "text-faint",
             )}
           >
             <span className="flex items-center gap-2">
               <span
                 className={cn(
                   "h-2 w-2 rounded-full",
-                  isMinimal ? "bg-[var(--t-ink)]" : "bg-[#e6e4de]",
+                  "bg-[#e6e4de]",
                 )}
               />
               Coverage area
@@ -161,7 +147,7 @@ export function CoverageSection({ index }: { index?: string }) {
               <span
                 className={cn(
                   "h-2 w-2 rotate-45 border",
-                  isMinimal ? "border-[var(--t-ink)]" : "border-white/80",
+                  "border-white/80",
                 )}
               />
               Office
