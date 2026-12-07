@@ -521,6 +521,120 @@ export const services: Service[] = [
     schemaServiceType: "Manned guarding",
     priceFrom: 17.9,
   },
+  {
+    slug: "concierge-security",
+    group: "guarding",
+    navLabel: "Concierge Security",
+    shortTitle: "Concierge Security",
+    title: "Concierge Security",
+    eyebrow: "Front-of-house guarding",
+    intro:
+      "A licensed security officer on your front desk. They greet residents and visitors, control who comes in and protect the building behind them, day and night.",
+    summary:
+      "SIA-licensed concierge officers from £17.90 an hour. They welcome residents and visitors, manage access and deliveries, and keep the building secure.",
+    metaTitle: "Concierge Security | SIA Licensed Concierge Officers UK",
+    metaDescription:
+      "Concierge security for residential blocks, offices and hotels. SIA-licensed, BS 7858 vetted officers handling reception, visitor and parcel management, access control and overnight cover. Free site risk assessment check.",
+    image: "officersStairwell",
+    imageAlt: "officersStairwell",
+    deployChips: [
+      "Residential blocks and apartments",
+      "Build-to-rent and student housing",
+      "Office receptions",
+      "Hotels and serviced apartments",
+      "Mixed-use developments",
+      "Gated communities",
+    ],
+    protect: {
+      heading: "What is concierge security?",
+      paragraphs: [
+        "Concierge security means a trained, SIA-licensed security officer working on your front desk. It combines two jobs in one person: the welcome and help of a concierge or receptionist, and the watchful eye of a security guard.",
+        "A receptionist looks after people but is not trained to deal with security risks. A security guard protects the building but is often not focused on residents and visitors. A concierge security officer does both. They greet everyone who walks in, help with enquiries and deliveries, and at the same time check who is entering, stop people who should not be there and act quickly when something goes wrong.",
+        "In practice that means visitor sign-in, parcel handling, access control, patrols of shared areas and first response to incidents and alarms, all from one desk. It suits residential blocks, offices, hotels and mixed-use buildings where people expect good service and the building still needs real protection.",
+        "With Pristine FM, every concierge officer is SIA-licensed, BS 7858 vetted and works to written instructions agreed after a free site risk assessment check of your building. They check in with our 24/7 control room throughout the shift, and cover can run during the day, overnight or around the clock.",
+      ],
+    },
+    where: [
+      "Residential blocks and apartments",
+      "Build-to-rent and student housing",
+      "Office receptions",
+      "Hotels and serviced apartments",
+      "Mixed-use developments",
+      "Gated communities",
+    ],
+    whereDetailed: {
+      heading: "Buildings our concierge officers cover",
+      intro:
+        "Concierge security works best where a building needs a friendly face on the desk and a trained officer controlling access.",
+      items: [
+        { title: "Residential blocks and apartments", body: "Front desk cover for private and managed blocks: residents, guests, deliveries and contractors all handled at the door." },
+        { title: "Build-to-rent and student housing", body: "Busy entrances with frequent move-ins, viewings and visitors, where access rules need to be applied every time." },
+        { title: "Office receptions", body: "Visitor sign-in, passes and contractor access for corporate and multi-tenant office buildings." },
+        { title: "Hotels and serviced apartments", body: "A calm, security-trained presence in the lobby, overnight and during busy check-in periods." },
+        { title: "Mixed-use developments", body: "One desk managing residents, commercial tenants, deliveries and the public across shared entrances." },
+        { title: "Gated communities and private estates", body: "Gatehouse concierge cover controlling vehicles, visitors and trades coming onto the estate." },
+      ],
+    },
+    included: [
+      { title: "Reception and front desk", body: "A smart, SIA-licensed officer greeting residents, tenants and visitors and dealing with their questions." },
+      { title: "Visitor and contractor sign-in", body: "Checking ID, logging every visitor and contractor in and out, and issuing passes or fobs under your rules." },
+      { title: "Parcels and deliveries", body: "Receiving, logging and storing parcels, and letting residents or staff know when something arrives." },
+      { title: "Access control and anti-tailgating", body: "Watching the entrance and door system so only the right people get in, and challenging anyone who should not be there." },
+      { title: "Patrols and building checks", body: "Logged patrols of lobbies, stairwells, car parks, bin stores and plant rooms, with fire doors and exits checked." },
+      { title: "Incident and emergency response", body: "Calm handling of incidents, calling emergency services, and supporting evacuation and roll-call if the alarm sounds." },
+      { title: "Maintenance and fault reporting", body: "Logging leaks, broken lights, lift faults and damage so your managing agent can act on them quickly." },
+      { title: "Daily logs and handovers", body: "Time-stamped records of visitors, parcels, patrols and incidents, handed over at every shift change." },
+    ],
+    why: {
+      heading: "Why concierge security",
+      items: [
+        { title: "Service and security in one person", body: "You get the welcome of a concierge and the training of a licensed security officer, without paying for two people." },
+        { title: "You know who is in the building", body: "Every visitor, contractor and delivery is checked and logged, so tailgating and unwanted guests are stopped at the door." },
+        { title: "Residents and tenants feel safe", body: "A staffed desk is reassuring, especially late at night. It also puts off people who are looking for an unattended entrance." },
+        { title: "Written instructions for your building", body: "Officers work to assignment instructions written after our free site risk assessment check, not a generic script." },
+        { title: "24/7 control room back-up", body: "Officers check in with our control room throughout the shift. If something happens, help is coordinated straight away." },
+        { title: "One account manager", body: "A single point of contact for rotas, reports and changes, with cover arranged if an officer is off sick or on leave." },
+      ],
+    },
+    steps: {
+      heading: "How concierge cover is set up",
+      items: [
+        { title: "Tell us about your building", body: "Call 0800 195 5810 or send the form: the building, the number of residents or tenants and the hours you need covered." },
+        { title: "Free site risk assessment check", body: "We visit, look at entrances, door systems and the parcel area, and agree how the desk should run." },
+        { title: "Tailored quote in 48 hours", body: "A written quote showing the hourly rate, the hours covered and the officer’s duties. No obligation." },
+        { title: "Your concierge starts", body: "Briefed, SIA-licensed officers take over the desk, backed by one account manager and our 24/7 control room." },
+      ],
+    },
+    whenClientsCall: {
+      intro:
+        "Managing agents, residents’ associations and facilities teams usually bring in concierge security when the front door needs more than an intercom.",
+      items: [
+        { title: "Strangers tailgating into the building", body: "An officer on the desk to check who comes in and challenge people who are not residents or expected visitors." },
+        { title: "Parcels going missing from the lobby", body: "Deliveries signed for, logged and stored securely until residents collect them." },
+        { title: "Antisocial behaviour in shared areas", body: "Visible patrols of lobbies, stairwells, car parks and bin stores, with incidents logged and reported." },
+        { title: "A new development opening", body: "Concierge cover in place from the first move-in, with procedures set up from day one." },
+        { title: "Complaints about the current provider", body: "Reliable, properly supervised officers and a clear handover so the change is smooth for residents." },
+        { title: "Night-time cover for a staffed desk", body: "Overnight officers who keep the building secure after daytime reception or concierge staff go home." },
+      ],
+    },
+    faqs: [
+      { q: "What is concierge security?", a: "Concierge security puts a licensed security officer on your front desk. They provide a welcoming reception service for residents, tenants and visitors, and they also control access, handle deliveries, patrol shared areas and respond to incidents." },
+      { q: "How is a concierge officer different from a security guard?", a: "A concierge officer does the job of a security guard from the front desk, with more contact with residents and visitors. They are chosen for their customer service as well as their security skills, and their duties include reception, parcels and resident enquiries." },
+      { q: "Are your concierge officers SIA-licensed?", a: "Yes. Every concierge officer holds an SIA licence, is BS 7858 vetted and works to written assignment instructions for your building." },
+      { q: "Can you provide overnight or 24/7 concierge cover?", a: "Yes. We cover daytime, evening, overnight and 24/7 rotas, as well as weekends and bank holidays, and can add night-only cover to an existing daytime team." },
+      { q: "How much does concierge security cost?", a: "Concierge officers start from £17.90 per hour. The exact rate depends on the building: its location, the hours covered, how busy the desk is and the duties involved. Book a free site risk assessment check and we will send a tailored written quote within 48 hours." },
+      { q: "How quickly can concierge cover start?", a: "Often within days of the site visit, depending on the hours and location. If you need cover urgently, call our 24/7 control room on 0800 195 5810." },
+      { q: "Will we get reports?", a: "Yes. Officers keep time-stamped logs of visitors, parcels, patrols and incidents, and your account manager can share regular reports with your managing agent or board." },
+    ],
+    related: ["static-site-security", "manned-guarding", "commercial-property-security"],
+    pricing: "guard",
+    pricingBanner: {
+      title: "Concierge officers from £17.90 an hour",
+      body: "Free site risk assessment check: we visit your building and send a tailored quote within 48 hours. The rate depends on the site.",
+    },
+    schemaServiceType: "Concierge security",
+    priceFrom: 17.9,
+  },
 
   // ───────────────────────────── FIRE SAFETY ─────────────────────────────
   {
@@ -650,6 +764,7 @@ export const navigation: NavGroup[] = [
     links: [
       { label: "Static & Retail Guarding", href: "/static-site-security/", description: "SIA guards from £17.90 an hour" },
       { label: "Manned Guarding", href: "/manned-guarding/", description: "Gatehouse, access control and patrols" },
+      { label: "Concierge Security", href: "/concierge-security/", description: "Front desk, visitors and deliveries" },
     ],
   },
   {

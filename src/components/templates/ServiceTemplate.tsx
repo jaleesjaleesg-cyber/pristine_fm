@@ -13,6 +13,7 @@ const formServiceFor: Record<string, (typeof serviceOptions)[number]> = {
   "commercial-property-security": "Commercial property security",
   "static-site-security": "Static / retail guarding",
   "manned-guarding": "Manned guarding",
+  "concierge-security": "Concierge security",
   "waking-watch": "Waking watch",
   "fire-marshals": "Fire marshals",
 };

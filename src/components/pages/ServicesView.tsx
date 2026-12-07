@@ -54,6 +54,7 @@ const rawGroups: {
       "vacant-property-security",
       "commercial-property-security",
       "manned-guarding",
+      "concierge-security",
     ],
   },
   {

@@ -244,6 +244,7 @@ export const serviceOptions = [
   "Commercial property security",
   "Manned guarding",
   "Static / retail guarding",
+  "Concierge security",
   "Waking watch",
   "Fire marshals",
   "Not sure yet",

@@ -1,6 +1,6 @@
 /**
  * Original Pristine FM photography and video. Source files are the client's
- * own WhatsApp exports in the project root. Number plates and the handler's ID
+ * own WhatsApp exports in assets/originals/ (not served). Number plates and the handler's ID
  * badge have been blurred, matching the treatment on the live website.
  */
 
