@@ -25,6 +25,7 @@ const linkIcons: Record<string, IconName> = {
   "/commercial-property-security/": "building",
   "/static-site-security/": "eye",
   "/manned-guarding/": "users",
+  "/concierge-security/": "bell",
   "/waking-watch/": "clock",
   "/fire-marshals/": "fire",
 };
