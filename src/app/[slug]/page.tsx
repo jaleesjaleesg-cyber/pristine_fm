@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { posts, getPost, formatDate } from "@/content/posts";
+import { posts, getPost, formatDate, searchTitle } from "@/content/posts";
 import { photos } from "@/content/media";
 import { pageMetadata, articleJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return pageMetadata({
+  const meta = pageMetadata({
     title: post.title,
     description: post.description ?? post.title,
     path: `/${post.slug}/`,
@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     publishedTime: post.published,
     modifiedTime: post.modified,
   });
+  // Search results get a shorter title; the brand suffix is dropped when it would push it past ~60 characters.
+  const short = searchTitle(post);
+  return { ...meta, title: short.length + " | Pristine FM".length <= 60 ? short : { absolute: short } };
 }
 
 export default async function PostPage({ params }: PageProps<"/[slug]">) {

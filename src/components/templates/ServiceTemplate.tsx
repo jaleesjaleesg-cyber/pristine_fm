@@ -39,22 +39,19 @@ export function ServiceTemplate({ slug }: { slug: string }) {
   const showChristmasBanner = Boolean(s.showChristmas && new Date() <= new Date(christmas.showUntil));
 
   // Strip full article HTML on the server so client theme views never bundle posts.json bodies.
-  const guides: ServiceGuideCard[] =
-    s.group === "dogs"
-      ? featuredGuides
-          .filter((g) => g !== "drug-detection-dogs-events")
-          .map((g) => posts.find((p) => p.slug === g))
-          .filter((p): p is Post => !!p)
-          .map((p) => ({
-            slug: p.slug,
-            title: p.title,
-            description: p.description,
-            publishedLabel: formatDate(p.published),
-            readMinutes: p.readMinutes,
-            category: p.category,
-            cover: p.cover,
-          }))
-      : [];
+  const guides: ServiceGuideCard[] = (s.guides ?? (s.group === "dogs" ? featuredGuides : []))
+    .map((g) => posts.find((p) => p.slug === g))
+    .filter((p): p is Post => !!p)
+    .slice(0, 3)
+    .map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      description: p.description,
+      publishedLabel: formatDate(p.published),
+      readMinutes: p.readMinutes,
+      category: p.category,
+      cover: p.cover,
+    }));
 
   return (
     <>

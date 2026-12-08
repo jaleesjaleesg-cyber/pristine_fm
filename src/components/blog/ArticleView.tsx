@@ -35,10 +35,10 @@ function ClassicArticle({ post, related }: { post: ArticleData; related: BlogPos
   return (
     <>
       <header className="relative isolate overflow-hidden bg-ink pb-16 md:pb-24">
-        <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
           <Image
             src={ph.src}
-            alt=""
+            alt={ph.alt}
             fill
             preload
             sizes="100vw"

@@ -6,9 +6,9 @@ import { getService } from "@/content/services";
 import { featuredGuides, formatDate, posts } from "@/content/posts";
 
 export const metadata: Metadata = pageMetadata({
-  title: "K9 Security Services UK | Security Dog Handlers & Patrol Dogs",
+  title: "K9 Security | Security Dog Handlers UK",
   description:
-    "Patrol dogs with SIA licensed handlers who hold the NASDU Level 2 Award for Security Dog Handlers, protecting construction, commercial and vacant sites. From £18.00 per hour.",
+    "K9 patrol dogs with SIA-licensed, NASDU Level 2 handlers protecting construction, commercial and vacant sites across the UK. From £18.00 per hour.",
   path: "/k9-security/",
 });
 

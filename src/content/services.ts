@@ -33,6 +33,8 @@ export type Service = {
   assurance?: { heading: string; paragraphs: string[]; items: Item[] };
   faqs: Faq[];
   related: string[];
+  /** Blog guides shown on the page (slugs, max 3). Dog services default to the featured guides. */
+  guides?: string[];
   pricing?: "guard" | "dog" | "both";
   pricingBanner?: { title: string; body: string };
   showChristmas?: boolean;
@@ -142,9 +144,9 @@ export const services: Service[] = [
       "Trained patrol dogs with SIA licensed handlers who hold the NASDU Level 2 Award for Security Dog Handlers. Visible protection for your perimeter, compounds and access points across high-risk, open and out-of-hours sites.",
     summary:
       "Trained patrol dogs with SIA licensed handlers who hold the NASDU Level 2 Award for Security Dog Handlers. Visible protection for your perimeter, compounds and access points.",
-    metaTitle: "Security Dog Patrols | Patrol Dogs & Handlers UK",
+    metaTitle: "Security Dog Patrols & Patrol Dog Handlers UK",
     metaDescription:
-      "Trained patrol dogs with SIA licensed handlers who hold the NASDU Level 2 Award for Security Dog Handlers. Visible protection for your perimeter, compounds and access points.",
+      "Trained patrol dogs with SIA-licensed handlers holding the NASDU Level 2 Award. Visible night and weekend cover for perimeters, compounds and access points.",
     image: "dogUnitDusk",
     imageAlt: "handlerNight",
     deployChips: patrolWhereDetailed.map((i) => i.title),
@@ -228,7 +230,7 @@ export const services: Service[] = [
       "Plant, fuel, cable and materials go missing when a site goes quiet. We keep it covered day and night.",
     summary:
       "Plant, fuel, cable and materials go missing when a site goes quiet. We keep it covered day and night.",
-    metaTitle: "Construction Site Security | K9 Dog Units & Guarding UK",
+    metaTitle: "Construction Site Security | K9 & Guards UK",
     metaDescription:
       "Construction site security with K9 dog units, manned guarding and out-of-hours patrols. Protect plant, materials and fuel across the UK.",
     image: "dogUnitDusk",
@@ -259,6 +261,7 @@ export const services: Service[] = [
       { q: "Do your officers understand site safety?", a: "Yes. Our officers are trained to work safely within construction environments." },
     ],
     related: ["k9-security", "static-site-security", "vacant-property-security"],
+    guides: ["security-dogs-construction-sites", "plant-theft-prevention", "fuel-cable-theft-prevention"],
     pricing: "both",
     showChristmas: true,
     showDogUpsell: true,
@@ -274,7 +277,7 @@ export const services: Service[] = [
     eyebrow: "Sites we protect",
     intro: "An empty building is a target. Regular, visible checks keep squatters, thieves and vandals away.",
     summary: "An empty building is a target. Regular, visible checks keep squatters, thieves and vandals away.",
-    metaTitle: "Vacant Property Security | K9 Patrols & Inspections UK",
+    metaTitle: "Vacant Property Security | K9 Patrols UK",
     metaDescription:
       "Vacant property security: K9 patrols, inspections and guarding to stop squatters, vandalism and theft from empty buildings across the UK.",
     image: "dogUnitNissan",
@@ -305,6 +308,7 @@ export const services: Service[] = [
       { q: "Is short-term cover available?", a: "Yes. We can cover a few nights or protect a building for as long as it stays empty." },
     ],
     related: ["k9-security", "static-site-security", "commercial-property-security"],
+    guides: ["squatters-commercial-property", "stalled-construction-site-insolvency-security", "west-bromwich-arson-probe-derelict"],
     pricing: "both",
     showDogUpsell: true,
     schemaServiceType: "Vacant property security",
@@ -321,7 +325,7 @@ export const services: Service[] = [
       "Business parks, offices and retail parks need security that protects the estate without getting in the way of the people who use it.",
     summary:
       "Business parks, offices and retail parks need security that protects the estate without getting in the way of the people who use it.",
-    metaTitle: "Commercial Property Security | Offices, Business & Retail Parks",
+    metaTitle: "Commercial Property Security | K9 & Guards",
     metaDescription:
       "Commercial property security for offices, business parks, retail parks and industrial estates: K9 patrols, manned guarding and out-of-hours cover.",
     image: "dogUnitAudi",
@@ -346,6 +350,7 @@ export const services: Service[] = [
       { q: "Do you provide 24/7 support?", a: "Yes. Our control room and support services operate around the clock." },
     ],
     related: ["k9-security", "manned-guarding", "static-site-security"],
+    guides: ["squatters-commercial-property", "security-dogs-vs-cctv", "winter-dark-nights-site-security-patrol-dogs"],
     pricing: "both",
     showDogUpsell: true,
     schemaServiceType: "Commercial property security",
@@ -364,9 +369,9 @@ export const services: Service[] = [
       "Hire an SIA-licensed security guard from £17.90 per hour. A dedicated officer on your site for the hours you need, day or night, with a free site risk assessment check before you commit.",
     summary:
       "Hire an SIA-licensed security guard from £17.90 per hour. A dedicated officer on your site for the hours you need, day or night.",
-    metaTitle: "Static Security Guards from £17.90/hr | Retail Guarding UK",
+    metaTitle: "Static Security Guards UK from £17.90/hr",
     metaDescription:
-      "Hire a static security guard from £17.90 per hour. SIA-licensed, vetted officers for construction sites, warehouses, offices, shops and empty buildings. Free site risk assessment check and a tailored quote within 48 hours.",
+      "Hire a static security guard from £17.90/hr. SIA-licensed officers for construction sites, warehouses, offices, shops and empty buildings. Quote in 48 hours.",
     image: "officersStairwell",
     imageAlt: "patrolVanGate",
     deployChips: [
@@ -469,6 +474,7 @@ export const services: Service[] = [
       { q: "Which areas do you cover?", a: "We work across the North West, North East, Yorkshire, the Midlands, Glasgow, Aberdeen, Edinburgh, Greater London, Bristol, Norwich and selected areas of the South." },
     ],
     related: ["manned-guarding", "k9-security", "construction-site-security"],
+    guides: ["security-dogs-vs-cctv", "christmas-shutdown-site-security", "fuel-cable-theft-prevention"],
     pricing: "both",
     pricingBanner: {
       title: "Security guards from £17.90 an hour",
@@ -487,7 +493,7 @@ export const services: Service[] = [
     eyebrow: "Guarding",
     intro: "Officers who turn up, know your site and represent your business properly. Every shift.",
     summary: "Officers who turn up, know your site and represent your business properly. Every shift.",
-    metaTitle: "Manned Guarding | SIA Licensed Security Officers UK",
+    metaTitle: "Manned Guarding | SIA Security Officers UK",
     metaDescription:
       "Manned guarding from an SIA Approved Contractor: vetted, licensed security officers for logistics sites, gatehouses, offices and industrial premises.",
     image: "patrolVan",
@@ -512,6 +518,7 @@ export const services: Service[] = [
       { q: "What if an officer cannot make a shift?", a: "Shifts are planned and supervised, with cover arranged so your site is never left empty." },
     ],
     related: ["static-site-security", "k9-security", "commercial-property-security"],
+    guides: ["security-dogs-vs-cctv", "christmas-shutdown-site-security", "stalled-construction-site-insolvency-security"],
     pricing: "guard",
     pricingBanner: {
       title: "Security guards from £17.90 an hour",
@@ -532,9 +539,9 @@ export const services: Service[] = [
       "A licensed security officer on your front desk. They greet residents and visitors, control who comes in and protect the building behind them, day and night.",
     summary:
       "SIA-licensed concierge officers from £17.90 an hour. They welcome residents and visitors, manage access and deliveries, and keep the building secure.",
-    metaTitle: "Concierge Security | SIA Licensed Concierge Officers UK",
+    metaTitle: "Concierge Security | SIA Concierge Officers",
     metaDescription:
-      "Concierge security for residential blocks, offices and hotels. SIA-licensed, BS 7858 vetted officers handling reception, visitor and parcel management, access control and overnight cover. Free site risk assessment check.",
+      "Concierge security for residential blocks, offices and hotels: SIA-licensed, BS 7858 vetted officers for reception, visitors, parcels and access control.",
     image: "officersStairwell",
     imageAlt: "officersStairwell",
     deployChips: [
@@ -648,7 +655,7 @@ export const services: Service[] = [
       "When a fire system is down or works add risk, trained officers patrol the building so a fire is spotted and reported fast.",
     summary:
       "When a fire system is down or works add risk, trained officers patrol the building so a fire is spotted and reported fast.",
-    metaTitle: "Waking Watch for Warehouses | Fire Watch Patrols UK",
+    metaTitle: "Waking Watch & Fire Watch Patrols UK",
     metaDescription:
       "Waking watch and fire watch patrols for warehouses and industrial buildings when fire alarms or sprinklers are down or works create extra fire risk.",
     image: "patrolVan",
@@ -693,9 +700,9 @@ export const services: Service[] = [
       "Trained fire marshals keep escape routes clear, equipment checked and people moving the right way if the alarm sounds.",
     summary:
       "Trained fire marshals keep escape routes clear, equipment checked and people moving the right way if the alarm sounds.",
-    metaTitle: "Fire Marshals | Trained Fire Marshal Cover for Sites & Buildings",
+    metaTitle: "Fire Marshal Cover for Sites & Buildings",
     metaDescription:
-      "Trained fire marshals for sites and buildings: fire checks, safe escape routes, evacuation and incident logs.",
+      "Trained fire marshals for construction sites and buildings: routine fire checks, clear escape routes, evacuation support and logged incidents, across the UK.",
     image: "patrolVanGate",
     imageAlt: "officersStairwell",
     protect: {

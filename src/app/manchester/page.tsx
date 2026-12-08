@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/content/site";
-import { manchesterFaqs } from "@/content/manchester";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ManchesterView } from "@/components/manchester/ManchesterView";
 
 export const metadata: Metadata = pageMetadata({
-  title: "K9 Security & Guarding Manchester | Patrol Dogs & SIA Guards",
+  title: "K9 Security & Guards Manchester | Patrol Dogs",
   description:
-    "K9 patrol dog units (from £18.00/hr) and SIA-licensed security guards (from £17.90/hr) across Manchester, Salford, Trafford Park and all ten Greater Manchester boroughs. Local hub at CORE, 30 Brown Street, M2 1DH. Free site risk assessment and written quote within 48 hours.",
+    "K9 patrol dogs (from £18.00/hr) and SIA-licensed guards (from £17.90/hr) across all ten Greater Manchester boroughs, from our hub at 30 Brown Street, M2 1DH.",
   path: "/manchester/",
 });
 
@@ -56,11 +55,6 @@ export default function ManchesterPage() {
       <JsonLd
         data={[
           manchesterServiceJsonLd,
-          faqJsonLd(manchesterFaqs),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Manchester", path: "/manchester/" },
-          ]),
         ]}
       />
       <ManchesterView />

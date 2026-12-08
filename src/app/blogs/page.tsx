@@ -6,7 +6,7 @@ import { BlogIndex } from "@/components/blog/BlogIndex";
 export const metadata: Metadata = pageMetadata({
   title: "Security Blog & News | Site Security Guides",
   description:
-    "Practical UK site security blogs and buyer guides from Pristine FM: K9 patrol dogs, construction site security, Guard Dogs Act compliance, vacant property and waking watch.",
+    "Practical UK site security guides from Pristine FM: K9 patrol dogs, construction site security, Guard Dogs Act compliance, vacant property and theft prevention.",
   path: "/blogs/",
 });
 

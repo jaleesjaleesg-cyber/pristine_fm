@@ -71,6 +71,32 @@ export function formatDate(iso: string | null) {
   }).format(new Date(iso));
 }
 
+/**
+ * Shorter titles for search results. The on-page headline keeps the full
+ * original title; Google truncates titles longer than about 60 characters.
+ */
+const searchTitles: Record<string, string> = {
+  "bs-8517-security-dogs": "BS 8517 Explained: The British Standard for Security Dogs",
+  "choose-security-dog-company-uk": "How to Choose a Security Dog Company: 12 Checks",
+  "christmas-security-dog-cover": "Christmas Security Dog Cover: Booking and Rotas",
+  "christmas-shutdown-site-security": "Christmas Shutdown Site Security Checklist",
+  "guard-dogs-act-1975": "Guard Dogs Act 1975 Explained: The Law for UK Sites",
+  "how-security-dog-patrols-work": "How Do Security Dog Patrols Work?",
+  "security-dog-handler-cost": "How Much Does a Security Dog Handler Cost?",
+  "security-dog-welfare": "How Security Dogs Are Looked After: Welfare Standards",
+  "security-dogs-construction-sites": "Security Dogs for Construction Sites",
+  "security-dogs-vs-cctv": "Security Dogs vs CCTV vs Guards: Which Is Right?",
+  "squatters-commercial-property": "Squatters in Commercial Property: Prevention and the Law",
+  "stalled-construction-site-insolvency-security": "Securing Stalled Sites After Contractor Insolvency",
+  "types-of-security-dogs": "Patrol, Search or Drug Detection Dogs: Which Do You Need?",
+  "west-bromwich-arson-probe-derelict": "West Bromwich Arson: Securing Stalled and Vacant Sites",
+  "winter-dark-nights-site-security-patrol-dogs": "Dark Nights Site Security: Perimeters After 4pm",
+};
+
+export function searchTitle(post: Pick<Post, "slug" | "title">) {
+  return searchTitles[post.slug] ?? post.title;
+}
+
 /** Guides linked from service pages on the live site. */
 export const featuredGuides = [
   "christmas-security-dog-cover",
