@@ -9,7 +9,8 @@ import { urgencyLabels, type Enquiry } from "./enquiry";
  * Required environment variables (see .env.example):
  *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
  * Optional:
- *   SMTP_SECURE ("true" for port 465), ENQUIRY_TO, ENQUIRY_FROM
+ *   SMTP_SECURE ("true" for port 465), ENQUIRY_TO, ENQUIRY_FROM,
+ *   ENQUIRY_OWNER (copied on every enquiry; comma-separate several addresses)
  *   ENQUIRY_TRANSPORT=log  (local development only: logs instead of sending)
  */
 
@@ -49,9 +50,11 @@ export async function sendEnquiry(e: Enquiry, id: string): Promise<MailResult> {
     e.postcode ?? e.siteAddress ?? ""
   } (${id})`;
   const data = rows(e, id);
+  const to = process.env.ENQUIRY_TO || contact.email;
+  const cc = process.env.ENQUIRY_OWNER?.trim() || undefined;
 
   if (mode === "log") {
-    console.info(`[enquiry] ${subject}\n${data.map(([k, v]) => `  ${k}: ${v}`).join("\n")}`);
+    console.info(`[enquiry] ${subject}\n  To: ${to}${cc ? `\n  Cc: ${cc}` : ""}\n${data.map(([k, v]) => `  ${k}: ${v}`).join("\n")}`);
     return { sent: true };
   }
   if (mode === "none") return { sent: false, reason: "not_configured" };
@@ -79,7 +82,8 @@ ${data
   try {
     await transporter.sendMail({
       from: process.env.ENQUIRY_FROM ?? `"Pristine FM website" <${process.env.SMTP_USER}>`,
-      to: process.env.ENQUIRY_TO ?? contact.email,
+      to,
+      cc,
       replyTo: e.email ? `"${e.name.replace(/"/g, "")}" <${e.email}>` : undefined,
       subject,
       text,

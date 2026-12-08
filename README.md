@@ -25,7 +25,7 @@ npm run build && npm start   # production build
 
 All forms (quick quote, Get a quote, Contact) post to `POST /api/enquiry/`, which validates the
 data, filters bots (honeypot and minimum fill time), rate-limits by hashed IP and emails the
-control room. **Set the `SMTP_*` variables in production**, otherwise visitors are told the form
+control room, copying the owner if `ENQUIRY_OWNER` is set. **Set the `SMTP_*` variables in production**, otherwise visitors are told the form
 is unavailable and shown phone, WhatsApp and email alternatives. Successful submissions redirect
 to `/thank-you/`, which records the Google Ads conversion once (only with cookie consent).
 
