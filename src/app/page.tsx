@@ -6,12 +6,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "K9 Security Dog Units & Guarding | Pristine FM",
+    title: "K9 Security Dog Units & Site Guarding UK | Pristine FM",
     description:
-      "Hire a security guard from £17.90 per hour, or a patrol dog team with an SIA licensed, NASDU Level 2 handler. Free site risk assessment check and a tailored quote within 48 hours. SIA Approved Contractor, 24/7 control room.",
+      "Security guards from £17.90/hr and patrol dog teams with SIA-licensed, NASDU Level 2 handlers. SIA Approved Contractor, 24/7 control room, quote in 48 hours.",
     path: "/",
   }),
-  title: { absolute: "K9 Security Dog Units & Guarding | Security Dog Handlers UK | Pristine FM" },
+  title: { absolute: "K9 Security Dog Units & Site Guarding UK | Pristine FM" },
 };
 
 const tags: Record<string, string> = { dogs: "K9", sites: "Sites", guarding: "Guarding", fire: "Fire safety" };

@@ -21,6 +21,7 @@ import {
   TrustBadges,
   WelfareSection,
   WhenClientsCall,
+  type GuideCard,
 } from "@/components/sections/shared";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -40,15 +41,7 @@ export type ServiceRelatedCard = {
   image: PhotoKey;
 };
 
-export type ServiceGuideCard = {
-  slug: string;
-  title: string;
-  description: string | null;
-  publishedLabel: string;
-  readMinutes: number | null;
-  category: "Site Security Guides" | "Law and Compliance";
-  cover: PhotoKey;
-};
+export type ServiceGuideCard = GuideCard;
 
 export type ServiceThemeViewProps = {
   service: Service;
@@ -60,7 +53,7 @@ export type ServiceThemeViewProps = {
   showChristmasBanner: boolean;
 };
 
-function ClassicServiceView({ service: s, crumbs, formService }: ServiceThemeViewProps) {
+function ClassicServiceView({ service: s, crumbs, formService, guides }: ServiceThemeViewProps) {
   const isDogs = s.group === "dogs";
   const altPhoto = photos[s.imageAlt ?? s.image];
 
@@ -329,7 +322,7 @@ function ClassicServiceView({ service: s, crumbs, formService }: ServiceThemeVie
 
       <FaqSection faqs={s.faqs} title={`${s.shortTitle} FAQs`} />
 
-      {isDogs && <RelatedGuides />}
+      <RelatedGuides guides={guides} />
 
       <RelatedServices slugs={s.related} />
 

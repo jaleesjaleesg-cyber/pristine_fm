@@ -18,7 +18,7 @@ import {
 } from "@/content/site";
 import { photos, type PhotoKey } from "@/content/media";
 import { relatedCards, type Faq, type Item } from "@/content/services";
-import { posts, featuredGuides, formatDate } from "@/content/posts";
+import type { Post } from "@/content/posts";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -814,11 +814,22 @@ export function ServiceCard({
   );
 }
 
-export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?: string[]; tone?: "ink" | "night" }) {
-  const safeSlugs = slugs.filter((s) => s !== "drug-detection-dogs-events");
-  const list = safeSlugs
-    .map((s) => posts.find((p) => p.slug === s))
-    .filter((p): p is (typeof posts)[number] => !!p);
+/**
+ * Blog card data prepared on the server. Client components must never import
+ * `@/content/posts` itself: that would ship every article body to the browser.
+ */
+export type GuideCard = {
+  slug: string;
+  title: string;
+  description: string | null;
+  publishedLabel: string;
+  readMinutes: number | null;
+  category: Post["category"];
+  cover: PhotoKey;
+};
+
+export function RelatedGuides({ guides, tone = "ink" }: { guides: readonly GuideCard[]; tone?: "ink" | "night" }) {
+  if (guides.length === 0) return null;
   return (
     <Section tone={tone} aria-labelledby="guides-title" className="!py-20 md:!py-24">
       <div className="wrap">
@@ -829,7 +840,7 @@ export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?
           </ButtonLink>
         </div>
         <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
-          {list.map((p) => (
+          {guides.map((p) => (
             <StaggerItem key={p.slug}>
               <PostCard post={p} />
             </StaggerItem>
@@ -840,7 +851,7 @@ export function RelatedGuides({ slugs = featuredGuides, tone = "ink" }: { slugs?
   );
 }
 
-export function PostCard({ post, priority }: { post: (typeof posts)[number]; priority?: boolean }) {
+export function PostCard({ post, priority }: { post: GuideCard; priority?: boolean }) {
   const ph = photos[post.cover];
 
   return (
@@ -859,7 +870,7 @@ export function PostCard({ post, priority }: { post: (typeof posts)[number]; pri
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="font-label text-faint">
-          {formatDate(post.published)}
+          {post.publishedLabel}
           {post.readMinutes ? ` · ${post.readMinutes} min read` : ""}
         </p>
         <h3 className="mt-3 text-lg font-bold leading-snug text-white transition-colors group-hover:text-steel-light">{post.title}</h3>

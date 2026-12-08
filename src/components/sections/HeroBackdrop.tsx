@@ -32,7 +32,7 @@ export function HeroBackdrop({ photo, opacity = 0.65 }: { photo: Photo; opacity?
         >
           <Image
             src={photo.src}
-            alt=""
+            alt={photo.alt}
             fill
             preload
             sizes="(min-width: 1024px) 46vw, 100vw"

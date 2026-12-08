@@ -23,12 +23,12 @@ const satoshi = localFont({
 });
 
 const defaultDescription =
-  "Hire a security guard from £17.90 per hour, or a patrol dog team with an SIA licensed, NASDU Level 2 handler. Free site risk assessment check and a tailored quote within 48 hours. SIA Approved Contractor, 24/7 control room.";
+  "Security guards from £17.90/hr and patrol dog teams with SIA-licensed, NASDU Level 2 handlers. SIA Approved Contractor, 24/7 control room, quote in 48 hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "K9 Security Dog Units & Guarding | Pristine FM",
+    default: "K9 Security Dog Units & Site Guarding UK | Pristine FM",
     template: "%s | Pristine FM",
   },
   description: defaultDescription,

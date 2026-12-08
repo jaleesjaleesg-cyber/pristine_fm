@@ -493,6 +493,12 @@ html:not(.js) [data-reveal] {
   border: 1px solid rgb(23 23 23 / 0.12);
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
+/* Card headings are h3 for a correct outline; keep the original h4 sizing. */
+.article .pfm-cards h3 {
+  font-size: 1.05rem;
+  line-height: inherit;
+  margin-top: 1.6em;
+}
 .article .pfm-cards > * {
   background: var(--color-paper);
   padding: 1.2rem;
