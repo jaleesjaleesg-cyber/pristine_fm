@@ -73,7 +73,7 @@ function ClassicBlogIndex({ posts }: { posts: BlogPostSummary[] }) {
                 <SplitWords text="Security Blog & News" immediate delay={0.1} />
               </h1>
             </div>
-            <Reveal delay={0.3} className="lg:col-span-5">
+            <Reveal immediate delay={0.3} className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-[#b5b5b5]">{INTRO_COPY}</p>
             </Reveal>
           </div>

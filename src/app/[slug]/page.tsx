@@ -54,7 +54,7 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
 
   return (
     <>
-      <JsonLd data={articleJsonLd({ ...post, image: ph.src })} />
+      <JsonLd data={articleJsonLd({ ...post, image: ph })} />
       <ReadingProgress />
       <ArticleView post={{ ...post, date: formatDate(post.published) }} related={relatedPosts} />
     </>

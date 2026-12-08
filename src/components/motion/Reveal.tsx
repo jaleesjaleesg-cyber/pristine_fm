@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -16,9 +16,34 @@ type RevealProps = {
   amount?: number;
 };
 
-/** Fades and lifts content into view once, when it scrolls into the viewport. */
-export function Reveal({ children, className, delay = 0, y = 28, as = "div", amount = 0.2 }: RevealProps) {
+/**
+ * Fades and lifts content into view once, when it scrolls into the viewport.
+ *
+ * `immediate` is for above-the-fold hero content: the same fade and lift run
+ * as a CSS animation from the first paint, so the text does not wait for
+ * JavaScript to load before it can show (this is what Google measures as LCP).
+ */
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 28,
+  as = "div",
+  amount = 0.2,
+  immediate = false,
+}: RevealProps & { immediate?: boolean }) {
   const reduce = useReducedMotion();
+  if (immediate) {
+    const Tag = as;
+    return (
+      <Tag
+        className={cn("reveal-in", className)}
+        style={{ "--reveal-y": `${y}px`, "--reveal-delay": `${delay}s` } as CSSProperties}
+      >
+        {children}
+      </Tag>
+    );
+  }
   const Comp = motion[as];
   return (
     <Comp
@@ -111,14 +136,31 @@ export function SplitWords({
   immediate?: boolean;
 }) {
   const words = text.split(" ");
-  const anim = immediate
-    ? { initial: "hidden", animate: "show" }
-    : { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.5 } };
+  if (immediate) {
+    // CSS animation from the first paint (see Reveal's `immediate`): same rise and stagger.
+    return (
+      <span className={cn("inline", className)}>
+        {words.map((w, i) => (
+          <span key={i} className="inline-flex overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">
+            <span
+              className={cn("word-rise inline-block", wordClassName)}
+              style={{ "--reveal-delay": `${+(delay + i * stagger).toFixed(3)}s` } as CSSProperties}
+            >
+              {w}
+              {i < words.length - 1 ? " " : ""}
+            </span>
+          </span>
+        ))}
+      </span>
+    );
+  }
   return (
     <motion.span
       className={cn("inline", className)}
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
-      {...anim}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.5 }}
     >
       {words.map((w, i) => (
         <span key={i} className="inline-flex overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">

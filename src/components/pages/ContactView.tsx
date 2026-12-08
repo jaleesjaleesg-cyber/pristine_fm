@@ -27,17 +27,17 @@ function ClassicContact() {
               <h1 className="mt-6 font-display text-[clamp(2.6rem,1.5rem+4.6vw,5.4rem)] text-white">
                 <SplitWords text="Talk to the control room" immediate delay={0.1} />
               </h1>
-              <Reveal delay={0.3}>
+              <Reveal immediate delay={0.3}>
                 <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#C4C4C4] md:text-xl">
                   Questions, urgent cover or a quote. Send the form and we reply within 24 hours, or call any time day
                   or night.
                 </p>
               </Reveal>
-              <Reveal delay={0.4} className="mt-10">
+              <Reveal immediate delay={0.4} className="mt-10">
                 <ContactCards />
               </Reveal>
             </div>
-            <Reveal delay={0.2} className="lg:col-span-5 lg:col-start-8">
+            <Reveal immediate delay={0.2} className="lg:col-span-5 lg:col-start-8">
               <div className="rounded-2xl border border-line-strong bg-night-2/90 p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl md:p-8">
                 <h2 className="font-display text-3xl text-white">Send us a message</h2>
                 <p className="mt-2 text-[#C4C4C4]">Tell us about your site and what you need.</p>

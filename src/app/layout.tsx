@@ -43,6 +43,11 @@ export const metadata: Metadata = {
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Pristine FM – K9 & Security Services" }],
   },
   twitter: { card: "summary_large_image" },
+  // Search Console "HTML tag" verification. Set the token in the host's env;
+  // nothing is output when it is unset (DNS verification needs no code).
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {

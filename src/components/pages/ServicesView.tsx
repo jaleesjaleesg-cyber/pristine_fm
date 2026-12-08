@@ -126,7 +126,7 @@ function ClassicServices() {
   return (
     <>
       <PageHero
-        title="Our Services"
+        title="Our Security Services"
         eyebrow="One partner · One account manager · One control room"
         intro="Security guards from £17.90 per hour and patrol dog teams, backed by fire safety cover. One partner, one account manager, one control room."
         image="dogUnitVan"
