@@ -56,11 +56,27 @@ const nextConfig: NextConfig = {
       // Regional Manchester URL aliases -> canonical Manchester page.
       { source: "/k9-security-manchester/", destination: "/manchester/", permanent: true },
       { source: "/manchester-security/", destination: "/manchester/", permanent: true },
-      // Old WordPress feed / author archives have no equivalent.
+      // Legacy WordPress service and hub URLs (parity with live pfm_redirects()).
+      { source: "/security-services/", destination: "/services/", permanent: true },
+      { source: "/static-security-services/", destination: "/static-site-security/", permanent: true },
+      { source: "/mobile-security-services/", destination: "/k9-security/", permanent: true },
+      { source: "/cleaning-services/", destination: "/services/", permanent: true },
+      { source: "/dog-handling/", destination: "/k9-security/", permanent: true },
+      { source: "/k-9-units/", destination: "/k9-security/", permanent: true },
+      { source: "/search-patrol-dogs/", destination: "/k9-security/", permanent: true },
+      { source: "/k9-patrol-dogs/", destination: "/patrol-dogs/", permanent: true },
+      { source: "/construction-security-services-2/", destination: "/construction-site-security/", permanent: true },
+      { source: "/vpis/", destination: "/vacant-property-security/", permanent: true },
+      { source: "/retail-security-services/", destination: "/static-site-security/#retail-guarding", permanent: true },
+      { source: "/blog/", destination: "/blogs/", permanent: true },
+      { source: "/guides/", destination: "/blogs/", permanent: true },
+      // Old WordPress feed, tag, category, author and sitemap archives.
       { source: "/feed/", destination: "/blogs/", permanent: true },
       { source: "/author/:slug*", destination: "/blogs/", permanent: true },
       { source: "/category/:slug*", destination: "/blogs/", permanent: true },
+      { source: "/tag/:slug*", destination: "/blogs/", permanent: true },
       { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/wp-sitemap-:rest(.*)", destination: "/sitemap.xml", permanent: true },
     ];
   },
 };

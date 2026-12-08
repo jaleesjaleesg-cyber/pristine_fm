@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactDock } from "@/components/layout/ContactDock";
 import { Providers } from "@/components/providers/Providers";
 import { CookieConsent } from "@/components/consent/CookieConsent";
+import { ClickTracker } from "@/components/consent/ClickTracker";
 import { consentBootstrap } from "@/components/consent/consent-script";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <ContactDock />
           <CookieConsent />
+          <ClickTracker />
         </Providers>
       </body>
     </html>
