@@ -50,7 +50,7 @@ function ClassicLegalPage({ eyebrow, title, intro, updated, aside, children }: L
             <h1 className="mt-6 font-display text-[clamp(2.6rem,1.5rem+4.6vw,5rem)] text-white">
               <SplitWords text={title} immediate delay={0.08} />
             </h1>
-            <Reveal delay={0.2}>
+            <Reveal immediate delay={0.2}>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#c2c2c2]">{intro}</p>
               <p className="mt-5 font-label text-[#b3b3b3]">Last updated: {updated}</p>
             </Reveal>

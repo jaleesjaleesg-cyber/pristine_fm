@@ -28,7 +28,7 @@ function ClassicQuote() {
               <h1 className="mt-6 font-display text-[clamp(2.6rem,1.5rem+4.6vw,5.4rem)] text-white">
                 <SplitWords text="Get a free quote" immediate delay={0.1} />
               </h1>
-              <Reveal delay={0.3}>
+              <Reveal immediate delay={0.3}>
                 <p className="mt-7 text-lg leading-relaxed text-[#C4C4C4] md:text-xl">
                   Tell us about the site and the cover you need. We will book your free site risk assessment check and
                   send a tailored quote within 48 hours. No obligation, no pressure.
@@ -87,7 +87,7 @@ function ClassicQuote() {
                 </StaggerItem>
               </Stagger>
             </div>
-            <Reveal delay={0.2} className="lg:col-span-7">
+            <Reveal immediate delay={0.2} className="lg:col-span-7">
               <div
                 id="quote-form-card"
                 className="scroll-mt-28 rounded-2xl border border-line-strong bg-night-2/90 p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl md:p-9"

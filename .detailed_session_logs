@@ -161,3 +161,19 @@ Decisions & Gotchas: temp.escsupportltd.co.uk is the live "ESC Web Desk" Node ap
 Verification:     35/35 sitemap URLs return HTTPS 200. /nope/ returns 404. /search-dogs/ 301s to /patrol-dogs/. http 301s to https. robots.txt has Disallow: /. X-Robots-Tag noindex is present. The POST stub returns ok. A Chrome check of 10 key pages found 0 broken assets and no gtag loader, and the homepage looked right by eye. The static page shows officers-stairwell.jpg and "BS 7858 vetted retail officers". The form was not submitted end to end in the browser.
 Undo:             hPanel > Domains > Subdomains: delete pristine-preview, then rm -r public_html/pristine-preview.
 ------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+ENTRY 2026-12-08 20:59 PKT (+05:00)
+Agent:            Claude Code / Opus 5.5
+Action:           Technical SEO pass (no redesign). Confirmed GA4 G-ZCKXSN3N1H and Ads AW-18584784562 fire on the live site after "Accept all".
+Prompt / Goal:    "check in the wwebsite is google tracking live", then an "SEO beast" brief: audit, fix SEO only, keep design, then "sed pull requestto main".
+Files Changed:    Reveal.tsx: `immediate` Reveal and SplitWords run as CSS animations (globals.css reveal-in / word-rise), so hero text paints without waiting for JS. Before this, inner-page LCP was the hero intro, hidden until hydration.
+                  PageHero, ContactView, QuoteView, BlogIndex, LegalPage, ArticleView: hero Reveals use `immediate`.
+                  K9View H1 "All K9 Services" -> "K9 Security Services". ServicesView H1 "Our Services" -> "Our Security Services".
+                  robots.ts: removed the non-standard Host line. sitemap.ts: image entries (hero/cover photo) for home, K9, services, posts.
+                  seo.ts + [slug]/page.tsx: posts are BlogPosting with an ImageObject (width/height). layout.tsx + .env.example: optional NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION.
+Decisions & Gotchas: SplitWords must keep the non-breaking space between words: a normal trailing space collapses inside the inline-flex word mask ("K9Security").
+                  Per-page OG images were not added: most photos are portrait and would crop badly to 1.91:1.
+                  Card images keep alt="" (the link text already names them). Keyword Planner volumes were not fetched (no Google Ads connection in Supermetrics); PageSpeed Insights API quota was exhausted.
+Verification:     tsc 0 errors, eslint clean, next build 46/46. Crawl of all 36 sitemap URLs on next start: 200, unique titles/descriptions, self-canonicals, valid JSON-LD, 1 H1 each, 44 internal links all 200. K9, Services, an article and Contact checked by eye at 1440px; no console errors.
+------------------------------------------------------------------------------

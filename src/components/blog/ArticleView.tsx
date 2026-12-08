@@ -78,7 +78,7 @@ function ClassicArticle({ post, related }: { post: ArticleData; related: BlogPos
             <h1 className="mt-6 font-display text-[clamp(2rem,1.3rem+3vw,4rem)] leading-[1.03] text-white">
               <SplitWords text={post.title} immediate stagger={0.025} />
             </h1>
-            <Reveal delay={0.25}>
+            <Reveal immediate delay={0.25}>
               <p className="mt-6 flex items-center gap-3 text-[#c7c7c7]">
                 <Image src="/brand/shield.png" alt="" width={240} height={280} className="h-7 w-auto" />
                 By Pristine FM operations team

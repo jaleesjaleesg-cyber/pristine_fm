@@ -197,7 +197,7 @@ function K9Classic({ patrolParagraphs, guides }: Props) {
   return (
     <>
       <PageHero
-        title="All K9 Services"
+        title="K9 Security Services"
         eyebrow="K9 security · Dog handling"
         intro="Trained patrol dogs with SIA licensed handlers who hold the NASDU Level 2 Award for Security Dog Handlers, protecting construction, commercial and vacant sites with handler-led patrols and clear reporting."
         image="handlerNight"

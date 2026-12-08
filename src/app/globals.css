@@ -266,6 +266,35 @@ html:not(.js) [data-reveal] {
   clip-path: none !important;
 }
 
+/* Hero entrance (Reveal/SplitWords `immediate`): the same fade-and-lift and
+   word rise as the motion versions, run in CSS so above-the-fold text paints
+   without waiting for JavaScript. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 28px));
+  }
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+.reveal-in {
+  animation: reveal-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s) both;
+}
+.word-rise {
+  animation: word-rise 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-in {
+    --reveal-y: 0px;
+  }
+  .word-rise {
+    animation: none;
+  }
+}
+
 /* Native form controls on dark backgrounds */
 .form-dark input[type="date"] {
   color-scheme: dark;

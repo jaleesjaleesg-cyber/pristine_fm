@@ -196,17 +196,17 @@ export function articleJsonLd(post: {
   slug: string;
   published: string | null;
   modified: string | null;
-  image: string;
+  image: { src: string; width: number; height: number };
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description ?? undefined,
     mainEntityOfPage: absoluteUrl(`/${post.slug}/`),
     datePublished: post.published ?? undefined,
     dateModified: post.modified ?? post.published ?? undefined,
-    image: absoluteUrl(post.image),
+    image: { "@type": "ImageObject", url: absoluteUrl(post.image.src), width: post.image.width, height: post.image.height },
     author: { "@type": "Organization", name: `${company.name} operations team`, url: `${SITE_URL}/` },
     publisher: { "@id": ORG_ID },
     inLanguage: "en-GB",
