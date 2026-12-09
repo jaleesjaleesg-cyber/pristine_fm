@@ -193,7 +193,15 @@ function ClassicFooter() {
         <div className="border-t border-dashed border-line-strong">
           <div className="wrap flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
             <p className="text-[0.82rem] text-faint">
-              © {year} {company.legalName} • Registered in {company.companyJurisdiction}, company no. {company.companyNumber}
+              © {year} {company.legalName} • Registered in {company.companyJurisdiction}, company no. {company.companyNumber} • Website by{" "}
+              <a
+                href="https://jgsoftsolutions.com/"
+                target="_blank"
+                rel="noopener"
+                className="text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+              >
+                jgsoftsolutions.com
+              </a>
             </p>
             <div className="flex items-center gap-2">
               <RoundLink href={contact.phone.href} icon="phone" label={`Call ${contact.phone.display}`} />
