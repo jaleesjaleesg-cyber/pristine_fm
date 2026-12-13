@@ -26,6 +26,7 @@ const categories: Record<string, Post["category"]> = {
   "bs-8517-security-dogs": "Law and Compliance",
   "guard-dogs-act-1975": "Law and Compliance",
   "squatters-commercial-property": "Law and Compliance",
+  "traveller-eviction-commercial-land-uk": "Law and Compliance",
 };
 
 /** Original company photography used as cover images, matched to each topic. */
@@ -44,6 +45,7 @@ const covers: Record<string, PhotoKey> = {
   "security-dogs-vs-cctv": "dogUnitAudi",
   "squatters-commercial-property": "dogUnitNissan",
   "stalled-construction-site-insolvency-security": "patrolVan",
+  "traveller-eviction-commercial-land-uk": "handlerMalinoisSite",
   "types-of-security-dogs": "handlerNightBond",
   "west-bromwich-arson-probe-derelict": "patrolVanGate",
   "winter-dark-nights-site-security-patrol-dogs": "handlerStreet",
@@ -88,6 +90,7 @@ const searchTitles: Record<string, string> = {
   "security-dogs-vs-cctv": "Security Dogs vs CCTV vs Guards: Which Is Right?",
   "squatters-commercial-property": "Squatters in Commercial Property: Prevention and the Law",
   "stalled-construction-site-insolvency-security": "Securing Stalled Sites After Contractor Insolvency",
+  "traveller-eviction-commercial-land-uk": "Traveller Eviction on Commercial Land UK: Law & Security",
   "types-of-security-dogs": "Patrol, Search or Drug Detection Dogs: Which Do You Need?",
   "west-bromwich-arson-probe-derelict": "West Bromwich Arson: Securing Stalled and Vacant Sites",
   "winter-dark-nights-site-security-patrol-dogs": "Dark Nights Site Security: Perimeters After 4pm",
