@@ -69,7 +69,7 @@ function ClassicQuote() {
                     <span className="block font-semibold text-white">Urgent cover?</span>
                     <span className="mt-1 block text-sm leading-relaxed text-[#D4D4D4]">
                       Call the control room on{" "}
-                      <a href={contact.phone.href} className="font-semibold tabular text-white underline underline-offset-4">
+                      <a href={contact.phone.href} className="whitespace-nowrap font-semibold tabular text-white underline underline-offset-4">
                         {contact.phone.display}
                       </a>{" "}
                       or{" "}

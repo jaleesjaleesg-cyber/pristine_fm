@@ -140,7 +140,7 @@ function PriceCard({
         <Icon name={which === "dog" ? "paw" : "users"} size={24} className={featured ? "text-signal" : "text-steel"} />
       </div>
       <p className={cn("mt-10 font-label", featured ? "text-faint" : "text-graphite-muted")}>From</p>
-      <p className="mt-1 flex items-start font-display text-[clamp(4rem,3rem+3vw,5.6rem)] leading-[0.85] tabular">
+      <p className="mt-1 flex items-start font-display text-[clamp(3.2rem,2.2rem+4vw,5.6rem)] leading-[0.85] tabular">
         {p.from}
         <span className={cn("ml-2 mt-2 font-sans text-base font-semibold tracking-normal", featured ? "text-muted" : "text-graphite-muted")}>
           /hr
@@ -488,7 +488,7 @@ export function WelfareSection({
               style={{ objectPosition: photos.kennels.focus }}
             />
           </ClipReveal>
-          <Reveal delay={0.3} className="absolute -bottom-8 -right-3 w-[42%] md:-right-8">
+          <Reveal delay={0.3} className="absolute -bottom-8 -right-3 w-[42%] lg:-right-8">
             <div
               className={cn(
                 "border-[6px] border-bone shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]",
@@ -714,7 +714,7 @@ export function FaqSection({
                 <a
                   href={contact.phone.href}
                   className={cn(
-                    "font-semibold underline underline-offset-4",
+                    "whitespace-nowrap font-semibold underline underline-offset-4",
                     light ? "text-graphite" : "text-white",
                   )}
                 >
