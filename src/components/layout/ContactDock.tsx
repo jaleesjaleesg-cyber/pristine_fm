@@ -139,7 +139,7 @@ export function ContactDock() {
       >
         <ul className="grid grid-cols-[1fr_1fr_1.25fr] items-center gap-1 rounded-full border border-line-strong bg-ink/92 p-1.5 shadow-[0_14px_36px_-12px_rgb(0_0_0/0.75)] backdrop-blur-xl">
             <li>
-              <a href={contact.phone.href} className="flex h-12 items-center justify-center gap-2 rounded-full text-[0.82rem] font-semibold text-white active:bg-white/10">
+              <a href={contact.phone.href} className="flex h-12 items-center justify-center gap-1.5 rounded-full text-[0.82rem] max-[374px]:text-[0.78rem] min-[375px]:gap-2 font-semibold text-white active:bg-white/10">
                 <Icon name="phone" size={18} />
                 Call
               </a>
@@ -149,7 +149,7 @@ export function ContactDock() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-12 items-center justify-center gap-2 rounded-full text-[0.82rem] font-semibold text-white active:bg-white/10"
+                className="flex h-12 items-center justify-center gap-1.5 rounded-full text-[0.82rem] max-[374px]:text-[0.78rem] min-[375px]:gap-2 font-semibold text-white active:bg-white/10"
               >
                 <Icon name="whatsapp" size={18} className="text-whatsapp" />
                 WhatsApp
@@ -158,7 +158,7 @@ export function ContactDock() {
             <li>
               <Link
                 href={onQuotePage ? "#quote-form" : "/get-a-quote/"}
-                className="flex h-12 items-center justify-center gap-2 rounded-full bg-cta text-[0.82rem] font-semibold text-white active:bg-cta-hover"
+                className="flex h-12 items-center justify-center gap-1.5 rounded-full bg-cta text-[0.82rem] max-[374px]:text-[0.78rem] min-[375px]:gap-2 font-semibold text-white active:bg-cta-hover"
               >
                 Get a quote
                 <Icon name="arrowRight" size={16} />
