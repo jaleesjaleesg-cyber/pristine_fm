@@ -4,7 +4,7 @@ import { ContactView } from "@/components/pages/ContactView";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us | 24/7 Control Room",
-  description: "Contact Pristine FM: 24/7 control room on 0800 195 5810, offices in London, Manchester and Wetherby.",
+  description: "Contact Pristine FM: 24/7 control room on 0800 195 5810, offices in London and Manchester.",
   path: "/contact-us/",
 });
 

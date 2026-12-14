@@ -54,15 +54,6 @@ export const offices = [
     postcode: "M2 1DH",
     headOffice: false,
   },
-  {
-    city: "Wetherby",
-    label: "Wetherby office",
-    lines: ["Craven House, 14-18 York Road", "Wetherby LS22 6SL"],
-    street: "Craven House, 14-18 York Road",
-    locality: "Wetherby",
-    postcode: "LS22 6SL",
-    headOffice: false,
-  },
 ] as const;
 
 export const coverageAreas = [

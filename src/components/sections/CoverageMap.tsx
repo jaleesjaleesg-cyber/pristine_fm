@@ -11,7 +11,6 @@ const officePts = map.offices as unknown as Record<string, Pt>;
 const officeLabels: Record<string, { dx: number; anchor: "start" | "end"; width: number }> = {
   London: { dx: 26, anchor: "start", width: 126 },
   Manchester: { dx: -26, anchor: "end", width: 186 },
-  Wetherby: { dx: 26, anchor: "start", width: 158 },
 };
 
 type MapPalette = {
@@ -45,8 +44,8 @@ const palette: MapPalette = {
 
 /**
  * Calm, flat 2D dot-matrix map of the UK rasterised from Natural Earth
- * boundaries. Regions highlight quietly on hover; offices sit at London,
- * Manchester and Wetherby.
+ * boundaries. Regions highlight quietly on hover; offices sit at London
+ * and Manchester.
  */
 export function CoverageMap({
   active,
@@ -64,7 +63,7 @@ export function CoverageMap({
       viewBox={`0 0 ${w} ${h}`}
       className="h-full w-full overflow-visible select-none"
       role="img"
-      aria-label="Map of the UK showing Pristine FM coverage areas and offices in London, Manchester and Wetherby"
+      aria-label="Map of the UK showing Pristine FM coverage areas and offices in London and Manchester"
     >
       {/* Static UK silhouette */}
       <g aria-hidden="true">
@@ -112,7 +111,7 @@ export function CoverageMap({
         );
       })}
 
-      {/* Office markers: London, Manchester, Wetherby */}
+      {/* Office markers: London and Manchester */}
       {Object.entries(officePts).map(([name, [x, y]]) => {
         const cfg = officeLabels[name] ?? { dx: 26, anchor: "start" as const, width: 150 };
         const textX = x + cfg.dx;

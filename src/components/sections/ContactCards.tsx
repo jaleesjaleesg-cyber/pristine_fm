@@ -82,7 +82,7 @@ export function ContactCards() {
           </StaggerItem>
         ))}
       </Stagger>
-      <Stagger as="ul" className="mt-3 grid gap-3 sm:grid-cols-3">
+      <Stagger as="ul" className="mt-3 grid gap-3 sm:grid-cols-2">
         {offices.map((o) => (
           <StaggerItem
             as="li"

@@ -9,7 +9,7 @@ import map from "@/data/uk-dots.json";
 /**
  * Coverage map in 3D: the UK as a field of 975 columns, raised and lit red
  * around the regions Pristine FM covers, with a light beacon over each of the
- * three offices. It tilts up as the section scrolls into view and leans
+ * two offices. It tilts up as the section scrolls into view and leans
  * towards the pointer. One instanced mesh, so it is a single draw call.
  */
 

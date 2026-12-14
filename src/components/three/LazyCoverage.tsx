@@ -50,7 +50,7 @@ export function LazyCoverage({
         <>
           <CoverageScene active={active} progress={progress} running={visible} />
           <span className="sr-only">
-            Map of the UK showing Pristine FM coverage areas and offices in London, Manchester and Wetherby
+            Map of the UK showing Pristine FM coverage areas and offices in London and Manchester
           </span>
         </>
       ) : (

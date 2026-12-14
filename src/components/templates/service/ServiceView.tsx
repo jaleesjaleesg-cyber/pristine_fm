@@ -280,7 +280,7 @@ function ClassicServiceView({ service: s, crumbs, formService, guides }: Service
           title={s.steps.heading}
           eyebrow="Step by step"
           tone="bone"
-          image={isDogs ? "dogUnitNissan" : "dogUnitVan"}
+          image={isDogs ? "dogUnitNissan" : s.slug === "concierge-security" ? "officersStairwell" : "dogUnitVan"}
         />
       )}
 

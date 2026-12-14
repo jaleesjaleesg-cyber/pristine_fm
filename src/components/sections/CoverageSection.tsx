@@ -70,7 +70,7 @@ export function CoverageSection({ index }: { index?: string }) {
           <Reveal delay={0.18}>
             <ul
               className={cn(
-                "mt-10 grid sm:grid-cols-3",
+                "mt-10 grid sm:grid-cols-2",
                 "gap-px border border-line bg-line",
               )}
             >

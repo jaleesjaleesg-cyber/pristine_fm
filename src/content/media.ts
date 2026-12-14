@@ -105,6 +105,13 @@ export const photos = {
     alt: "Two Pristine FM security officers in black jackets, white shirts and black ties standing on a residential block landing beside a Floor 5 sign",
     focus: "50% 16%",
   },
+  conciergeDesk: {
+    src: "/images/concierge-front-desk.jpg",
+    width: 768,
+    height: 1024,
+    alt: "Pristine FM concierge security officer on duty at a residential reception desk with computer monitor, phone and daily occurrence log book",
+    focus: "50% 26%",
+  },
   gsdGrass: {
     src: "/images/gsd-resting-grass.jpg",
     width: 1198,

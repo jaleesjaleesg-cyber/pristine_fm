@@ -48,7 +48,7 @@ export type Service = {
 
 const dogUpsellFaqAreas: Faq = {
   q: "Which areas do you cover?",
-  a: "We work across the North West, North East, Yorkshire, the Midlands, Glasgow, Aberdeen, Edinburgh, Greater London, Bristol, Norwich and selected areas of the South, supported by our offices in London, Manchester and Wetherby.",
+  a: "We work across the North West, North East, Yorkshire, the Midlands, Glasgow, Aberdeen, Edinburgh, Greater London, Bristol, Norwich and selected areas of the South, supported by our offices in London and Manchester.",
 };
 
 export const patrolFaqs: Faq[] = [
@@ -542,8 +542,8 @@ export const services: Service[] = [
     metaTitle: "Concierge Security | SIA Concierge Officers",
     metaDescription:
       "Concierge security for residential blocks, offices and hotels: SIA-licensed, BS 7858 vetted officers for reception, visitors, parcels and access control.",
-    image: "officersStairwell",
-    imageAlt: "officersStairwell",
+    image: "conciergeDesk",
+    imageAlt: "conciergeDesk",
     deployChips: [
       "Residential blocks and apartments",
       "Build-to-rent and student housing",

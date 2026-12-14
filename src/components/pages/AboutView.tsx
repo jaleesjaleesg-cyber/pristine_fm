@@ -59,14 +59,14 @@ function ClassicAbout() {
               </p>
               <p>
                 Every officer and handler is vetted, licensed, trained and properly managed. Every client gets a
-                dedicated account manager and a 24/7 control room, supported by our offices in London,{" "}
+                dedicated account manager and a 24/7 control room, supported by our offices in London and{" "}
                 <Link
                   href="/manchester/"
                   className="font-semibold text-graphite underline underline-offset-4 transition-colors hover:text-graphite-muted"
                 >
                   Manchester ({manchesterHub.postcode})
-                </Link>{" "}
-                and Wetherby.
+                </Link>
+                .
               </p>
             </Reveal>
             <Reveal delay={0.18} className="mt-8">
@@ -99,7 +99,7 @@ function ClassicAbout() {
                 href="/manchester/"
                 className="font-label text-graphite-muted transition-colors hover:text-graphite"
               >
-                London · Manchester · Wetherby
+                London · Manchester
               </Link>
             </Reveal>
           </div>

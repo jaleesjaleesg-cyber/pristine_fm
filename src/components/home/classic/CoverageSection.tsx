@@ -68,7 +68,7 @@ export function CoverageSection({ index }: { index?: string }) {
             </ul>
           </Reveal>
           <Reveal delay={0.18}>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2">
               {offices.map((o) => (
                 <li
                   key={o.city}
