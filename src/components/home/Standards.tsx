@@ -82,7 +82,7 @@ export function Standards({ index = "07" }: { index?: string }) {
                 Independent proof that our governance and service delivery meet the standard.
               </span>
               <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-steel-light group-hover:text-white">
-                Verify on the live Home Office register <Icon name="arrowUpRight" size={16} />
+                Verify on the live SIA register <Icon name="arrowUpRight" size={16} />
               </span>
             </a>
 

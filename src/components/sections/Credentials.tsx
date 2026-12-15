@@ -138,10 +138,10 @@ export function Credentials({ index }: { index?: string }) {
               logo={{ src: accreditations.sia.logo, width: 101, height: 122, alt: "SIA Approved Contractor logo" }}
               logoClass="h-20 w-auto"
               plateClass="p-3"
-              reference="Security Industry Authority · Home Office"
+              reference="Security Industry Authority"
               title="SIA Approved Contractor"
               body="Independent proof that our governance and service delivery meet the standard. Check our entry on the live register."
-              action="Verify on the Home Office register"
+              action="Verify on the SIA register"
             />
           </Reveal>
           <Reveal delay={0.08}>

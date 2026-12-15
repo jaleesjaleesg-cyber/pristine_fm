@@ -59,7 +59,7 @@ export function TrustBadges({ className, tone = "dark" }: { className?: string; 
           </span>
           <span>
             <span className={title}>SIA Approved Contractor</span>
-            <span className={sub}>Verify on the Home Office register ↗</span>
+            <span className={sub}>Verify on the SIA register ↗</span>
           </span>
         </a>
       </li>

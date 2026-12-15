@@ -4,7 +4,7 @@ import { services, k9Hub } from "@/content/services";
 import { posts } from "@/content/posts";
 import { photos, type PhotoKey } from "@/content/media";
 
-const LAST_REVIEWED = new Date("2026-12-14");
+const LAST_REVIEWED = new Date("2026-12-15");
 
 /** Absolute URL of a page's main photo, listed so Google Images can find it. */
 const img = (key: PhotoKey) => [`${SITE_URL}${photos[key].src}`];
