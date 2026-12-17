@@ -47,7 +47,7 @@ export default function CookiePage() {
       title="Cookie Policy"
       intro="Which cookies this website uses, why, and how to change your choice at any time."
       path="/cookie-policy/"
-      updated="November 2026"
+      updated="December 2026"
     >
       <p>
         Cookies are small text files stored in your browser. This website is run by {company.legalName} (company number{" "}
@@ -59,7 +59,8 @@ export default function CookiePage() {
       <p>
         You can accept, reject or change your choice at any time:{" "}
         <CookieSettingsLink label="open cookie settings" className="text-steel underline" />. You can also use the “Cookie
-        settings” link at the bottom of every page. If you reject cookies, Google’s tags are not loaded on our website at all.
+        settings” link at the bottom of every page. If you reject cookies, no Google Analytics or Google Ads cookies are
+        stored on your device; Google receives only cookieless, anonymous measurement signals with ad data redaction enabled.
       </p>
 
       <h2>1. Necessary cookies (always on)</h2>

@@ -93,8 +93,9 @@ export function CookieConsent() {
           </p>
           <p className={cn("mt-2 text-sm leading-relaxed", "text-muted")}>
             We use necessary cookies to run this site. With your permission we also use Google Analytics
-            to understand visits, and Google Ads to measure which adverts lead to enquiries. Google’s tags
-            are not loaded until you accept.{" "}
+            to understand visits, and Google Ads to measure which adverts lead to enquiries. Analytics
+            and advertising cookies are not set until you accept; without consent, Google receives only
+            cookieless, anonymous measurement signals.{" "}
             <Link
               href="/cookie-policy/"
               className={cn(

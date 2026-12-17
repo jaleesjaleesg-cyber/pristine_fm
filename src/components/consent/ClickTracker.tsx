@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { analytics } from "@/content/site";
 
 function describeLocation(anchor: HTMLAnchorElement): string {
   if (anchor.closest("header")) return "header";
@@ -14,8 +15,9 @@ function describeLocation(anchor: HTMLAnchorElement): string {
 }
 
 /**
- * Fires GA4 click events for phone (tel:), WhatsApp (wa.me) and email (mailto:)
- * links. Respects Consent Mode v2: gtag.js only loads after the visitor opts in.
+ * Fires GA4 click events and Google Ads Website click conversions for phone
+ * (tel:) and WhatsApp (wa.me) links, plus GA4 email_click for mailto: links.
+ * Respects Consent Mode v2 (cookieless pings when denied, full attribution when consented).
  */
 export function ClickTracker() {
   useEffect(() => {
@@ -36,11 +38,17 @@ export function ClickTracker() {
           link_location,
           page_path,
         });
+        window.gtag("event", "conversion", {
+          send_to: `${analytics.ads}/${analytics.adsPhoneConversionLabel}`,
+        });
       } else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) {
         window.gtag("event", "whatsapp_click", {
           link_url: href.split("?")[0],
           link_location,
           page_path,
+        });
+        window.gtag("event", "conversion", {
+          send_to: `${analytics.ads}/${analytics.adsWhatsappConversionLabel}`,
         });
       } else if (href.startsWith("mailto:")) {
         window.gtag("event", "email_click", {

@@ -134,6 +134,8 @@ export const analytics = {
   ga4: "G-ZCKXSN3N1H",
   ads: "AW-18584784562",
   adsConversionLabel: "MK4lCMWwkrwdELKd9Z1F",
+  adsPhoneConversionLabel: "WIPnCOPi4M4dELKd9Z1F",
+  adsWhatsappConversionLabel: "t9eFCIjq4M4dELKd9Z1F",
 } as const;
 
 export const processSteps = [
