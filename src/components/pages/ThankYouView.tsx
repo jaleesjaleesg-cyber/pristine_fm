@@ -129,7 +129,7 @@ function ClassicNotFound() {
         <p className="mt-6 max-w-xl text-lg text-[#c2c2c2]">
           The page you were looking for has moved or no longer exists. Try one of these, or call the 24/7 control room
           on{" "}
-          <a href={contact.phone.href} className="font-semibold text-white underline underline-offset-4">
+          <a href={contact.phone.href} className="whitespace-nowrap font-semibold text-white underline underline-offset-4">
             {contact.phone.display}
           </a>
           .

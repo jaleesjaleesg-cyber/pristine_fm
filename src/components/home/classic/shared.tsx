@@ -196,7 +196,7 @@ export function WelfareSection({
           <Reveal>
             <ParallaxImage photo={photos.kennels} className="aspect-[4/5] rounded-xl" sizes="(min-width:1024px) 40vw, 100vw" />
           </Reveal>
-          <Reveal delay={0.2} className="absolute -bottom-8 -right-4 w-[46%] md:-right-8">
+          <Reveal delay={0.2} className="absolute -bottom-8 -right-4 w-[46%] lg:-right-8">
             <div className="overflow-hidden rounded-xl border-4 border-bone shadow-2xl">
               <Image
                 src={photos.handlerNightBond.src}
@@ -284,7 +284,7 @@ export function FaqSection({
               Anything else? Call the control room on{" "}
               <a
                 href={contact.phone.href}
-                className={cn("font-semibold underline underline-offset-4", light ? "text-graphite" : "text-white")}
+                className={cn("whitespace-nowrap font-semibold underline underline-offset-4", light ? "text-graphite" : "text-white")}
               >
                 {contact.phone.display}
               </a>

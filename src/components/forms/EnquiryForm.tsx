@@ -343,7 +343,7 @@ export function EnquiryForm({ variant, service, showShutdownDates, submitLabel, 
                     <span className="block text-[0.9rem] font-semibold">{copy.title}</span>
                     <span
                       className={cn(
-                        "block truncate text-[0.72rem]",
+                        "block text-[0.72rem] sm:truncate",
                         on
                             ? "text-ink/65"
                             : "text-faint",

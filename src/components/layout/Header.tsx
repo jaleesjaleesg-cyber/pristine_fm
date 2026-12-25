@@ -439,7 +439,7 @@ function ClassicHeader() {
         >
           <div
             className={cn(
-              "flex h-16 items-center justify-between gap-4 rounded-full border border-dashed pl-4 pr-2.5 backdrop-blur-md transition-[background-color,border-color] duration-500 sm:pl-5 xl:grid xl:grid-cols-[1fr_auto_1fr]",
+              "flex h-16 items-center justify-between gap-3 rounded-full border border-dashed pl-4 pr-2.5 sm:gap-4 backdrop-blur-md transition-[background-color,border-color] duration-500 sm:pl-5 xl:grid xl:grid-cols-[1fr_auto_1fr]",
               scrolled || panelOpen ? "border-line-strong bg-ink/90" : "border-white/20 bg-ink/55",
             )}
           >
@@ -489,7 +489,7 @@ function ClassicHeader() {
               </Link>
               <a
                 href={contact.phone.href}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-cta text-white sm:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-cta text-white max-[374px]:hidden sm:hidden"
                 aria-label={`Call the 24/7 control room on ${contact.phone.display}`}
               >
                 <Icon name="phone" size={18} />
