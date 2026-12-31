@@ -203,22 +203,28 @@ export function ClipReveal({
   const hidden = { bottom: "inset(100% 0% 0% 0%)", left: "inset(0% 100% 0% 0%)", right: "inset(0% 0% 0% 100%)" }[from];
   if (reduce) return <div className={className}>{children}</div>;
   return (
+    // The wrapper is never clipped: Chrome counts a fully clipped element as off
+    // screen, so whileInView on the clipped element itself would never fire.
     <motion.div
       data-reveal
       className={className}
-      initial={{ clipPath: hidden }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      initial="hidden"
+      whileInView="show"
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 1.25, ease: [0.76, 0, 0.24, 1], delay }}
     >
       <motion.div
-        className={cn("h-full w-full", innerClassName)}
-        initial={{ scale: 1.14 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 1.8, ease: EASE, delay }}
+        data-reveal
+        className="absolute inset-0"
+        variants={{ hidden: { clipPath: hidden }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
+        transition={{ duration: 1.25, ease: [0.76, 0, 0.24, 1], delay }}
       >
-        {children}
+        <motion.div
+          className={cn("h-full w-full", innerClassName)}
+          variants={{ hidden: { scale: 1.14 }, show: { scale: 1 } }}
+          transition={{ duration: 1.8, ease: EASE, delay }}
+        >
+          {children}
+        </motion.div>
       </motion.div>
     </motion.div>
   );
